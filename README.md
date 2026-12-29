@@ -7,6 +7,8 @@
 | ![Главная](screenshots/1-home.jpg) | ![Страница тайтла](screenshots/2-title.jpg) |
 | **Профиль** | **Телефон** |
 | ![Профиль](screenshots/3-profile.jpg) | ![Телефон](screenshots/4-mobile.jpg) |
+| **Конструктор** | **Своя картинка на фоне** |
+| ![Конструктор](screenshots/5-builder.jpg) | ![Своя картинка на фоне](screenshots/6-sunset.jpg) |
 
 ## Конструктор
 

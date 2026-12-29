@@ -2243,6 +2243,11 @@ header.head :is(h1,h2) a.back::after{display:none!important}
 .p-user_rates-index .l-menu .stat-categories .category:hover{background:var(--bar-hover);color:#fff!important}
 header.head :is(h1,h2) a.back{display:inline-flex;align-items:center;width:36px;height:36px;margin-left:-4px;vertical-align:top}
 header.head :is(h1,h2) a.back::before{position:static;line-height:1}
+.b-hot_topics-v2:not(.red-alert){box-sizing:border-box;height:40px;margin:0 0 var(--t-space)!important;padding:0 14px!important;align-content:flex-start}
+.b-hot_topics-v2:not(.red-alert) .subject{margin:0 8px 0 0;font-size:13px;font-weight:650;line-height:40px;color:#fff}
+.b-hot_topics-v2:not(.red-alert) .b-link{box-sizing:border-box;height:28px;margin:6px 0;padding:0 9px;gap:7px;border-radius:999px;font-weight:500;color:var(--t-text)!important}
+.b-hot_topics-v2:not(.red-alert) .b-link:hover{color:#fff!important}
+.b-hot_topics-v2:not(.red-alert) .b-link .poster{border-radius:4px}
 :is(.p-dialogs,.p-messages,.p-profiles-ignored_users,.p-profiles-ignored_topics) .block.is-own-profile{display:flex;flex-direction:column}
 :is(.p-dialogs,.p-messages,.p-profiles-ignored_users,.p-profiles-ignored_topics) .block.is-own-profile>*{min-width:0}
 :is(.p-dialogs,.p-messages,.p-profiles-ignored_users,.p-profiles-ignored_topics) .block.is-own-profile>.b-options-floated{order:-3;float:none;position:static;display:flex!important;flex-wrap:wrap;gap:8px;width:auto;height:auto;margin:0 0 20px!important;padding:0;line-height:1}
