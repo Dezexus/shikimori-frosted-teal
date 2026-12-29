@@ -65,7 +65,6 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .steps { margin: 0; padding-left: 20px; color: var(--ui-muted); }
 .steps li + li { margin-top: 6px; }
 .steps b { color: var(--ui-text); font-weight: 600; }
-.restore { display: flex; gap: 8px; margin-top: 10px; }
 .foot { padding: 14px 24px 18px; border-top: 1px solid var(--ui-line); }
 .go { display: block; width: 100%; height: 46px; border-radius: 13px; background: var(--ui-strong); color: #fff; font-size: 15px; font-weight: 650; }
 .go:hover { filter: brightness(1.14); }
@@ -238,9 +237,6 @@ dialog .go { margin-top: 20px; }
       <legend>Готовые варианты</legend>
       <div class="presets" id="presets"></div>
       <p class="note">Возьмите за основу и поправьте в соседних разделах.</p>
-      <label class="cap" for="code" style="margin-top:28px">Вернуться к своим настройкам</label>
-      <input type="text" id="code" placeholder="Ссылка или первая строка вашего CSS" spellcheck="false" autocomplete="off">
-      <p class="note" id="codeNote">Настройки записаны в первой строке скопированного CSS.</p>
     </fieldset>
 
     <fieldset data-tab="colour">
@@ -637,12 +633,6 @@ $('pick').oninput = e => set('accent', e.target.value.toLowerCase());
 $('hex').oninput = e => { let h = e.target.value.trim().toLowerCase(); if (h[0] !== '#') h = '#' + h; if (/^#[0-9a-f]{3}$/.test(h)) return; if (/^#[0-9a-f]{6}$/.test(h)) set('accent', h, 'hex'); };
 $('hex').onblur = () => { const h = $('hex').value.trim().replace('#', ''); if (/^[0-9a-f]{3}$/i.test(h)) set('accent', '#' + [...h.toLowerCase()].map(x => x + x).join('')); else $('hex').value = st.accent; };
 let imgT; $('img').oninput = e => { clearTimeout(imgT); const v = e.target.value; imgT = setTimeout(() => set('img', v.trim(), 'img'), 350); };
-$('code').oninput = e => {
-  const s = e.target.value, n = $('codeNote'); if (!s.trim()) return;
-  const m = s.match(/#((?:[a-z]+=[^&\s]*)(?:&[a-z]+=[^&\s]*)*)/);
-  if (!m) { n.textContent = 'Здесь нет настроек конструктора.'; n.className = 'note bad'; return; }
-  st = unpack(m[1]); render(); n.textContent = 'Настройки восстановлены.'; n.className = 'note';
-};
 function fade() { const e = document.querySelector('.pv-in'); e.classList.remove('pv-fade'); void e.offsetWidth; e.classList.add('pv-fade'); }
 function view(v) { if (document.querySelector('[data-view]:not([hidden])').dataset.view === v) return; press($('view'), v); document.querySelectorAll('[data-view]').forEach(e => e.hidden = e.dataset.view !== v); document.querySelector('.pv-scroll').scrollTop = 0; if (st.fade) fade(); }
 function tab(v) { press($('tabs'), v); document.querySelectorAll('[data-tab]').forEach(e => e.hidden = e.dataset.tab !== v); if (matchMedia('(min-width: 901px)').matches) document.querySelector('.controls').scrollTop = 0; }
