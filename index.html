@@ -9,24 +9,33 @@
 <meta name="referrer" content="no-referrer">
 <style>
 :root {
-  --ui-bg: #101315; --ui-panel: #181c1f; --ui-field: #22282c; --ui-hover: #2c3439; --ui-line: #30383d;
-  --ui-text: #f2f4f5; --ui-muted: #aeb7bd; --ui-warn: #ffce6b; --ui-bad: #ff9c8f;
-  --ui-accent: #5cd6d0; --ui-strong: #0f7478;
+  --ui-panel: rgba(var(--t-s1-rgb), .9); --ui-field: rgba(255, 255, 255, .08); --ui-hover: rgba(255, 255, 255, .14); --ui-line: rgba(255, 255, 255, .16);
+  --ui-text: var(--t-text); --ui-muted: var(--t-muted); --ui-warn: #ffce6b; --ui-bad: #ffb3a8;
+  --ui-accent: var(--t-accent); --ui-strong: var(--t-accent-strong);
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { display: grid; grid-template-columns: 372px minmax(0, 1fr); background: var(--ui-bg); color: var(--ui-text); font: 14px/1.5 Inter, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif; }
+html { background: var(--t-bg, #0b0f12); }
+body { display: grid; grid-template-columns: 372px minmax(0, 1fr); color: var(--t-text, #f5f6f7); font: 14px/1.5 var(--t-font, "Segoe UI", sans-serif); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(38vw 38vw at 8% 6%, rgba(var(--t-spot1-rgb), calc(.5 * var(--t-glow))), transparent 70%),
+  radial-gradient(34vw 34vw at 96% 28%, rgba(var(--t-spot2-rgb), calc(.42 * var(--t-glow))), transparent 70%),
+  radial-gradient(40vw 40vw at 60% 108%, rgba(var(--t-spot3-rgb), calc(.34 * var(--t-glow))), transparent 70%), var(--t-bg); }
+body.img::before { inset: calc(var(--t-bg-blur) * -2); filter: blur(var(--t-bg-blur)); background:
+  linear-gradient(rgba(var(--t-bg-rgb), var(--t-bg-dim)), rgba(var(--t-bg-rgb), var(--t-bg-dim))),
+  var(--t-bg-image) var(--t-bg-position) / cover no-repeat, var(--t-bg); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
 
 /* ---- Панель настроек ---- */
-.side { display: flex; flex-direction: column; height: 100vh; height: 100dvh; background: var(--ui-panel); }
+.side { display: flex; flex-direction: column; height: calc(100vh - 32px); height: calc(100dvh - 32px); margin: 16px 0 16px 16px; overflow: hidden; border-radius: var(--t-r-card); background: var(--ui-panel); box-shadow: var(--t-edge); }
+body.img .side { -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur); }
 .controls { flex: 1; overflow-y: auto; padding: 24px 24px 32px; scrollbar-color: #48535a transparent; scrollbar-width: thin; }
 .lead { margin: 6px 0 0; color: var(--ui-muted); }
 fieldset { margin: 24px 0 0; padding: 0; border: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 12px; font-size: 16px; font-weight: 650; }
+legend { display: block; width: 100%; margin-bottom: 16px; padding: 9px 14px; border-radius: var(--t-r-s); background: rgba(255, 255, 255, .07); font-size: 15px; font-weight: 650; }
 .swatches { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
 .swatch { position: relative; aspect-ratio: 1; padding: 0; border-radius: 12px; background: var(--c); }
 .swatch:hover { filter: brightness(1.1); }
@@ -37,11 +46,11 @@ legend { padding: 0; margin-bottom: 12px; font-size: 16px; font-weight: 650; }
 .colour input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 .colour input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 10px; }
 .colour input[type="text"] { width: 92px; }
-input[type="text"], input[type="url"] { width: 100%; height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; background: var(--ui-field); }
+input[type="text"], input[type="url"] { width: 100%; height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: 12px; background: var(--ui-field); }
 input[type="text"]:focus, input[type="url"]:focus { outline: 0; border-color: var(--ui-accent); }
-input::placeholder { color: #8f9aa1; }
+input::placeholder { color: var(--t-muted); opacity: .8; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg button, .plain { min-height: 34px; padding: 0 13px; border-radius: 10px; background: var(--ui-field); }
+.seg button, .plain { min-height: 34px; padding: 0 14px; border-radius: 99px; font-weight: 500; background: var(--ui-field); }
 .seg button:hover, .plain:hover { background: var(--ui-hover); }
 .seg button[aria-pressed="true"] { background: var(--ui-strong); color: #fff; font-weight: 600; }
 .cap { display: block; margin: 16px 0 8px; }
@@ -66,21 +75,21 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .steps li + li { margin-top: 6px; }
 .steps b { color: var(--ui-text); font-weight: 600; }
 .foot { padding: 14px 24px 18px; border-top: 1px solid var(--ui-line); }
-.go { display: block; width: 100%; height: 46px; border-radius: 13px; background: var(--ui-strong); color: #fff; font-size: 15px; font-weight: 650; }
+.go { display: block; width: 100%; height: 46px; border-radius: 99px; background: var(--ui-strong); color: #fff; font-size: 15px; font-weight: 650; }
 .go:hover { filter: brightness(1.14); }
 .more { display: flex; gap: 6px; margin-top: 8px; }
 .more .plain { flex: 1; padding: 0 6px; font-size: 13px; }
 .status { min-height: 20px; margin: 8px 0 -6px; font-size: 13px; line-height: 20px; color: var(--ui-muted); }
 
 .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.top h1 { margin: 4px 0 0; font-size: 21px; line-height: 1.25; letter-spacing: -.015em; }
+.top h1 { margin: 5px 0 0; font-size: 19px; white-space: nowrap; line-height: 1.25; letter-spacing: -.015em; }
 .hist { display: flex; gap: 6px; }
 .hist button { width: 36px; height: 36px; padding: 0; border-radius: 10px; background: var(--ui-field); }
 .hist button:hover:not(:disabled) { background: var(--ui-hover); }
 .hist button:disabled { opacity: .4; cursor: default; }
 .hist svg { display: block; margin: auto; }
-.tabs { display: flex; gap: 2px; margin: 18px 0 0; padding: 4px; border-radius: 13px; background: var(--ui-bg); }
-.tabs button { flex: 1; height: 34px; padding: 0 4px; border-radius: 10px; background: none; color: var(--ui-muted); font-size: 13px; }
+.tabs { display: flex; gap: 2px; margin: 18px 0 0; padding: 4px; border-radius: 99px; background: rgba(var(--t-bg-rgb), .5); }
+.tabs button { flex: 1; height: 34px; padding: 0 4px; border-radius: 99px; background: none; color: var(--ui-muted); font-size: 13px; }
 .tabs button:hover { color: var(--ui-text); }
 .tabs button[aria-pressed="true"] { background: var(--ui-hover); color: var(--ui-text); font-weight: 600; }
 .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -96,73 +105,90 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .frames button { padding: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: var(--ui-field) center / cover; color: var(--ui-muted); font-size: 13px; }
 .frames button:hover { filter: brightness(1.15); }
 .frames button[aria-pressed="true"] { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
-dialog { width: min(440px, calc(100vw - 32px)); padding: 26px; border: 0; border-radius: 22px; background: var(--ui-panel); color: var(--ui-text); box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
+dialog { width: min(440px, calc(100vw - 32px)); padding: 26px; border: 0; border-radius: var(--t-r-card); background: var(--t-s1); color: var(--ui-text); box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
 dialog::backdrop { background: rgba(0, 0, 0, .6); }
 dialog h2 { margin: 0 0 14px; font-size: 19px; }
 dialog .go { margin-top: 20px; }
-.credit { margin: 10px 4px 0; font-size: 12px; color: var(--ui-muted); }
+.credit { margin: 24px 0 0; font-size: 12px; color: var(--ui-muted); }
 
 /* ---- Область примера ---- */
-.stage { display: flex; flex-direction: column; min-width: 0; height: 100vh; height: 100dvh; padding: 16px 20px 20px; }
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.stage { display: flex; flex-direction: column; min-width: 0; height: 100vh; height: 100dvh; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 20px 14px; }
 .frame { flex: 1; min-height: 0; display: flex; justify-content: center; }
 
 /* ---- Макет сайта: использует те же переменные, что и тема ---- */
-.pv { position: relative; isolation: isolate; container-type: inline-size; width: 100%; overflow: hidden; border-radius: 20px; background: var(--t-bg); color: var(--t-text); font: 14px/1.5 var(--t-font); }
-.pv.phone { width: 390px; }
-.pv-bg { position: absolute; inset: 0; z-index: -1; background:
-  radial-gradient(460px 460px at 8% 6%, rgba(var(--t-spot1-rgb), calc(.5 * var(--t-glow))), transparent 70%),
-  radial-gradient(420px 420px at 96% 28%, rgba(var(--t-spot2-rgb), calc(.42 * var(--t-glow))), transparent 70%),
-  radial-gradient(480px 480px at 60% 108%, rgba(var(--t-spot3-rgb), calc(.34 * var(--t-glow))), transparent 70%), var(--t-bg); }
-.pv.img .pv-bg { inset: calc(var(--t-bg-blur) * -2); filter: blur(var(--t-bg-blur)); background:
-  linear-gradient(rgba(var(--t-bg-rgb), var(--t-bg-dim)), rgba(var(--t-bg-rgb), var(--t-bg-dim))),
-  var(--t-bg-image) var(--t-bg-position) / cover no-repeat,
-  radial-gradient(460px 460px at 8% 6%, rgba(var(--t-spot1-rgb), calc(.5 * var(--t-glow))), transparent 70%),
-  radial-gradient(420px 420px at 96% 28%, rgba(var(--t-spot2-rgb), calc(.42 * var(--t-glow))), transparent 70%), var(--t-bg); }
+.pv { position: relative; width: 100%; overflow: hidden; }
+.pv.phone { width: 392px; margin-bottom: 16px; border-radius: 28px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
 .pv-scroll { height: 100%; overflow-y: auto; scrollbar-color: var(--t-s4) transparent; }
+.pv-page { container-type: inline-size; }
 .pv-in { max-width: calc(var(--t-width) + 56px); margin: 0 auto; padding: 0 28px 28px; }
-.pv-top { position: sticky; top: 0; z-index: 3; margin: 0 -28px var(--t-space); padding: 10px 28px; display: flex; align-items: center; gap: 14px; background: var(--t-glass-pop); -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur); }
-.pv-logo { font-weight: 750; font-size: 16px; letter-spacing: -.02em; }
-.pv-search { flex: 1; max-width: 420px; height: 40px; padding: 0 16px; border-radius: 14px; background: rgba(255, 255, 255, .08); color: var(--t-muted); line-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pv-ava { flex: none; width: 34px; height: 34px; margin-left: auto; border-radius: 11px; background: linear-gradient(140deg, var(--t-accent), var(--t-accent-deep)); }
-.pv h2 { margin: 0 0 4px; font-size: 27px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: #fff; text-wrap: balance; }
-.pv-sub { margin: 0 0 20px; color: var(--t-muted); }
+.pv-top { position: sticky; top: 0; z-index: 3; border-bottom: 1px solid rgba(255, 255, 255, .08); background: rgba(var(--t-bg-rgb), .72); -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur); }
+.pv-top > div { display: flex; align-items: center; gap: 14px; max-width: calc(var(--t-width) + 56px); height: 60px; margin: 0 auto; padding: 0 28px; }
+.pv svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+.pv-caret { flex: none; width: 0; height: 0; border: 5px solid transparent; border-top-color: currentColor; border-bottom: 0; }
+.pv-menu { position: relative; } .pv-menu > button { display: flex; align-items: center; gap: 12px; min-width: 176px; height: 40px; padding: 0 12px; border-radius: 12px; background: none; font-size: 15px; font-weight: 550; } .pv-menu > button .pv-caret { margin-left: auto; }
+.pv-menu > button:hover { background: rgba(255, 255, 255, .08); }
+.pv-drop { position: absolute; left: 0; top: 48px; width: 220px; padding: 8px; border-radius: var(--t-r); background: rgb(var(--t-panel-rgb)); box-shadow: var(--t-edge), var(--t-shadow); }
+.pv-drop button { display: block; width: 100%; padding: 9px 12px; border-radius: 10px; background: none; text-align: left; } .pv-drop button:hover { background: rgba(255, 255, 255, .09); } .pv-drop button[aria-pressed="true"] { color: var(--t-accent); font-weight: 600; }
+.pv-logo { flex: none; width: 178px; font-weight: 900; font-size: 24px; letter-spacing: -.01em; color: #fff; }
+.pv-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 10px 0 14px; border-radius: 14px; background: rgba(255, 255, 255, .08); color: var(--t-muted); white-space: nowrap; overflow: hidden; }
+.pv-search kbd { margin-left: auto; padding: 0 7px; border-radius: 6px; background: rgba(255, 255, 255, .1); font: 13px/22px var(--t-font); }
+.pv-user { flex: none; display: flex; align-items: center; gap: 11px; padding: 0; background: none; font-size: 15px; font-weight: 500; }
+.pv-ava { flex: none; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(140deg, var(--t-accent), var(--t-accent-deep)); }
+.pv [data-view] { padding-top: 26px; }
+.pv h2 { margin: 0 0 4px; font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: #fff; text-wrap: balance; }
+.pv-sub { margin: 0 0 24px; font-size: 13px; color: var(--t-muted); }
+.pv-back { display: inline-block; width: 13px; height: 13px; margin: 0 14px 4px 5px; border: solid; border-width: 0 0 3px 3px; border-radius: 2px; transform: rotate(45deg); vertical-align: middle; }
 .pv-card { position: relative; margin-bottom: var(--t-space); padding: var(--t-pad); border-radius: var(--t-r-card); background: var(--t-glass); box-shadow: var(--t-edge); }
-.pv.img .pv-card { -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur); }
+body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur); }
 .pv-card > :last-child { margin-bottom: 0; }
-.pv-card > .pv-h:not(:first-child) { margin-top: 28px; }
-.pv-h { display: flex; justify-content: space-between; margin: 0 0 18px; padding: 9px 14px; border-radius: var(--t-r-s); background: rgba(255, 255, 255, .07); font-weight: 650; font-size: 15px; }
-.pv-cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 0 var(--t-space); align-items: start; }
-.pv-entry { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; }
+.pv-card > .pv-h:not(:first-child, [id][hidden] + *, #pvAvatar + *) { margin-top: 28px; }
+.pv-h { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0 0 18px; padding: 0 15px; border-radius: var(--t-r-s); background: rgba(255, 255, 255, .07); font-weight: 650; font-size: 17px; }
+.pv-h.go-on:hover { background: rgba(255, 255, 255, .12); } .pv-h.go-on::after { content: ""; margin-left: auto; border: 5px solid transparent; border-left: 7px solid var(--t-muted); border-right: 0; transition: transform .15s; } .pv-h.go-on:hover::after { transform: translateX(3px); }
+.pv-h > .end { display: flex; align-items: center; gap: 12px; margin-left: auto; color: var(--t-muted); } .pv-h > .end svg:first-child { color: var(--t-accent); }
+.pv-h .pv-tag { font-size: 12px; font-weight: 550; } .pv-h .pv-btn { padding: 4px 13px; font-size: 13px; }
+.pv-cols { display: grid; grid-template-columns: minmax(0, 1fr) 25%; gap: 0 var(--t-space); align-items: start; }
+.pv-entry { display: grid; grid-template-columns: 24.5% minmax(0, 1fr); gap: 30px; align-items: start; }
+.pv-tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 12px 0; } .pv-tools span { display: grid; place-items: center; height: 36px; border-radius: 11px; background: rgba(255, 255, 255, .08); color: var(--t-muted); } .pv-tools span:hover { background: rgba(255, 255, 255, .15); color: #fff; } .pv-tools svg { width: 16px; height: 16px; }
+.pv-add { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 16px; border-radius: 12px; background: var(--t-accent-strong); color: #fff; font-weight: 600; white-space: nowrap; }
+.pv-hr { height: 1px; margin: 20px 0; background: rgba(255, 255, 255, .09); }
+.pv-line { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; font-weight: 600; } .pv-line > :first-child { flex: none; width: 25%; color: var(--t-muted); font-weight: 400; font-size: 13px; }
 .pv-poster { display: block; width: 100%; aspect-ratio: 5 / 7; border-radius: var(--t-r); }
 .pv-poster, .av, .pv-ava, .pv-frame { overflow: hidden; background: radial-gradient(90% 120% at 12% 0%, rgba(var(--t-accent-rgb), .3), transparent 60%), radial-gradient(80% 110% at 100% 100%, rgba(var(--t-spot2-rgb), .5), transparent 62%), var(--t-s2); }
-.pv :is(.pv-poster, .av, .pv-ava, .pv-frame) img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-.pv-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); grid-template-rows: auto; grid-auto-rows: 0; gap: 0 22px; overflow: hidden; }
-.pv-item { position: relative; min-width: 0; }
+.pv :is(.pv-poster, .av, .pv-ava, .pv-frame) > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.pv-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0 28px; }
+.pv-item { position: relative; z-index: 0; min-width: 0; }
+.pv-item::before { content: ""; position: absolute; z-index: -1; inset: -12px; border-radius: calc(var(--t-r) + 10px); } .pv-item:hover::before { background: rgba(255, 255, 255, .08); }
 .pv-item b { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pv-item small { display: flex; justify-content: space-between; color: var(--t-muted); font-size: 12px; }
-.pv-plate { position: absolute; right: 7px; top: 7px; padding: 2px 8px; border-radius: 99px; background: rgba(var(--t-bg-rgb), .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 11px; font-weight: 600; line-height: 18px; }
+.pv-item > .pv-poster { position: relative; }
+.pv-plate { position: absolute; right: 7px; bottom: 7px; z-index: 1; padding: 2px 8px; border-radius: 99px; background: rgba(var(--t-bg-rgb), .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 11px; font-style: normal; font-weight: 600; line-height: 18px; }
 .pv-hubs { display: grid; grid-template-columns: 1.5fr 1.2fr 1.2fr .9fr; gap: 14px; }
 .pv-hub { min-width: 0; padding: 16px 18px; border-radius: var(--t-r); background: rgba(255, 255, 255, .07); }
 .pv-hub > b { display: block; margin-bottom: 12px; font-size: 16px; } .pv-hub .pv-tags { margin: 0; }
 .pv-prog { height: 6px; margin: 7px 0; border-radius: 6px; background: linear-gradient(var(--t-accent) 0 0) 0 / var(--v) 100% no-repeat, rgba(255, 255, 255, .12); }
 .pv-one { min-width: 0; flex: 1; } .pv-one b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pv-one small { display: flex !important; justify-content: space-between; }
-.pv-news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } .pv-news b { display: block; margin-top: 9px; line-height: 1.4; } .pv-news small { color: var(--t-muted); }
+.pv-news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.pv [data-go] { cursor: pointer; } .pv-news b { display: block; margin-top: 9px; line-height: 1.4; } .pv-news small { color: var(--t-muted); }
 .pv-frame { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--t-r); }
 .pv-none::after { content: "Картинка недоступна"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0 12px; border-radius: 99px; background: rgba(var(--t-bg-rgb), .5); font: 500 12px/26px var(--t-font); white-space: nowrap; }
 .pv-none.raw { background: #d9dcde; } .pv-none.raw::after { content: "404"; background: none; color: #6b747a; font-size: 26px; font-weight: 700; }
 .pv-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.pv-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px 18px; margin: 0 0 18px; } .pv-facts dt { color: var(--t-muted); font-size: 12px; } .pv-facts dd { margin: 0; font-weight: 600; }
+.pv-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 12px; margin: 0; } .pv-facts dt { color: var(--t-muted); font-size: 12px; } .pv-facts dd { margin: 0; font-weight: 600; }
 .pv-ad { display: grid; place-content: center; height: 150px; margin-bottom: var(--t-space); border-radius: var(--t-r-card); background: #d9dcde; color: #4a5258; font-weight: 650; }
 .pv-bug { position: absolute; z-index: 4; left: 0; top: 42%; padding: 12px 5px; border-radius: 0 12px 12px 0; background: var(--t-s3); color: #fff; font-size: 12px; writing-mode: vertical-rl; transform: rotate(180deg); border-radius: 12px 0 0 12px; }
-.pv-head { display: grid; grid-template-columns: 150px minmax(0, 1fr) 230px; gap: 28px; } .pv-head h2 { margin-bottom: 2px; } .pv-head .av { width: 150px; height: 150px; border-radius: var(--t-r); }
+.pv-head { display: grid; grid-template-columns: 160px minmax(0, 1fr) 25%; gap: 32px; } .pv-head .pv-tools { grid-template-columns: repeat(3, 1fr); }
+.pv-mile { display: flex; justify-content: space-around; margin: 8px 0 34px; font-size: 12px; color: var(--t-muted); } .pv-mile .ok { color: var(--t-text); } .pv-mile .ok::before { content: "✓ "; color: #8fd67a; }
+.pv-ppl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 28px; } .pv-ppl .av { aspect-ratio: 1; border-radius: 10px; } .pv-head h2 { margin-bottom: 2px; } .pv-head .av { display: block; width: 160px; height: 160px; border-radius: var(--t-r); }
 .pv-total { height: 15px; margin: 8px 0 12px; border-radius: 9px; overflow: hidden; background: linear-gradient(90deg, var(--t-accent-strong) 82%, var(--t-accent-fill) 82% 88%, var(--t-s4) 88%); color: #fff; font-size: 11px; font-weight: 650; line-height: 15px; text-align: center; }
 .pv-act { display: flex; align-items: flex-end; gap: 3px; height: 130px; border-bottom: 1px solid var(--t-s4); } .pv-act i { flex: 1; height: var(--v); border-radius: 5px 5px 0 0; background: var(--t-accent-strong); }
 .pv-favs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } .pv-favs .pv-poster { border-radius: var(--t-r-s); }
 .pv-fade { animation: pv-in .24s ease-out; } @keyframes pv-in { from { opacity: .35; } }
-.pv-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.pv-tiles { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.pv-tiles .pv-logoTile { display: grid; place-items: center; font-size: 22px; font-weight: 800; letter-spacing: .06em; color: #fff; }
+.pv-score2 { display: flex; align-items: center; gap: 12px; margin-top: 8px; } .pv-score2 b { font-size: 31px; line-height: 1.1; } .pv-score2 .pv-stars { margin: 0; font-size: 17px; line-height: 1.1; }
 .pv-tile { padding: 14px 16px; border-radius: 14px; background: var(--t-mid); }
-.pv-tile small { display: block; color: var(--t-muted); font-size: 12px; }
+.pv-tile small { display: flex; justify-content: space-between; color: var(--t-muted); font-size: 12px; }
 .pv-tile b { font-size: 26px; line-height: 1.2; }
 .pv-stars { margin-left: 8px; color: var(--t-star); letter-spacing: 1px; }
 .pv-watch { display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; align-items: center; text-align: left; background: linear-gradient(135deg, var(--t-accent-strong), var(--t-accent-deep)); color: #fff; }
@@ -174,7 +200,7 @@ dialog .go { margin-top: 20px; }
 .pv-tag.on { background: rgba(var(--t-accent-rgb), .18); color: var(--t-accent); }
 .pv a { color: var(--t-link); text-decoration: none; } .pv a:hover { color: var(--t-link-hover); }
 .pv p { margin: 0 0 14px; }
-.pv-heroes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pv-heroes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
 .pv-heroes span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; }
 .pv-rel { display: flex; align-items: center; gap: 14px; }
 .pv-rel .pv-poster { flex: none; width: 48px; border-radius: 10px; } .pv-rel small { display: block; color: var(--t-muted); }
@@ -183,9 +209,18 @@ dialog .go { margin-top: 20px; }
 .pv-group { margin-bottom: var(--t-space); overflow: hidden; border-radius: var(--t-r-card); background: rgba(var(--t-panel-rgb), .82); box-shadow: var(--t-edge); }
 .pv-group header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: rgba(var(--t-head-rgb), .92); font-weight: 650; font-size: 16px; }
 .pv-group header::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
-.pv-tr { display: grid; grid-template-columns: minmax(0, 1fr) 70px 80px 64px; align-items: center; gap: 8px; padding: 11px 20px; border-top: 1px solid rgba(255, 255, 255, .06); }
-.pv-tr:hover { background: rgba(255, 255, 255, .05); } .pv-tr > :not(:first-child) { text-align: center; } .pv-tr > :first-child { font-weight: 500; }
-.pv-tr.h { color: var(--t-muted); font-size: 13px; } .pv-score { justify-self: center; min-width: 32px; padding: 3px 8px; border-radius: 9px; background: rgba(255, 255, 255, .08); font-weight: 600; }
+.pv-group header > span { margin-left: auto; padding: 6px 14px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 12px; font-weight: 550; line-height: 18px; }
+.pv-group footer { padding: 14px 24px; border-top: 1px solid rgba(255, 255, 255, .06); font-size: 13px; font-weight: 500; }
+.pv-group .pv-tag.fill { margin-left: 8px; background: var(--t-accent-strong); color: #fff; white-space: nowrap; }
+.pv-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; } .pv-pills span { padding: 7px 14px; border-radius: 99px; background: rgba(255, 255, 255, .08); font-size: 13px; font-weight: 600; } .pv-pills span:hover { background: rgba(255, 255, 255, .15); } .pv-pills b { margin-left: 5px; color: var(--t-accent); }
+.pv-find { height: 44px; margin-bottom: 34px; padding: 0 18px; border: 1px solid var(--t-s4); border-radius: var(--t-r-s); background: rgba(var(--t-s2-rgb), .8); color: var(--t-muted); line-height: 42px; }
+.pv-feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .pv-cell { min-height: 98px; padding: 14px 18px; border-radius: var(--t-r); background: rgba(255, 255, 255, .05); font-weight: 650; line-height: 1.45; } .pv-cell:hover, .pv-day > div:hover { background: rgba(255, 255, 255, .1); }
+.pv-cell small { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: var(--c); } .pv-cell small span { font-weight: 500; color: var(--t-muted); } .pv-cell small::before { content: ""; order: -1; align-self: center; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: currentColor; } .pv-cell small span { margin-left: auto; }
+.pv-day { padding: 8px; border-radius: var(--t-r); background: rgba(255, 255, 255, .05); } .pv-day > div { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 0 12px; padding: 9px 8px; border-radius: 12px; font-weight: 650; line-height: 1.35; } .pv-day i { grid-row: 1 / 3; padding: 6px 0; border-radius: 10px; background: rgba(var(--t-accent-rgb), .16); color: var(--t-accent); font-style: normal; text-align: center; } .pv-day small { font-weight: 400; color: var(--t-muted); }
+.pv-two { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; }
+.pv-tr { display: grid; grid-template-columns: 20px minmax(0, 1fr) 74px 84px 70px; align-items: center; gap: 8px; padding: 11px 24px; border-top: 1px solid rgba(255, 255, 255, .06); }
+.pv-tr:hover { background: rgba(255, 255, 255, .05); } .pv-tr > * { text-align: center; } .pv-tr > :first-child { color: var(--t-muted); font-size: 12px; } .pv-tr > :nth-child(2) { font-weight: 550; text-align: left; }
+.pv-tr.h { font-size: 13px; font-weight: 600; } .pv-tr.h > :nth-child(3) { color: var(--t-accent); } .pv-score { justify-self: center; min-width: 32px; padding: 3px 8px; border-radius: 9px; background: rgba(255, 255, 255, .08); font-weight: 600; }
 .pv-tr .m { color: var(--t-muted); }
 .pv-lab { display: block; margin: 0 0 6px; color: var(--t-muted); font-size: 13px; }
 .pv-field { display: flex; justify-content: space-between; align-items: center; height: 40px; margin-bottom: 14px; padding: 0 14px; border-radius: 12px; background: var(--t-field); }
@@ -198,32 +233,29 @@ dialog .go { margin-top: 20px; }
 .pv-area { min-height: 84px; margin-bottom: 14px; padding: 12px 16px; border: 1px solid var(--t-s4); border-radius: var(--t-r-s); background: var(--t-s2); color: var(--t-muted); }
 .pv-btn { display: inline-block; padding: 9px 20px; border-radius: 99px; background: var(--t-accent-strong); color: #fff; font-weight: 600; } .pv-btn:hover { background: var(--t-accent-press); }
 .pv-btn.q { background: rgba(255, 255, 255, .09); color: var(--t-text); }
-@container (max-width: 860px) {
-  .pv-cols, .pv-head { grid-template-columns: minmax(0, 1fr); }
-  .pv-hubs { grid-template-columns: 1fr 1fr; }
-}
-@container (max-width: 620px) {
-  .pv-in { padding: 0 14px 14px; } .pv-top { margin: 0 -14px 20px; padding: 10px 14px; } .pv h2 { font-size: 22px; }
+@container (max-width: 760px) {
+  .pv-in { padding: 0 14px 14px; } .pv-top > div { padding: 0 14px; gap: 10px; } .pv-logo { width: auto; font-size: 18px; } .pv-menu, .pv-user > :not(.pv-ava), .pv-top kbd, .pv-chat { display: none !important; }
+  .pv h2 { font-size: 23px; }
   .pv-card { padding: min(var(--t-pad), 18px); margin-bottom: min(var(--t-space), 18px); }
-  .pv-entry { grid-template-columns: minmax(0, 1fr); } .pv-entry > .pv-poster { width: 170px; margin: 0 auto; } .pv-tiles { grid-template-columns: minmax(0, 1fr); }
-  .pv-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pv-hubs, .pv-news { grid-template-columns: minmax(0, 1fr); } .pv-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
-  .pv-facts { grid-template-columns: 1fr 1fr; justify-content: stretch; }
-  .pv-tr { grid-template-columns: minmax(0, 1fr) 48px; padding: 11px 16px; } .pv-tr > :nth-child(n + 3) { display: none; }
+  .pv-cols, .pv-head, .pv-two, .pv-hubs, .pv-news, .pv-entry { grid-template-columns: minmax(0, 1fr); } .pv-entry > :first-child { width: 190px; margin: 0 auto; }
+  .pv-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; } .pv-item:nth-child(n + 4) { display: none; }
+  .pv-tiles { grid-template-columns: 1fr 1fr; } .pv-watch { grid-column: 1 / -1; } .pv-facts { grid-template-columns: 1fr 1fr; } .pv-heroes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .pv-line { flex-wrap: wrap; } .pv-line > :first-child { width: 100%; }
+  .pv-tr { grid-template-columns: 16px minmax(0, 1fr) 54px; padding: 11px 16px; } .pv-tr > :nth-child(n + 4) { display: none; } .pv-h .pv-tag { display: none; }
 }
 @media (max-width: 900px) {
   html, body { height: auto; }
-  body { display: block; }
-  .stage { height: 62vh; height: 62dvh; padding: 12px 12px 0; }
-  .side { height: auto; }
-  .controls { overflow: visible; padding: 22px 16px 24px; }
-  .foot { position: sticky; bottom: 0; z-index: 5; padding: 12px 16px 14px; background: var(--ui-panel); }
-  body { display: flex; flex-direction: column; } .stage { order: -1; } #device, .credit { display: none; }
+  body { display: flex; flex-direction: column; }
+  .stage { order: -1; height: 62vh; height: 62dvh; } .bar { padding: 12px; } #device, .credit { display: none; }
   #view { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #view button { flex: none; }
+  .side { height: auto; margin: 12px; overflow: visible; }
+  .controls { overflow: visible; padding: 20px 16px 24px; }
+  .foot { position: sticky; bottom: 0; z-index: 5; padding: 12px 16px 14px; border-radius: 0 0 var(--t-r-card) var(--t-r-card); background: var(--t-s1); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.9-1.9-5.1-5.1A7 7 0 0 0 10 3zm0 2.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M9 4C4.6 4 1 6.8 1 10.300c0 1.900 1 3.500 2.700 4.700L2.500 18l4-1.800c.8.2 1.600.3 2.500.3 4.400 0 8-2.800 8-6.200S13.400 4 9 4zm9.700 5.200c.1.400.1.700.1 1.100 0 4-3.700 7.300-8.500 7.900 1.300 1.100 3.200 1.800 5.300 1.800.700 0 1.400-.1 2-.2L21.500 21.500l-1-2.700c1.500-1 2.500-2.400 2.500-4 0-2.400-1.800-4.500-4.300-5.600z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M3 17.200V21h3.800L18 9.800 14.200 6zM20.700 7a1 1 0 0 0 0-1.400l-2.300-2.300a1 1 0 0 0-1.400 0L15.200 5 19 8.800z"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 3C11 3 6 8 6 15l-2.500 5 1.700.8L7.500 17c6 .5 9.500-2.500 10.500-7h-4l4.700-2C19.500 6.500 20 5 20 3z"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.600 7.200.7-5.400 4.800 1.600 7.100L12 17.500l-6.400 3.700 1.600-7.100L1.800 9.300 9 8.600z"/></symbol><symbol id="i-gear" viewBox="-1 0 24 24"><path d="M10 2h4l.6 2.800 2 .9 2.500-1.500 2.700 2.700-1.500 2.500.9 2L22 12v3l-2.800.8-.9 2 1.500 2.500-2.200 2-2.700-1.300-1.900.8L12.500 23h-3L8.700 20.800l-1.900-.8-2.600 1.500L2 19.300l1.300-2.600-.8-2L0 14v-3l2.500-.8.9-2L2 5.800 4.500 3.500 7 5l2-.9zM11 8.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 5h20v1.500l-10 6-10-6zM2 9l10 6 10-6v10H2z"/></symbol><symbol id="i-rows" viewBox="0 0 24 24"><path d="M3 4h18v2.500H3zm0 4.500h18V11H3zM3 13h18v2.500H3zm0 4.500h18V20H3z"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol></svg>
 <section class="side" aria-label="Настройки темы">
   <div class="controls">
     <div class="top"><h1>Тема для Шикимори</h1>
@@ -293,7 +325,7 @@ dialog .go { margin-top: 20px; }
   <div class="foot">
     <button class="go" id="copy" type="button">Скопировать CSS</button>
     <div class="more">
-      <button class="plain" id="save" type="button">Скачать файл</button>
+      <button class="plain" id="save" type="button">Скачать</button>
       <button class="plain" id="share" type="button">Ссылка</button>
       <button class="plain" id="reset" type="button">Сбросить</button>
     </div>
@@ -320,92 +352,106 @@ dialog .go { margin-top: 20px; }
   <div class="frame">
     <div class="pv" id="pv" aria-label="Пример сайта">
       <span class="pv-bug" id="pvBug">Сообщить об ошибке</span>
-      <div class="pv-bg"></div>
-      <div class="pv-scroll" tabindex="0" aria-label="Пример страницы"><div class="pv-in">
-        <div class="pv-top"><span class="pv-logo">Шикимори</span><span class="pv-search">Поиск аниме, манги, людей</span><i class="pv-ava" data-i="tinasha.webp"></i></div>
-
+      <div class="pv-scroll" tabindex="0" aria-label="Пример страницы"><div class="pv-page">
+        <div class="pv-top"><div><span class="pv-logo">SHIKIMORI</span>
+          <div class="pv-menu"><button type="button" id="menu" aria-expanded="false" aria-controls="drop"><svg aria-hidden="true"><use href="#i-home"/></svg><span id="where">Главная</span><i class="pv-caret"></i></button><div class="pv-drop" id="drop" hidden></div></div>
+          <span class="pv-search"><svg aria-hidden="true"><use href="#i-find"/></svg>Поиск...<kbd>/</kbd></span><span class="pv-chat" data-go="talk"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <button type="button" class="pv-user" data-go="profile"><i class="pv-ava" data-i="tinasha.webp"></i><span>Ваш ник</span><i class="pv-caret"></i></button></div></div>
+        <div class="pv-in">
         <div data-view="home">
-          <div class="pv-card"><div class="pv-h"><span>Сейчас на экранах</span><span>→</span></div><div class="pv-strip"><div class="pv-item"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span class="pv-plate">★ 7.10</span><b>Безымянная память</b><small><span>TV Сериал</span><span>2024</span></small></div><div class="pv-item"><i class="pv-poster" data-i="frieren.webp"></i><span class="pv-plate">★ 9.24</span><b>Провожающая в последний путь Фрирен</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="apothecary-diaries.webp"></i><span class="pv-plate">★ 8.84</span><b>Монолог фармацевта</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="violet-evergarden.webp"></i><span class="pv-plate">★ 8.70</span><b>Вайолет Эвергарден</b><small><span>TV Сериал</span><span>2018</span></small></div><div class="pv-item"><i class="pv-poster" data-i="vinland-saga.webp"></i><span class="pv-plate">★ 8.78</span><b>Сага о Винланде</b><small><span>TV Сериал</span><span>2019</span></small></div><div class="pv-item"><i class="pv-poster" data-i="bocchi-the-rock.webp"></i><span class="pv-plate">★ 8.72</span><b>Одинокий рокер!</b><small><span>TV Сериал</span><span>2022</span></small></div><div class="pv-item"><i class="pv-poster" data-i="solo-leveling.webp"></i><span class="pv-plate">★ 8.12</span><b>Поднятие уровня в одиночку</b><small><span>TV Сериал</span><span>2024</span></small></div><div class="pv-item"><i class="pv-poster" data-i="cowboy-bebop.webp"></i><span class="pv-plate">★ 8.75</span><b>Ковбой Бибоп</b><small><span>TV Сериал</span><span>1998</span></small></div></div></div>
+          <div class="pv-card"><div class="pv-h go-on"><span>Сейчас на экранах</span></div><div class="pv-strip"><div class="pv-item" data-go=title><i class="pv-poster" data-i="unnamed-memory.webp"><span class="pv-plate">★ 7.10</span></i><b>Безымянная память</b><small><span>TV Сериал</span><span>2024</span></small></div><div class="pv-item"><i class="pv-poster" data-i="frieren.webp"><span class="pv-plate">★ 9.24</span></i><b>Провожающая в последний путь Фрирен</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="apothecary-diaries.webp"><span class="pv-plate">★ 8.84</span></i><b>Монолог фармацевта</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="violet-evergarden.webp"><span class="pv-plate">★ 8.70</span></i><b>Вайолет Эвергарден</b><small><span>TV Сериал</span><span>2018</span></small></div><div class="pv-item"><i class="pv-poster" data-i="vinland-saga.webp"><span class="pv-plate">★ 8.78</span></i><b>Сага о Винланде</b><small><span>TV Сериал</span><span>2019</span></small></div><div class="pv-item"><i class="pv-poster" data-i="bocchi-the-rock.webp"><span class="pv-plate">★ 8.72</span></i><b>Одинокий рокер!</b><small><span>TV Сериал</span><span>2022</span></small></div><div class="pv-item"><i class="pv-poster" data-i="solo-leveling.webp"><span class="pv-plate">★ 8.12</span></i><b>Поднятие уровня в одиночку</b><small><span>TV Сериал</span><span>2024</span></small></div><div class="pv-item"><i class="pv-poster" data-i="cowboy-bebop.webp"><span class="pv-plate">★ 8.75</span></i><b>Ковбой Бибоп</b><small><span>TV Сериал</span><span>1998</span></small></div></div></div>
           <div class="pv-card pv-hubs">
-            <div class="pv-hub"><b>Мой список</b><div class="pv-rel"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span class="pv-one"><b>Безымянная память</b><i class="pv-prog" style="--v:58%;display:block"></i><small><span>Смотрю</span><span>7 / 12</span></small></span></div></div>
-            <div class="pv-hub"><b>Аниме</b><div class="pv-tags"><span class="pv-tag">Осень 2026</span><span class="pv-tag">Онгоинги</span><span class="pv-tag">Избранное</span></div></div><div class="pv-hub"><b>Манга</b><div class="pv-tags"><span class="pv-tag">Манга</span><span class="pv-tag">Манхва</span><span class="pv-tag">Ваншот</span></div></div><div class="pv-hub"><b>Ранобэ</b><span class="pv-btn">Форум</span></div></div>
-          <div class="pv-card"><div class="pv-h"><span>Новости</span><span>→</span></div><div class="pv-news">
+            <div class="pv-hub" data-go="list"><b>Мой список</b><div class="pv-rel"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span class="pv-one"><b>Безымянная память</b><i class="pv-prog" style="--v:58%;display:block"></i><small><span>Смотрю</span><span>эпизоды 7 / 12</span></small></span></div></div>
+            <div class="pv-hub"><b>Аниме</b><div class="pv-tags"><span class="pv-tag">Зима 2027</span><span class="pv-tag">Осень 2026</span><span class="pv-tag">2026</span><span class="pv-tag">Онгоинги</span><span class="pv-tag">Избранное</span></div></div><div class="pv-hub"><b>Манга</b><div class="pv-tags"><span class="pv-tag">Манга</span><span class="pv-tag">Манхва</span><span class="pv-tag">Маньхуа</span><span class="pv-tag">Ваншот</span><span class="pv-tag">Избранное</span></div></div><div class="pv-hub"><b>Ранобэ</b><div class="pv-tags"><span class="pv-tag">Избранное</span></div><span class="pv-btn" style="display:block;margin-top:12px;padding:5px;text-align:center" data-go="talk">Форум</span></div></div>
+          <div class="pv-card"><div class="pv-h"><span>Новости</span><span class="end"><span class="pv-btn">+ Написать новость</span></span></div><div class="pv-news">
             <div><i class="pv-frame" data-i="frames/tower-day-small.jpg"></i><b>Кадры из «Безымянной памяти»: башня Тинаши</b><small>вчера</small></div>
             <div><i class="pv-frame" data-i="frames/terrace-night-small.jpg"></i><b>Терраса, где Оскар и ведьма пьют чай</b><small>вчера</small></div>
             <div><i class="pv-frame pv-none" id="pvMissing"></i><b>Новость, картинка которой не загрузилась</b><small>2 дня назад</small></div></div></div>
+          <div class="pv-card pv-two">
+            <div><div class="pv-h"><span>Контент</span><span class="pv-tag">коллекции</span><span class="pv-tag">рецензии</span><span class="pv-tag">статьи</span></div><div class="pv-feed"><div class="pv-cell" style="--c:var(--t-accent)"><small>коллекция<span>32</span></small>Ведьмы и волшебники в аниме</div><div class="pv-cell" style="--c:#ffc94d"><small>рецензия<span>19</span></small>Безымянная память</div><div class="pv-cell" style="--c:var(--t-accent)"><small>коллекция<span>8</span></small>Аниме, где главные герои уже взрослые</div><div class="pv-cell" style="--c:#8cc4ff"><small>статья<span>24</span></small>Как ранобэ становится аниме</div></div></div>
+            <div><div class="pv-h"><span>Темы дня</span></div><div class="pv-day"><div data-go=talk><i>393</i>Безымянная память<small>обсуждение аниме</small></div><div><i>650</i>Сага о Винланде<small>обсуждение аниме</small></div><div><i>134</i>Монолог фармацевта<small>обсуждение аниме</small></div></div></div></div>
         </div>
 
         <div data-view="title" hidden>
-          <h2>Безымянная память / Unnamed Memory</h2>
-          <p class="pv-sub">Аниме / Сериалы / Фэнтези</p>
+          <h2>Безымянная память <span style="color:var(--t-muted);font-weight:500">/</span> Unnamed Memory</h2>
+          <p class="pv-sub"><a href="#" data-stay>Аниме</a> / <a href="#" data-stay>Сериалы</a> / <a href="#" data-stay>Романтика</a></p>
           <div class="pv-cols">
             <div>
-              <div class="pv-card">
-                <div class="pv-entry"><i class="pv-poster" data-i="unnamed-memory.webp"></i>
+              <div class="pv-card pv-entry">
+                <div><i class="pv-poster" data-i="unnamed-memory.webp"></i><div class="pv-tools"><span><svg aria-hidden="true"><use href="#i-chat"/></svg></span><span><svg aria-hidden="true"><use href="#i-pen"/></svg></span><span><svg aria-hidden="true"><use href="#i-feather"/></svg></span><span><svg aria-hidden="true"><use href="#i-star"/></svg></span><span><svg aria-hidden="true"><use href="#i-gear"/></svg></span></div><div class="pv-add"><span>+ Добавить в список</span><i class="pv-caret"></i></div></div>
                 <div>
                   <div class="pv-tiles">
-                    <div class="pv-tile"><small>Рейтинг</small><b>7.10</b><span class="pv-stars">★★★★☆</span></div>
+                    <div class="pv-tile"><small><span>Рейтинг</span><span>MAL <b style="font-size:12px;color:var(--t-text)">6.82</b></span></small><div class="pv-score2"><b>7.10</b><div><span class="pv-stars">★★★★☆</span><small>Хорошо</small></div></div></div>
+                    <div class="pv-tile pv-logoTile">ENGI</div>
                     <div class="pv-tile pv-watch"><i></i><strong>Смотреть</strong><span>12 эпизодов</span></div>
                   </div>
-                  <dl class="pv-facts"><div><dt>Тип</dt><dd>TV Сериал</dd></div><div><dt>Длительность эпизода</dt><dd>23 мин.</dd></div><div><dt>Рейтинг</dt><dd>PG-13</dd></div></dl>
-                  <div class="pv-tags"><span class="pv-tag on">Вышло</span><span class="pv-tag">Приключения</span><span class="pv-tag">Фэнтези</span><span class="pv-tag">Романтика</span></div>
+                  <dl class="pv-facts"><div><dt>Тип</dt><dd>TV Сериал</dd></div><div><dt>Эпизоды</dt><dd>12</dd></div><div><dt>Длительность эпизода</dt><dd>23 мин.</dd></div><div><dt>Рейтинг</dt><dd>PG-13</dd></div><div><dt>Первоисточник</dt><dd>Ранобэ</dd></div></dl>
+                  <div class="pv-hr"></div>
+                  <div class="pv-line"><span>Статус</span><span class="pv-tag" style="background:var(--t-accent-strong);color:#fff">завершено</span> с 9 апр. 2024 г. по 25 июня 2024 г.</div>
+                  <div class="pv-line"><span>Жанры</span><span class="pv-tag">Романтика</span><span class="pv-tag">Фэнтези</span><span class="pv-tag">Приключения</span></div>
+                  <div class="pv-line" id="pvAbout"><span>У аниме</span><span class="pv-tag">комментарии</span><span class="pv-tag">рецензии</span></div>
+                  <div class="pv-hr"></div>
+                  <div class="pv-h"><span>Описание</span></div>
                   <p>Принц <a href="#" data-stay>Оскар</a> поднимается в башню ведьмы <a href="#" data-stay>Тинаши</a>, чтобы снять старое проклятие своего рода. Вместо ответа он получает год, который ведьма проведёт рядом с ним во дворце.</p>
-                  <p id="pvAbout"><span style="color:var(--t-muted)">У аниме:</span> <a href="#" data-stay>комментарии</a>, <a href="#" data-stay>рецензии</a></p>
-                </div></div>
+                </div>
               </div>
               <div id="pvOrder" style="display:flex;flex-direction:column">
-                <div class="pv-card" id="pvHeroes"><div class="pv-h"><span>Главные герои</span><span>→</span></div><div class="pv-heroes"><div><i class="pv-poster" data-i="oscar.webp"></i><span>Оскар</span></div><div><i class="pv-poster" data-i="tinasha.webp"></i><span>Тинаша</span></div><div><i class="pv-poster" data-i="ars.webp"></i><span>Арс</span></div><div><i class="pv-poster" data-i="curve.webp"></i><span>Кёрв</span></div></div></div>
-                <div class="pv-card" id="pvRel"><div class="pv-h"><span>Связанное</span><span>→</span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory-2.webp"></i><span><b>Безымянная память 2</b><small>Продолжение, 2025 год</small></span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory-manga.webp"></i><span><b>Безымянная память</b><small>Манга, 2020 год</small></span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory-ranobe.webp"></i><span><b>Безымянная память</b><small>Ранобэ, 2019 год</small></span></div></div>
+                <div class="pv-card" id="pvHeroes"><div class="pv-h go-on"><span>Главные герои</span></div><div class="pv-heroes"><div><i class="pv-poster" data-i="oscar.webp"></i><span>Оскар</span></div><div><i class="pv-poster" data-i="tinasha.webp"></i><span>Тинаша</span></div><div><i class="pv-poster" data-i="ars.webp"></i><span>Арс</span></div><div><i class="pv-poster" data-i="curve.webp"></i><span>Кёрв</span></div><div><i class="pv-poster" data-i="cecilia.webp"></i><span>Сесилия</span></div><div><i class="pv-poster" data-i="doan.webp"></i><span>Доан</span></div></div></div>
+                <div class="pv-card" id="pvRel"><div class="pv-h go-on"><span>Связанное</span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory-2.webp"></i><span><b>Безымянная память 2</b><small>Продолжение, 2025 год</small></span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory-manga.webp"></i><span><b>Безымянная память</b><small>Манга, 2020 год</small></span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory-ranobe.webp"></i><span><b>Безымянная память</b><small>Ранобэ, 2019 год</small></span></div></div>
               </div>
-              <div class="pv-card"><div class="pv-h"><span>Кадры</span><span>→</span></div><div class="pv-frames"><i class="pv-frame" data-i="frames/tower-sunset-small.jpg"></i><i class="pv-frame" data-i="frames/dungeon-small.jpg"></i><i class="pv-frame" data-i="frames/terrace-day-small.jpg"></i></div></div>
+              <div class="pv-card"><div class="pv-h go-on"><span>Кадры</span></div><div class="pv-frames"><i class="pv-frame" data-i="frames/tower-sunset-small.jpg"></i><i class="pv-frame" data-i="frames/dungeon-small.jpg"></i><i class="pv-frame" data-i="frames/terrace-day-small.jpg"></i></div></div>
+              <div class="pv-card"><div class="pv-h go-on" data-go=talk><span>Комментарии</span></div><p style="color:var(--t-muted)">Показать 2 комментария</p></div>
             </div>
             <div><div class="pv-card"><div class="pv-h"><span>Оценки людей</span></div>
-              <div class="pv-chart"><b>10</b><i style="--v:45%"></i><span>675</span><b>9</b><i style="--v:36%"></i><span>536</span><b>8</b><i style="--v:75%"></i><span>1122</span><b>7</b><i style="--v:100%"></i><span>1489</span><b>6</b><i style="--v:67%"></i><span>995</span><b>5</b><i style="--v:34%"></i><span>505</span></div></div>
+              <div class="pv-chart"><b>10</b><i style="--v:45%"></i><span>675</span><b>9</b><i style="--v:36%"></i><span>536</span><b>8</b><i style="--v:75%"></i><span>1122</span><b>7</b><i style="--v:100%"></i><span>1489</span><b>6</b><i style="--v:67%"></i><span>995</span><b>5</b><i style="--v:34%"></i><span>505</span><b>4</b><i style="--v:17%"></i><span>250</span><b>3</b><i style="--v:5%"></i><span>77</span></div></div>
+              <div class="pv-card"><div class="pv-h"><span>В списках у людей</span></div><div class="pv-chart" style="grid-template-columns:auto 1fr 40px"><span>Запланировано</span><i style="--v:91%"></i><b>8239</b><span>Просмотрено</span><i style="--v:100%"></i><b>9071</b><span>Смотрю</span><i style="--v:21%"></i><b>1921</b><span>Брошено</span><i style="--v:17%"></i><b>1569</b></div></div>
               <div class="pv-ad" id="pvAd">Реклама</div></div>
           </div>
         </div>
 
         <div data-view="list" hidden>
-          <h2>Список аниме</h2>
-          <p class="pv-sub">Профиль</p>
+          <h2><i class="pv-back"></i>Ваш ник</h2>
+          <p class="pv-sub"><a href="#" data-stay data-go="profile">Профиль</a></p>
           <div class="pv-cols">
             <div>
-              <div class="pv-group" style="--dot:var(--t-accent)"><header>Смотрю</header><div class="pv-tr h"><span>Название</span><span>Оценка</span><span>Эпизоды</span><span>Тип</span></div><div class="pv-tr"><span>Безымянная память</span><span class="pv-score">8</span><span>7 / 12</span><span class="m">Сериал</span></div><div class="pv-tr"><span>Ван-Пис</span><span class="pv-score">9</span><span>1071</span><span class="m">Сериал</span></div><div class="pv-tr"><span>Сага о Винланде</span><span class="pv-score">–</span><span>3 / 24</span><span class="m">Сериал</span></div></div>
-              <div class="pv-group" style="--dot:#7ddc9a"><header>Просмотрено</header><div class="pv-tr h"><span>Название</span><span>Оценка</span><span>Эпизоды</span><span>Тип</span></div><div class="pv-tr"><span>Вайолет Эвергарден</span><span class="pv-score">10</span><span>13</span><span class="m">Сериал</span></div><div class="pv-tr"><span>Ковбой Бибоп</span><span class="pv-score">9</span><span>26</span><span class="m">Сериал</span></div><div class="pv-tr"><span>Киберпанк: Бегущие по краю</span><span class="pv-score">8</span><span>10</span><span class="m">ONA</span></div><div class="pv-tr"><span>Провожающая в последний путь Фрирен</span><span class="pv-score">10</span><span>28</span><span class="m">Сериал</span></div><div class="pv-tr"><span>Стальной алхимик: Братство</span><span class="pv-score">9</span><span>64</span><span class="m">Сериал</span></div></div>
+              <div class="pv-pills"><span>Запланировано<b>12</b></span><span>Смотрю<b>3</b></span><span>Пересматриваю<b>0</b></span><span>Просмотрено<b>342</b></span><span>Отложено<b>4</b></span><span>Брошено<b>9</b></span></div>
+              <div class="pv-h"><span>Список аниме</span><span class="end"><svg aria-hidden="true"><use href="#i-rows"/></svg><svg aria-hidden="true"><use href="#i-grid"/></svg></span></div>
+              <div class="pv-find">поиск</div>
+              <div class="pv-group" style="--dot:var(--t-accent)"><header>Смотрю<span>свернуть (3)</span></header><div class="pv-tr h"><span>#</span><span>Название</span><span>Оценка</span><span>Эпизоды</span><span>Тип</span></div><div class="pv-tr" data-go=title><span>1</span><span>Безымянная память</span><span class="pv-score">8</span><span>7 / 12</span><span class="m">Сериал</span></div><div class="pv-tr"><span>2</span><span>Ван-Пис <span class="pv-tag fill">онгоинг</span></span><span class="pv-score">9</span><span>1071</span><span class="m">Сериал</span></div><div class="pv-tr"><span>3</span><span>Сага о Винланде</span><span class="pv-score">–</span><span>3 / 24</span><span class="m">Сериал</span></div><footer>Сериалы: 3 &nbsp;/&nbsp; Эпизоды: 1081</footer></div>
+              <div class="pv-group" style="--dot:#8fd67a"><header>Просмотрено<span>свернуть (342)</span></header><div class="pv-tr h"><span>#</span><span>Название</span><span>Оценка</span><span>Эпизоды</span><span>Тип</span></div><div class="pv-tr"><span>1</span><span>Вайолет Эвергарден</span><span class="pv-score">10</span><span>13</span><span class="m">Сериал</span></div><div class="pv-tr"><span>2</span><span>Ковбой Бибоп</span><span class="pv-score">9</span><span>26</span><span class="m">Сериал</span></div><div class="pv-tr"><span>3</span><span>Киберпанк: Бегущие по краю</span><span class="pv-score">8</span><span>10</span><span class="m">ONA</span></div><div class="pv-tr"><span>4</span><span>Провожающая в последний путь Фрирен</span><span class="pv-score">10</span><span>28</span><span class="m">Сериал</span></div><div class="pv-tr"><span>5</span><span>Стальной алхимик: Братство</span><span class="pv-score">9</span><span>64</span><span class="m">Сериал</span></div><footer>Сериалы: 298 &nbsp;/&nbsp; Фильмы: 31 &nbsp;/&nbsp; ONA: 13</footer></div>
             </div>
             <div class="pv-card">
-              <div class="pv-rel" id="pvAvatar" style="margin-bottom:20px"><i class="pv-ava" data-i="tinasha.webp" style="width:56px;height:56px;margin:0"></i><b>Ваш ник</b></div>
-              <span class="pv-lab">Статус в списке</span><div class="pv-field on">Смотрю</div>
-              <span class="pv-lab">Тип</span><div class="pv-field">Любой</div>
-              <span class="pv-lab">Жанры</span><div class="pv-field">Любые</div>
-              <div class="pv-tags"><span class="pv-tag on">Фэнтези</span><span class="pv-tag">Драма</span><span class="pv-tag">Экшен</span></div>
+              <div class="pv-rel" id="pvAvatar" style="margin-bottom:20px"><i class="pv-ava" data-i="tinasha.webp" style="width:56px;height:56px;border-radius:14px"></i><b>Ваш ник</b></div>
+              <div class="pv-h"><span>Фильтры</span></div><span class="pv-lab">Сортировка</span><div class="pv-field on">по моей оценке</div><span class="pv-lab">Статус в списке</span><div class="pv-field">любой</div><span class="pv-lab">Статус выхода</span><div class="pv-field">любой</div><span class="pv-lab">Тип</span><div class="pv-field">любой</div><span class="pv-lab">Жанры</span><div class="pv-field">любой</div><span class="pv-lab">Темы</span><div class="pv-field">любой</div><span class="pv-lab">Сезон и год</span><div class="pv-field">любой</div><span class="pv-lab">Возрастной рейтинг</span><div class="pv-field">любой</div>
             </div>
           </div>
         </div>
 
         <div data-view="profile" hidden>
-          <div class="pv-card pv-head"><i class="av" data-i="tinasha.webp"></i>
-            <div><h2>Ваш ник</h2><p class="pv-sub" style="margin-bottom:14px">на сайте с 2019 г.</p><b>Список аниме</b><div class="pv-total">342</div><div class="pv-tags"><span class="pv-tag">Запланировано 12</span><span class="pv-tag">Смотрю 3</span><span class="pv-tag">Просмотрено 342</span><span class="pv-tag">Отложено 4</span><span class="pv-tag">Брошено 9</span></div></div>
-            <div><div class="pv-h"><span>История</span><span>→</span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span><b>Безымянная память</b><small>Просмотрен 7 эпизод</small></span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="violet-evergarden.webp"></i><span><b>Вайолет Эвергарден</b><small>Просмотрено</small></span></div></div></div>
-          <div class="pv-card pv-cols" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">
-            <div><div class="pv-h"><span>Активность на сайте</span></div><div class="pv-act"><i style="--v:8%"></i><i style="--v:22%"></i><i style="--v:5%"></i><i style="--v:30%"></i><i style="--v:46%"></i><i style="--v:14%"></i><i style="--v:6%"></i><i style="--v:3%"></i><i style="--v:12%"></i><i style="--v:38%"></i><i style="--v:72%"></i><i style="--v:40%"></i><i style="--v:55%"></i><i style="--v:61%"></i><i style="--v:33%"></i><i style="--v:52%"></i><i style="--v:44%"></i><i style="--v:36%"></i><i style="--v:95%"></i><i style="--v:58%"></i></div></div>
-            <div><div class="pv-h"><span>Избранное</span><span>→</span></div><div class="pv-favs"><i class="pv-poster" data-i="tinasha.webp"></i><i class="pv-poster" data-i="oscar.webp"></i><i class="pv-poster" data-i="cecilia.webp"></i><i class="pv-poster" data-i="doan.webp"></i><i class="pv-poster" data-i="ars.webp"></i><i class="pv-poster" data-i="curve.webp"></i></div></div></div>
+          <div class="pv-card pv-head"><div><i class="av" data-i="tinasha.webp"></i><div class="pv-tools"><span><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span><svg aria-hidden="true"><use href="#i-star"/></svg></span></div></div>
+            <div><h2>Ваш ник</h2><p class="pv-sub">на сайте с 2019 г.</p><b>Список аниме</b><div class="pv-total">342</div><div data-go="list"><div class="pv-pills"><span>Запланировано<b>12</b></span><span>Смотрю<b>3</b></span><span>Просмотрено<b>342</b></span><span>Отложено<b>4</b></span><span>Брошено<b>9</b></span></div></div></div>
+            <div><div class="pv-h go-on"><span>История</span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span><b>Безымянная память</b><small>Просмотрен 7 эпизод</small></span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="violet-evergarden.webp"></i><span><b>Вайолет Эвергарден</b><small>Просмотрено, оценка 10</small></span></div></div></div>
+          <div class="pv-card pv-two">
+            <div><div class="pv-h"><span>Время за аниме</span><span class="end" style="color:var(--t-accent);font-size:14px">2 месяца и 1 неделя</span></div><div class="pv-total" style="height:10px;margin:0;background:linear-gradient(var(--t-accent-strong) 0 0) 0/54% 100% no-repeat,rgba(255,255,255,.12)"></div><div class="pv-mile"><span class="ok">1 неделя</span><span class="ok">1 месяц</span><span>3 месяца</span><span>6 месяцев</span><span>1 год</span></div>
+              <div class="pv-h"><span>Активность на сайте</span></div><div class="pv-act"><i style="--v:8%"></i><i style="--v:22%"></i><i style="--v:5%"></i><i style="--v:30%"></i><i style="--v:46%"></i><i style="--v:14%"></i><i style="--v:6%"></i><i style="--v:3%"></i><i style="--v:12%"></i><i style="--v:38%"></i><i style="--v:72%"></i><i style="--v:40%"></i><i style="--v:55%"></i><i style="--v:61%"></i><i style="--v:33%"></i><i style="--v:52%"></i><i style="--v:44%"></i><i style="--v:36%"></i><i style="--v:95%"></i><i style="--v:58%"></i><i style="--v:41%"></i><i style="--v:66%"></i><i style="--v:27%"></i><i style="--v:49%"></i></div></div>
+            <div><div class="pv-h"><span>Друзья</span></div><div class="pv-ppl"><i class="av" data-i="oscar.webp"></i><i class="av" data-i="ars.webp"></i><i class="av" data-i="cecilia.webp"></i><i class="av" data-i="curve.webp"></i><i class="av" data-i="doan.webp"></i><i class="av" data-i="tinasha.webp"></i></div><div class="pv-h go-on"><span>Избранное</span></div><div class="pv-favs"><i class="pv-poster" data-i="tinasha.webp"></i><i class="pv-poster" data-i="oscar.webp"></i><i class="pv-poster" data-i="cecilia.webp"></i><i class="pv-poster" data-i="doan.webp"></i><i class="pv-poster" data-i="ars.webp"></i><i class="pv-poster" data-i="curve.webp"></i></div></div></div>
         </div>
 
         <div data-view="talk" hidden>
-          <h2>Обсуждение: Безымянная память</h2>
-          <p class="pv-sub">Форум / Аниме</p>
-          <div class="pv-card"><div class="pv-h"><span>Комментарии</span><span>→</span></div>
+          <h2><i class="pv-back"></i>Обсуждение аниме</h2>
+          <p class="pv-sub"><a href="#" data-stay>Форум</a> / <a href="#" data-stay>Аниме и манга</a> / <a href="#" data-stay data-go="title">Безымянная память</a></p>
+          <div class="pv-cols"><div class="pv-card"><div class="pv-h go-on" data-go=title><span>Безымянная память</span></div>
             <article class="pv-com"><i class="av" data-i="cecilia.webp"></i><div><header><b>Северянин</b><span>2 часа назад</span></header><div class="pv-body"><p>Первая серия понравилась больше, чем ждал. Башня посреди пустыни на закате выглядит отлично, поставил <a href="#" data-stay>этот кадр</a> на фон.</p><p>Оскар и Тинаша хорошо смотрятся вместе, их разговоры интереснее самих сражений.</p></div></div></article>
             <article class="pv-com"><i class="av" data-i="doan.webp"></i><div><header><b>Кот в сапогах</b><span>час назад</span></header><div class="pv-body"><div class="pv-quote"><b>Северянин</b>их разговоры интереснее самих сражений</div><p>Согласен. После аниме взялся за ранобэ, там на эти разговоры отведено куда больше места.</p></div></div></article>
             <div class="pv-area">Текст комментария</div>
             <span class="pv-btn">Написать</span> <span class="pv-btn q">Предпросмотр</span>
-          </div>
+          </div><div class="pv-card"><div class="pv-h"><span>Аниме</span></div><div data-go="title"><i class="pv-poster" data-i="unnamed-memory.webp"></i><p style="margin:12px 0 0"><b>Безымянная память</b><br><span style="color:var(--t-muted);font-size:13px">TV Сериал, 2024</span></p></div></div></div>
+        </div>
+          <p class="credit">Обложки и кадры принадлежат их правообладателям.</p>
         </div>
       </div></div>
     </div>
   </div>
-  <p class="credit">Обложки и кадры принадлежат их правообладателям.</p>
 </main>
 
 <script src="theme-data.js"></script>
@@ -549,12 +595,11 @@ function css() {
 const pv = $('pv'), LOOK = Object.keys(DEF).filter(k => !OPTS.some(o => o[0] === k));
 const press = (box, val) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === val));
 function render(from) {
-  const { v, shifted, hasImg } = vars();
-  for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) pv.style.setProperty('--t-' + n, v[n] ?? readVar(n));
-  for (const n in v) pv.style.setProperty('--t-' + n, v[n]);
-  if (copy(st.img)) pv.style.setProperty('--t-bg-image', `url("${copy(st.img)}")`);
-  const root = document.documentElement.style; root.setProperty('--ui-accent', v.accent ?? readVar('accent')); root.setProperty('--ui-strong', v['accent-strong'] ?? readVar('accent-strong'));
-  pv.classList.toggle('img', hasImg);
+  const { v, shifted, hasImg } = vars(), root = document.documentElement.style;
+  for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) root.setProperty('--t-' + n, v[n] ?? readVar(n));
+  for (const n in v) root.setProperty('--t-' + n, v[n]);
+  if (copy(st.img)) root.setProperty('--t-bg-image', `url("${copy(st.img)}")`);
+  document.body.classList.toggle('img', hasImg);
   press($('swatches'), st.accent); press($('tone'), st.tone); press($('pos'), st.pos);
   $('pick').value = st.accent; if (from !== 'hex') $('hex').value = st.accent; if (from !== 'img') $('img').value = st.img;
   $('accentNote').hidden = !shifted; $('accentNote').textContent = `Этот цвет плохо читается на тёмном, поэтому в теме он светлее: ${v.accent}.`;
@@ -564,7 +609,7 @@ function render(from) {
   $('pvAbout').hidden = !!st.about; $('pvAvatar').hidden = !!st.avatar; $('pvHeroes').style.order = st.heroes ? 0 : 1; $('pvAd').hidden = !!st.ads; $('pvBug').hidden = !!st.bug; $('pvMissing').classList.toggle('raw', !st.missing);
   $('presets').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', LOOK.every(k => st[k] === (PRESETS[i][1][k] ?? DEF[k]))));
   $('frames').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.img));
-  checkImg();
+  checkImg(); fit();
   try { localStorage.setItem('shiki-theme', pack()); } catch {}
   clearTimeout(histT); histT = setTimeout(record, 350); buttons();
 }
@@ -613,13 +658,28 @@ $('hex').oninput = e => { let h = e.target.value.trim().toLowerCase(); if (h[0] 
 $('hex').onblur = () => { const h = $('hex').value.trim().replace('#', ''); if (/^[0-9a-f]{3}$/i.test(h)) set('accent', '#' + [...h.toLowerCase()].map(x => x + x).join('')); else $('hex').value = st.accent; };
 let imgT; $('img').oninput = e => { clearTimeout(imgT); const v = e.target.value; imgT = setTimeout(() => set('img', v.trim(), 'img'), 350); };
 function fade() { const e = document.querySelector('.pv-in'); e.classList.remove('pv-fade'); void e.offsetWidth; e.classList.add('pv-fade'); }
-function view(v) { if (document.querySelector('[data-view]:not([hidden])').dataset.view === v) return; press($('view'), v); document.querySelectorAll('[data-view]').forEach(e => e.hidden = e.dataset.view !== v); document.querySelector('.pv-scroll').scrollTop = 0; if (st.fade) fade(); }
+const VIEWS = [['home', 'Главная'], ['title', 'Аниме'], ['list', 'Список'], ['profile', 'Профиль'], ['talk', 'Обсуждение']];
+function view(v) {
+  if (document.querySelector('[data-view]:not([hidden])').dataset.view === v) return;
+  press($('view'), v); press($('drop'), v); $('where').textContent = VIEWS.find(x => x[0] === v)[1];
+  document.querySelectorAll('[data-view]').forEach(e => e.hidden = e.dataset.view !== v); document.querySelector('.pv-scroll').scrollTop = 0; if (st.fade) fade();
+}
+function menu(open) { $('drop').hidden = !open; $('menu').setAttribute('aria-expanded', open); }
+// Как на мониторе: страница верстается не уже 1240 px и уменьшается, если места меньше
+function fit() { const w = pv.clientWidth, page = document.querySelector('.pv-page'); page.style.zoom = pv.classList.contains('phone') || innerWidth <= 900 ? 1 : Math.min(1, Math.max(.7, w / 1240)); }
+new ResizeObserver(fit).observe(pv);
 function tab(v) { press($('tabs'), v); document.querySelectorAll('[data-tab]').forEach(e => e.hidden = e.dataset.tab !== v); if (matchMedia('(min-width: 901px)').matches) document.querySelector('.controls').scrollTop = 0; }
 group('tabs', [['ready', 'Готовые'], ['colour', 'Цвет'], ['back', 'Фон'], ['shape', 'Форма'], ['site', 'Сайт']], tab); tab('ready');
-group('view', [['home', 'Главная'], ['title', 'Аниме'], ['list', 'Список'], ['profile', 'Профиль'], ['talk', 'Обсуждение']], view);
-group('device', [['pc', 'Компьютер'], ['phone', 'Телефон']], v => { press($('device'), v); pv.classList.toggle('phone', v === 'phone'); });
+group('view', VIEWS, view); group('drop', VIEWS, v => { menu(false); view(v); }); press($('drop'), 'home');
+group('device', [['pc', 'Компьютер'], ['phone', 'Телефон']], v => { press($('device'), v); pv.classList.toggle('phone', v === 'phone'); fit(); });
 press($('view'), 'home'); press($('device'), 'pc');
-pv.addEventListener('click', e => { if (e.target.closest('[data-stay]')) e.preventDefault(); });
+pv.addEventListener('click', e => {
+  if (e.target.closest('[data-stay]')) e.preventDefault();
+  if (e.target.closest('#menu')) return menu($('drop').hidden);
+  if (!e.target.closest('#drop')) menu(false);
+  const to = e.target.closest('[data-go]'); if (to) view(to.dataset.go);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 function say(t) { $('status').textContent = t; }
 async function toClipboard(t) {
