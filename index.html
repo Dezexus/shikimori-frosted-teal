@@ -101,7 +101,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .preset b { display: block; margin-top: 6px; font-weight: 500; }
 .preset:hover .th { filter: brightness(1.12); }
 .preset[aria-pressed="true"] .th { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
-.frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sub { margin: 28px 0 12px; font-size: 15px; font-weight: 650; } .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .frames button { padding: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: var(--ui-field) center / cover; color: var(--ui-muted); font-size: 13px; }
 .frames button:hover { filter: brightness(1.15); }
 .frames button[aria-pressed="true"] { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
@@ -177,11 +177,20 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
 .pv-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 12px; margin: 0; } .pv-facts dt { color: var(--t-muted); font-size: 12px; } .pv-facts dd { margin: 0; font-weight: 600; }
 .pv-ad { display: grid; place-content: center; height: 150px; margin-bottom: var(--t-space); border-radius: var(--t-r-card); background: #d9dcde; color: #4a5258; font-weight: 650; }
 .pv-bug { position: absolute; z-index: 4; left: 0; top: 42%; padding: 12px 5px; border-radius: 0 12px 12px 0; background: var(--t-s3); color: #fff; font-size: 12px; writing-mode: vertical-rl; transform: rotate(180deg); border-radius: 12px 0 0 12px; }
-.pv-head { display: grid; grid-template-columns: 160px minmax(0, 1fr) 25%; gap: 32px; } .pv-head .pv-tools { grid-template-columns: repeat(3, 1fr); }
-.pv-mile { display: flex; justify-content: space-around; margin: 8px 0 34px; font-size: 12px; color: var(--t-muted); } .pv-mile .ok { color: var(--t-text); } .pv-mile .ok::before { content: "✓ "; color: #8fd67a; }
-.pv-ppl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 28px; } .pv-ppl .av { aspect-ratio: 1; border-radius: 10px; } .pv-head h2 { margin-bottom: 2px; } .pv-head .av { display: block; width: 160px; height: 160px; border-radius: var(--t-r); }
-.pv-total { height: 15px; margin: 8px 0 12px; border-radius: 9px; overflow: hidden; background: linear-gradient(90deg, var(--t-accent-strong) 82%, var(--t-accent-fill) 82% 88%, var(--t-s4) 88%); color: #fff; font-size: 11px; font-weight: 650; line-height: 15px; text-align: center; }
-.pv-act { display: flex; align-items: flex-end; gap: 3px; height: 130px; border-bottom: 1px solid var(--t-s4); } .pv-act i { flex: 1; height: var(--v); border-radius: 5px 5px 0 0; background: var(--t-accent-strong); }
+.pv-head { display: grid; grid-template-columns: 136px minmax(0, 1fr) 27%; gap: 28px 24px; padding-top: 88px; }
+.pv-head::before { content: ""; position: absolute; inset: 1px 1px auto; height: 147px; border-radius: var(--t-r-card) var(--t-r-card) 0 0; background: var(--t-cover) var(--t-cover-position) / cover no-repeat, radial-gradient(60% 170% at 10% 0, rgba(var(--t-accent-rgb), .42), transparent 70%), radial-gradient(60% 180% at 94% 10%, rgba(var(--t-spot2-rgb), .8), transparent 72%), var(--t-accent-deep); }
+.pv-head > * { position: relative; min-width: 0; margin: 0; } .pv-who { align-self: end; min-height: 62px; } .pv-who h2 { margin: 0 0 2px; font-size: 28px; line-height: 34px; } .pv-who p { margin: 0; }
+.pv-head .pv-tools { align-self: end; display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 12px; } .pv-head .pv-tools span { width: 48px; height: 40px; }
+.pv-lists { grid-column: 1 / 3; display: flex; flex-direction: column; } .pv-past { display: flex; flex-direction: column; gap: 10px; } .pv-head .pv-h { margin-bottom: 14px; } .pv-past .pv-h { margin-bottom: 4px; }
+.pv-nums { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; } .pv-nums > span { position: relative; flex: 1 1 104px; padding: 11px 14px; border-radius: 14px; background: rgba(255, 255, 255, .07); font-size: 13px; color: var(--t-muted); } .pv-nums b { display: block; font-size: 24px; line-height: 28px; color: #fff; }
+.pv-nums > span::after { content: ""; position: absolute; top: 14px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.pv-talk { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: auto; padding: 0 16px; border-radius: 14px; background: rgba(255, 255, 255, .07); font-size: 13px; font-weight: 600; } .pv-talk span { white-space: nowrap; padding: 5px 12px; border-radius: 99px; background: rgba(255, 255, 255, .08); }
+.pv-hist { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 70px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 255, 255, .07); font-size: 14px; } .pv-hist .pv-poster { flex: none; width: 38px; border-radius: 8px; } .pv-hist > span { min-width: 0; } .pv-hist b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pv-hist small { color: var(--t-muted); font-size: 12px; line-height: 16px; display: block; }
+.pv-bento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 var(--t-space); } .pv-time { display: flex; flex-direction: column; } .pv-time > b { font-size: 27px; line-height: 34px; color: var(--t-accent); } .pv-time .pv-total { margin: auto 0 0; background: linear-gradient(var(--t-accent-strong) 0 0) 0 / 54% 100% no-repeat, rgba(255, 255, 255, .12); }
+.pv-mile { display: flex; justify-content: space-between; margin: 12px 0 0; font-size: 12px; color: var(--t-muted); } .pv-mile .ok { color: var(--t-text); } .pv-mile .ok::before { content: "✓ "; color: #8fd67a; }
+.pv-ppl { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; } .pv-ppl .av { aspect-ratio: 1; border-radius: 12px; } .pv-head > .av { display: block; box-sizing: border-box; width: 136px; height: 136px; border: 5px solid var(--t-s1); border-radius: 28px; } .pv-head > .av > img { border-radius: 23px; }
+.pv-total { flex: none; height: 8px; margin: 0 0 14px; border-radius: 9px; overflow: hidden; background: linear-gradient(90deg, var(--t-accent-strong) 82%, var(--t-accent-fill) 82% 88%, var(--t-s4) 88%); }
+.pv-act { display: flex; align-items: flex-end; gap: 3px; height: 130px; border-bottom: 1px solid var(--t-s4); } .pv-act i { flex: 1; height: var(--v); border-radius: 5px 5px 0 0; background: linear-gradient(var(--t-accent-fill), var(--t-accent-strong)); }
 .pv-favs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; } .pv-favs .pv-poster { border-radius: var(--t-r-s); }
 .pv-fade { animation: pv-in .24s ease-out; } @keyframes pv-in { from { opacity: .35; } }
 .pv-tiles { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 12px; margin-bottom: 24px; }
@@ -237,7 +246,8 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
   .pv-in { padding: 0 14px 14px; } .pv-top > div { padding: 0 14px; gap: 10px; } .pv-logo { width: auto; font-size: 18px; } .pv-menu, .pv-user > :not(.pv-ava), .pv-top kbd, .pv-chat { display: none !important; }
   .pv h2 { font-size: 23px; }
   .pv-card { padding: min(var(--t-pad), 18px); margin-bottom: min(var(--t-space), 18px); }
-  .pv-cols, .pv-head, .pv-two, .pv-hubs, .pv-news, .pv-entry { grid-template-columns: minmax(0, 1fr); } .pv-entry > :first-child { width: 190px; margin: 0 auto; }
+  .pv-cols, .pv-bento, .pv-two, .pv-hubs, .pv-news, .pv-entry { grid-template-columns: minmax(0, 1fr); } .pv-entry > :first-child { width: 190px; margin: 0 auto; }
+  .pv-head { grid-template-columns: 80px minmax(0, 1fr); padding-top: 84px; gap: 16px; } .pv-head::before { height: 111px; } .pv-head > .av { width: 80px; height: 80px; border-width: 4px; border-radius: 22px; } .pv-head > .av > img { border-radius: 18px; } .pv-head > :is(.pv-lists, .pv-past) { grid-column: 1 / -1; } .pv-who { top: 6px; } .pv-who h2 { margin: 0; font-size: 20px; line-height: 24px; } .pv-who p { line-height: 20px; } .pv-talk span:last-child { display: none; } .pv-head .pv-tools { display: none; } .pv-who { min-height: 0; }
   .pv-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; } .pv-item:nth-child(n + 4) { display: none; }
   .pv-tiles { grid-template-columns: 1fr 1fr; } .pv-watch { grid-column: 1 / -1; } .pv-facts { grid-template-columns: 1fr 1fr; } .pv-heroes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .pv-line { flex-wrap: wrap; } .pv-line > :first-child { width: 100%; }
   .pv-tr { grid-template-columns: 16px minmax(0, 1fr) 54px; padding: 11px 16px; } .pv-tr > :nth-child(n + 4) { display: none; } .pv-h .pv-tag { display: none; }
@@ -297,6 +307,15 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
         <div class="slider"><label for="bgblur">Размытие картинки</label><output></output><input type="range" id="bgblur" min="0" max="30" step="1"></div>
         <span class="cap" id="posCap">Какая часть видна</span>
         <div class="seg" id="pos" role="group" aria-labelledby="posCap"></div>
+      </div>
+      <h3 class="sub">Обложка профиля</h3>
+      <div class="frames" id="covers"></div>
+      <label class="cap" for="cover">Или своя: прямая ссылка на изображение</label>
+      <input type="url" id="cover" placeholder="https://i.imgur.com/…" spellcheck="false" autocomplete="off">
+      <p class="note" id="coverNote"></p>
+      <div id="coverMore" hidden>
+        <span class="cap" id="cposCap">Какая часть видна</span>
+        <div class="seg" id="cpos" role="group" aria-labelledby="cposCap"></div>
       </div>
     </fieldset>
 
@@ -428,13 +447,15 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
         </div>
 
         <div data-view="profile" hidden>
-          <div class="pv-card pv-head"><div><i class="av" data-i="tinasha.webp"></i><div class="pv-tools"><span><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span><svg aria-hidden="true"><use href="#i-star"/></svg></span></div></div>
-            <div><h2>Ваш ник</h2><p class="pv-sub">на сайте с 2019 г.</p><b>Список аниме</b><div class="pv-total">342</div><div data-go="list"><div class="pv-pills"><span>Запланировано<b>12</b></span><span>Смотрю<b>3</b></span><span>Просмотрено<b>342</b></span><span>Отложено<b>4</b></span><span>Брошено<b>9</b></span></div></div></div>
-            <div><div class="pv-h go-on"><span>История</span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span><b>Безымянная память</b><small>Просмотрен 7 эпизод</small></span></div><div class="pv-rel" style="margin-bottom:12px"><i class="pv-poster" data-i="violet-evergarden.webp"></i><span><b>Вайолет Эвергарден</b><small>Просмотрено, оценка 10</small></span></div></div></div>
-          <div class="pv-card pv-two">
-            <div><div class="pv-h"><span>Время за аниме</span><span class="end" style="color:var(--t-accent);font-size:14px">2 месяца и 1 неделя</span></div><div class="pv-total" style="height:10px;margin:0;background:linear-gradient(var(--t-accent-strong) 0 0) 0/54% 100% no-repeat,rgba(255,255,255,.12)"></div><div class="pv-mile"><span class="ok">1 неделя</span><span class="ok">1 месяц</span><span>3 месяца</span><span>6 месяцев</span><span>1 год</span></div>
-              <div class="pv-h"><span>Активность на сайте</span></div><div class="pv-act"><i style="--v:8%"></i><i style="--v:22%"></i><i style="--v:5%"></i><i style="--v:30%"></i><i style="--v:46%"></i><i style="--v:14%"></i><i style="--v:6%"></i><i style="--v:3%"></i><i style="--v:12%"></i><i style="--v:38%"></i><i style="--v:72%"></i><i style="--v:40%"></i><i style="--v:55%"></i><i style="--v:61%"></i><i style="--v:33%"></i><i style="--v:52%"></i><i style="--v:44%"></i><i style="--v:36%"></i><i style="--v:95%"></i><i style="--v:58%"></i><i style="--v:41%"></i><i style="--v:66%"></i><i style="--v:27%"></i><i style="--v:49%"></i></div></div>
-            <div><div class="pv-h"><span>Друзья</span></div><div class="pv-ppl"><i class="av" data-i="oscar.webp"></i><i class="av" data-i="ars.webp"></i><i class="av" data-i="cecilia.webp"></i><i class="av" data-i="curve.webp"></i><i class="av" data-i="doan.webp"></i><i class="av" data-i="tinasha.webp"></i></div><div class="pv-h go-on"><span>Избранное</span></div><div class="pv-favs"><i class="pv-poster" data-i="tinasha.webp"></i><i class="pv-poster" data-i="oscar.webp"></i><i class="pv-poster" data-i="cecilia.webp"></i><i class="pv-poster" data-i="doan.webp"></i><i class="pv-poster" data-i="ars.webp"></i><i class="pv-poster" data-i="curve.webp"></i></div></div></div>
+          <div class="pv-card pv-head"><i class="av" data-i="tinasha.webp"></i><div class="pv-who"><h2>Ваш ник</h2><p class="pv-sub">на сайте с 2019 г.</p></div><div class="pv-tools"><span><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span><svg aria-hidden="true"><use href="#i-star"/></svg></span></div>
+            <div class="pv-lists"><div class="pv-h go-on" data-go="list"><span>Список аниме</span></div><div class="pv-total"></div><div class="pv-nums" data-go="list"><span style="--dot:#7db4ff"><b>12</b>Запланировано</span><span style="--dot:var(--t-accent)"><b>3</b>Смотрю</span><span style="--dot:#7ddb8f"><b>342</b>Просмотрено</span><span style="--dot:#ffc94d"><b>4</b>Отложено</span><span style="--dot:#ff8a7d"><b>9</b>Брошено</span></div><div class="pv-talk">Активность: <span>24 комментария</span><span>2 отзыва</span></div></div>
+            <div class="pv-past"><div class="pv-h go-on"><span>История</span></div><div class="pv-hist"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span><b>Безымянная память</b><small>Просмотрен 7 эпизод<br>2 часа назад</small></span></div><div class="pv-hist"><i class="pv-poster" data-i="violet-evergarden.webp"></i><span><b>Вайолет Эвергарден</b><small>Просмотрено, оценка 10<br>вчера</small></span></div></div></div>
+          <div class="pv-bento">
+            <div class="pv-card pv-time"><div class="pv-h"><span>Время за аниме</span></div><b>2 месяца и 1 неделя</b><div class="pv-total"></div><div class="pv-mile"><span class="ok">1 неделя</span><span class="ok">1 месяц</span><span>3 месяца</span><span>6 месяцев</span><span>1 год</span></div></div>
+            <div class="pv-card"><div class="pv-h"><span>Активность на сайте</span></div><div class="pv-act"><i style="--v:8%"></i><i style="--v:22%"></i><i style="--v:5%"></i><i style="--v:30%"></i><i style="--v:46%"></i><i style="--v:14%"></i><i style="--v:6%"></i><i style="--v:3%"></i><i style="--v:12%"></i><i style="--v:38%"></i><i style="--v:72%"></i><i style="--v:40%"></i><i style="--v:55%"></i><i style="--v:61%"></i><i style="--v:33%"></i><i style="--v:52%"></i><i style="--v:44%"></i><i style="--v:36%"></i><i style="--v:95%"></i><i style="--v:58%"></i><i style="--v:41%"></i><i style="--v:66%"></i><i style="--v:27%"></i><i style="--v:49%"></i></div></div>
+            <div class="pv-card"><div class="pv-h"><span>Друзья</span></div><div class="pv-ppl"><i class="av" data-i="oscar.webp"></i><i class="av" data-i="ars.webp"></i><i class="av" data-i="cecilia.webp"></i><i class="av" data-i="curve.webp"></i><i class="av" data-i="doan.webp"></i><i class="av" data-i="tinasha.webp"></i></div></div>
+            <div class="pv-card"><div class="pv-h go-on"><span>Избранное</span></div><div class="pv-favs"><i class="pv-poster" data-i="tinasha.webp"></i><i class="pv-poster" data-i="oscar.webp"></i><i class="pv-poster" data-i="cecilia.webp"></i><i class="pv-poster" data-i="doan.webp"></i><i class="pv-poster" data-i="ars.webp"></i><i class="pv-poster" data-i="curve.webp"></i></div></div>
+          </div>
         </div>
 
         <div data-view="talk" hidden>
@@ -491,7 +512,7 @@ const ACCENTS = [['#5cd6d0', 'Бирюзовый'], ['#74b8ff', 'Голубой'
 const TONES = [['graphite', 'Графит'], ['black', 'Чёрный'], ['grey', 'Серый'], ['blue', 'Синий'], ['warm', 'Тёплый'], ['accent', 'В тон акценту']];
 const POS = [['top', 'Верх'], ['center', 'Центр'], ['bottom', 'Низ']];
 const OPTS = [['heroes', 'Герои выше «Связанного»'], ['about', 'Скрыть строку «У аниме»'], ['avatar', 'Скрыть аватар в фильтрах списка'], ['bug', 'Прятать «Сообщить об ошибке»'], ['missing', 'Заменить заглушку картинок'], ['fade', 'Плавные переходы страниц'], ['ads', 'Скрыть рекламу']];
-const DEF = { accent: '#5cd6d0', tone: 'graphite', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, heroes: 1, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0 };
+const DEF = { accent: '#5cd6d0', tone: 'graphite', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, heroes: 1, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0 };
 const SLIDERS = { glow: '%', dim: '%', bgblur: ' px', round: ' px', space: ' px', width: ' px', read: ' px', glass: '%', blur: ' px' };
 let st = { ...DEF };
 const SITE = 'https://shikimori.io/';
@@ -511,7 +532,8 @@ function clean(o) {
   if (/^#[0-9a-f]{6}$/i.test(o.accent)) r.accent = o.accent.toLowerCase();
   if (TONES.some(t => t[0] === o.tone)) r.tone = o.tone;
   if (POS.some(t => t[0] === o.pos)) r.pos = o.pos;
-  if (typeof o.img === 'string') r.img = o.img.slice(0, 2000);
+  if (POS.some(t => t[0] === o.cpos)) r.cpos = o.cpos;
+  for (const k of ['img', 'cover']) if (typeof o[k] === 'string') r[k] = o[k].slice(0, 2000);
   for (const k in SLIDERS) { const n = parseFloat(o[k]), e = $(k); if (Number.isFinite(n)) r[k] = Math.min(+e.max, Math.max(+e.min, Math.round(n))); }
   for (const [k] of OPTS) if (o[k] != null) r[k] = +o[k] ? 1 : 0;
   return r;
@@ -575,12 +597,14 @@ function calc() {
   const u = safeUrl(st.img);
   v['bg-image'] = u ? `url("${u}")` : 'none';
   v['bg-dim'] = frac(st.dim / 100); v['bg-blur'] = st.bgblur + 'px'; v['bg-position'] = st.pos;
+  const c = safeUrl(st.cover);
+  v.cover = c ? `url("${c}")` : 'none'; v['cover-position'] = st.cpos;
   v['r-card'] = st.round + 'px'; v.r = Math.round(st.round * 2 / 3) + 'px'; v['r-s'] = Math.round(st.round * 5 / 12) + 'px';
   v.pad = v.space = st.space + 'px'; v.width = st.width + 'px'; v.read = st.read + 'px';
   v.blur = st.blur ? `blur(${st.blur}px) saturate(1.5)` : 'none';
   v.glass = `rgba(${list(surf.s1)}, ${frac(st.glass / 100)})`;
   v['glass-pop'] = `rgba(${list(surf.pop)}, ${st.blur ? '.82' : '.97'})`;
-  return { v, shifted, hasImg: !!u };
+  return { v, shifted, hasImg: !!u, hasCover: !!c };
 }
 
 function css() {
@@ -592,24 +616,25 @@ function css() {
 }
 
 /* ---------- Отрисовка ---------- */
-const pv = $('pv'), LOOK = Object.keys(DEF).filter(k => !OPTS.some(o => o[0] === k));
+const pv = $('pv'), LOOK = Object.keys(DEF).filter(k => k !== 'cover' && k !== 'cpos' && !OPTS.some(o => o[0] === k));
 const press = (box, val) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === val));
 function render(from) {
-  const { v, shifted, hasImg } = vars(), root = document.documentElement.style;
+  const { v, shifted, hasImg, hasCover } = vars(), root = document.documentElement.style;
   for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) root.setProperty('--t-' + n, v[n] ?? readVar(n));
   for (const n in v) root.setProperty('--t-' + n, v[n]);
   if (copy(st.img)) root.setProperty('--t-bg-image', `url("${copy(st.img)}")`);
+  if (copy(st.cover)) root.setProperty('--t-cover', `url("${copy(st.cover)}")`);
   document.body.classList.toggle('img', hasImg);
-  press($('swatches'), st.accent); press($('tone'), st.tone); press($('pos'), st.pos);
-  $('pick').value = st.accent; if (from !== 'hex') $('hex').value = st.accent; if (from !== 'img') $('img').value = st.img;
+  press($('swatches'), st.accent); press($('tone'), st.tone); press($('pos'), st.pos); press($('cpos'), st.cpos);
+  $('pick').value = st.accent; if (from !== 'hex') $('hex').value = st.accent; if (from !== 'img') $('img').value = st.img; if (from !== 'cover') $('cover').value = st.cover;
   $('accentNote').hidden = !shifted; $('accentNote').textContent = `Этот цвет плохо читается на тёмном, поэтому в теме он светлее: ${v.accent}.`;
   for (const k in SLIDERS) { const e = $(k); e.value = st[k]; e.style.setProperty('--fill', (st[k] - e.min) / (e.max - e.min) * 100 + '%'); e.parentElement.querySelector('output').textContent = (k === 'blur' || k === 'bgblur') && !st[k] ? 'нет' : st[k] + SLIDERS[k]; }
   for (const [k] of OPTS) $('o-' + k).checked = !!st[k];
-  $('imgMore').hidden = !hasImg; $('dimNote').hidden = st.dim >= 40; $('glassNote').hidden = !(hasImg && st.glass < 60);
+  $('imgMore').hidden = !hasImg; $('coverMore').hidden = !hasCover; $('dimNote').hidden = st.dim >= 40; $('glassNote').hidden = !(hasImg && st.glass < 60);
   $('pvAbout').hidden = !!st.about; $('pvAvatar').hidden = !!st.avatar; $('pvHeroes').style.order = st.heroes ? 0 : 1; $('pvAd').hidden = !!st.ads; $('pvBug').hidden = !!st.bug; $('pvMissing').classList.toggle('raw', !st.missing);
   $('presets').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', LOOK.every(k => st[k] === (PRESETS[i][1][k] ?? DEF[k]))));
-  $('frames').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.img));
-  checkImg(); fit();
+  for (const [id, k] of [['frames', 'img'], ['covers', 'cover']]) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[k]));
+  checkImg('img'); checkImg('cover'); fit();
   try { localStorage.setItem('shiki-theme', pack()); } catch {}
   clearTimeout(histT); histT = setTimeout(record, 350); buttons();
 }
@@ -619,19 +644,19 @@ let past = [], at = -1, histT;
 function record() { clearTimeout(histT); const p = pack(); if (past[at] !== p) { past = past.slice(0, at + 1); past.push(p); if (past.length > 200) past.shift(); at = past.length - 1; } buttons(); }
 function buttons() { $('undo').disabled = at < 1 && past[at] === pack(); $('redo').disabled = at >= past.length - 1 || past[at] !== pack(); }
 function go(d) { record(); if (past[at + d] == null) return; at += d; st = unpack(past[at]); say(''); render(); }
-let lastImg = null;
-function checkImg() {
-  if (st.img === lastImg) return; lastImg = st.img;
-  const n = $('imgNote'), tell = (t, c = '') => { n.textContent = t; n.className = 'note ' + c; };
-  if (!st.img.trim()) return tell('Подойдёт ссылка с i.imgur.com, i.ibb.co или raw.githubusercontent.com.');
-  const u = safeUrl(st.img);
+const lastImg = {};
+function checkImg(k) {
+  if (st[k] === lastImg[k]) return; lastImg[k] = st[k];
+  const n = $(k + 'Note'), tell = (t, c = '') => { n.textContent = t; n.className = 'note ' + c; };
+  if (!st[k].trim()) return tell(k === 'cover' ? 'Лучше широкая картинка, от 1300 px. Без неё на обложке градиент в цветах темы.' : 'Подойдёт ссылка с i.imgur.com, i.ibb.co или raw.githubusercontent.com.');
+  const u = safeUrl(st[k]);
   if (!u) return tell('Нужна полная ссылка, которая начинается с https://', 'bad');
-  const direct = DIRECT.test(new URL(u).hostname), mine = st.img;
+  const direct = DIRECT.test(new URL(u).hostname), mine = st[k];
   tell('Проверяю картинку…');
   const im = new Image();
-  im.onload = () => mine === st.img && (direct ? tell('Картинка открывается.') : tell('Картинка открывается, но на Шикимори может не загрузиться: сайт пропускает такие ссылки через свой прокси, а он часто не отвечает. Надёжнее i.imgur.com или i.ibb.co.', 'warn'));
-  im.onerror = () => mine === st.img && tell('По этой ссылке картинка не открывается. Нужен адрес самого изображения, а не страницы с ним.', 'bad');
-  im.src = copy(st.img) || u;
+  im.onload = () => mine === st[k] && (direct ? tell('Картинка открывается.') : tell('Картинка открывается, но на Шикимори может не загрузиться: сайт пропускает такие ссылки через свой прокси, а он часто не отвечает. Надёжнее i.imgur.com или i.ibb.co.', 'warn'));
+  im.onerror = () => mine === st[k] && tell('По этой ссылке картинка не открывается. Нужен адрес самого изображения, а не страницы с ним.', 'bad');
+  im.src = copy(st[k]) || u;
 }
 
 /* ---------- События ---------- */
@@ -648,15 +673,15 @@ for (const [name, p] of PRESETS) {
   i.style.cssText = `--r:${Math.round(full.round / 1.7)}px;--card:${g('glass')};--btn:${g('accent-strong')};--acc:${g('accent')}`;
   th.append(i); b.append(th, n); b.onclick = () => { for (const k of LOOK) st[k] = full[k]; say(''); render(); }; $('presets').append(b);
 }
-FRAMES.forEach(([, t], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = frame(i); b.title = t; b.setAttribute('aria-label', 'Фон: ' + t); b.style.backgroundImage = `url("${copy(frame(i), true)}")`; b.onclick = () => set('img', st.img === frame(i) ? '' : frame(i)); $('frames').append(b); });
+for (const [id, k, name] of [['frames', 'img', 'Фон: '], ['covers', 'cover', 'Обложка: ']]) FRAMES.forEach(([, t], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = frame(i); b.title = t; b.setAttribute('aria-label', name + t); b.style.backgroundImage = `url("${copy(frame(i), true)}")`; b.onclick = () => { set(k, st[k] === frame(i) ? '' : frame(i)); if (k === 'cover') view('profile'); }; $(id).append(b); });
 for (const [c, t] of ACCENTS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch'; b.dataset.v = c; b.title = t; b.setAttribute('aria-label', t); b.style.setProperty('--c', c); b.onclick = () => set('accent', c); $('swatches').append(b); }
-group('tone', TONES, v => set('tone', v)); group('pos', POS, v => set('pos', v));
+group('tone', TONES, v => set('tone', v)); group('pos', POS, v => set('pos', v)); group('cpos', POS, v => { set('cpos', v); view('profile'); });
 for (const [k, t] of OPTS) { const l = document.createElement('label'), i = document.createElement('input'); l.className = 'switch'; i.type = 'checkbox'; i.id = 'o-' + k; i.onchange = () => { set(k, i.checked ? 1 : 0); if (SHOW[k]) view(SHOW[k][0]); const t = SHOW[k] && $(SHOW[k][1]); if (t && !t.hidden) t.scrollIntoView({ block: 'center' }); if (k === 'fade' && st.fade) fade(); }; l.append(t, i); $('opts').append(l); }
 for (const k in SLIDERS) $(k).oninput = e => set(k, +e.target.value);
 $('pick').oninput = e => set('accent', e.target.value.toLowerCase());
 $('hex').oninput = e => { let h = e.target.value.trim().toLowerCase(); if (h[0] !== '#') h = '#' + h; if (/^#[0-9a-f]{3}$/.test(h)) return; if (/^#[0-9a-f]{6}$/.test(h)) set('accent', h, 'hex'); };
 $('hex').onblur = () => { const h = $('hex').value.trim().replace('#', ''); if (/^[0-9a-f]{3}$/i.test(h)) set('accent', '#' + [...h.toLowerCase()].map(x => x + x).join('')); else $('hex').value = st.accent; };
-let imgT; $('img').oninput = e => { clearTimeout(imgT); const v = e.target.value; imgT = setTimeout(() => set('img', v.trim(), 'img'), 350); };
+for (const k of ['img', 'cover']) { let wait; $(k).oninput = e => { clearTimeout(wait); const v = e.target.value; wait = setTimeout(() => { set(k, v.trim(), k); if (k === 'cover' && v.trim()) view('profile'); }, 350); }; }
 function fade() { const e = document.querySelector('.pv-in'); e.classList.remove('pv-fade'); void e.offsetWidth; e.classList.add('pv-fade'); }
 const VIEWS = [['home', 'Главная'], ['title', 'Аниме'], ['list', 'Список'], ['profile', 'Профиль'], ['talk', 'Обсуждение']];
 function view(v) {
