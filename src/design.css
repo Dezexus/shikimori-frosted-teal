@@ -534,13 +534,13 @@ form.rate-edit a.remove { color: #ff9c8f !important; }
 :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry .c-poster { margin-bottom: 12px !important; }
 :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry .c-poster img { display: block; border-radius: var(--t-r) !important; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); }
 @media (min-width: 1024px) {
-  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry { display: grid; grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 32px; }
+  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry { display: grid; grid-template-columns: var(--t-poster) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 32px; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry::after { display: none !important; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry > :is(.c-image, .c-about, .c-description) { width: auto !important; float: none !important; margin: 0 !important; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry > .c-image { grid-column: 1; grid-row: 1 / span 3; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry > :is(.c-about, .c-description) { grid-column: 2; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry .c-image > .cc { display: block !important; margin: 0 0 12px !important; }
-  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry .c-poster :is(.b-image, img) { width: 232px !important; }
+  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry .c-poster :is(.b-image, img) { width: var(--t-poster) !important; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry .c-actions { margin: 0 !important; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-subposter-actions { display: grid !important; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
   :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-subposter-action { display: flex !important; align-items: center; justify-content: center; width: auto !important; height: 36px !important; margin: 0 !important; border-radius: var(--t-r-s); background: var(--tile); transition: background-color .15s ease; }
@@ -716,9 +716,7 @@ form.rate-edit a.remove { color: #ff9c8f !important; }
 /* герои выше связанного */
 :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .l-content .resources-loader { display: flex; flex-direction: column; }
 :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .l-content .resources-loader > * { flex: none; min-width: 0; }
-/* @opt heroes */
 :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .l-content .resources-loader > .cc-characters { order: -1; }
-/* @end */
 
 /* --- Связанное и авторы --- */
 :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .cc-related-authors .b-options-floated { font-size: 12px; }
@@ -1581,11 +1579,13 @@ html { scroll-padding-top: calc(var(--top-menu-height) + 12px); }
 /* @opt nohot */
 .b-hot_topics-v2:not(.red-alert) { display: none !important; }
 /* @end */
-/* @opt noupd */
-.p-dashboards-show .v2 > .block2:has(> .db-updates) { display: none !important; }
+/* @opt newstext */
+.p-dashboards-show .news_wall .b-news_wall-topic .poster { display: none !important; }
 /* @end */
-/* @opt nomore */
-.p-dashboards-show .v2 > .block2:has(> .other-news) { display: none !important; }
+/* @opt nosect */
+.p-dashboards-show .v2 .fc-user-sections { display: block; }
+.p-dashboards-show .v2 .fc-user-sections .f-user { width: auto; margin: 0; }
+.p-dashboards-show .v2 .fc-user-sections .f-sections { display: none !important; }
 /* @end */
 /* @opt score */
 @media (hover: hover) {
@@ -1597,20 +1597,131 @@ html { scroll-padding-top: calc(var(--top-menu-height) + 12px); }
 body:not(.p-user_rates-index) .b-catalog_entry:is(.completed, .dropped) .image-cutter { opacity: .35; transition: opacity .15s; }
 body:not(.p-user_rates-index) .b-catalog_entry:is(.completed, .dropped):hover .image-cutter { opacity: 1; }
 /* @end */
-/* @opt nostat */
-:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-animes-menu > .block:is(:has(> #rates_scores_stats), :has(> #rates_statuses_stats)) { display: none !important; }
+/* @opt mark */
+/* режим обложек: вместо карандаша круглая кнопка на обложке, при наведении раскрывается в «Отметить» */
+.p-user_rates-index .list-posters .user_rate .edit-user_rate {
+  --mark: 36px; display: flex; align-items: center; justify-content: center; top: auto; right: auto; bottom: 51px; left: 8px; z-index: 3;
+  width: var(--mark); height: var(--mark); border-radius: 999px; overflow: hidden; background: var(--t-accent-strong); box-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+  font: 600 13px/var(--mark) var(--t-font); white-space: nowrap; transition: width .18s ease, background-color .15s ease;
+}
+.p-user_rates-index .list-posters .user_rate:hover .edit-user_rate { display: flex; }
+.p-user_rates-index .list-posters .user_rate .edit-user_rate::before {
+  content: "+"; position: static; flex: none; width: auto; height: auto; margin: 0; background: none; font: 500 24px/var(--mark) var(--t-font); -webkit-font-feature-settings: normal; font-feature-settings: normal;
+}
+.p-user_rates-index .list-posters .user_rate .edit-user_rate::after { content: none; }
+.p-user_rates-index .list-posters .user_rate .edit-user_rate:hover { background: var(--t-accent-press); }
+.p-user_rates-index .list-posters .user_rate > .text:not(.hidden) { padding-bottom: 50px; }
+@media (hover: hover) {
+  .p-user_rates-index .list-posters:not(header:is(.status-1, .status-9) + *) .user_rate:not(:hover) .edit-user_rate { display: none; }
+  .p-user_rates-index .list-posters .user_rate:hover .edit-user_rate { width: calc(100% - 16px); }
+  .p-user_rates-index .list-posters .user_rate:hover .edit-user_rate::after { content: "Отметить"; position: static; flex: none; width: auto; margin: 0; padding: 0 0 0 8px; font: inherit; }
+}
+/* окно правки: обложка слева, серии крупно, остальное в одну строку */
+body:has(> .b-modal .b-user_rate-extended) .b-shade.active { background: rgba(0, 0, 0, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.b-modal:has(> .inner > .b-user_rate-extended) { max-width: 720px; }
+.b-modal > .inner:has(> .b-user_rate-extended) {
+  max-width: 700px; padding: 24px; box-sizing: border-box; border-radius: 26px; background: var(--t-s1) !important; box-shadow: var(--t-edge), 0 30px 80px rgba(0, 0, 0, .7); animation: mark-in .18s ease-out;
+}
+@keyframes mark-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+@media (prefers-reduced-motion: reduce) { .b-modal > .inner:has(> .b-user_rate-extended) { animation: none; } }
+.b-user_rate-extended { display: grid; grid-template: "art name" auto "art form" 1fr / 190px minmax(0, 1fr); gap: 16px 26px; }
+.b-user_rate-extended > .subheadline {
+  grid-area: name; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; height: auto; margin: 0 !important; padding: 0 !important; border: 0; border-radius: 0; background: none !important; box-shadow: none;
+  font-size: 21px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; white-space: normal; color: #fff;
+}
+.b-user_rate-extended > .cc { display: contents; }
+.b-user_rate-extended > .cc::before, .b-user_rate-extended > .cc::after { content: none; }
+.b-user_rate-extended > .cc > .c-column.c-column { float: none; width: auto; min-width: 0; margin: 0 !important; }
+.b-user_rate-extended > .cc > .c-column:first-child { grid-area: form; }
+.b-user_rate-extended > .cc > .c-column:last-child { grid-area: art; }
+.b-user_rate-extended .b-catalog_entry { width: 100% !important; margin: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+.b-user_rate-extended .b-catalog_entry > .cover { float: none; width: 100%; margin: 0; }
+.b-user_rate-extended .b-catalog_entry :is(.content, .title) { display: none; }
+.b-user_rate-extended .b-catalog_entry .misc { display: block; margin-top: 10px; color: var(--t-muted); font-size: 12px; text-align: center; }
+
+.b-user_rate-extended form.rate-edit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 12px; margin: 0; padding: 0; }
+.b-user_rate-extended form.rate-edit::before, .b-user_rate-extended form.rate-edit::after { content: none; }
+.b-user_rate-extended form.rate-edit > * { grid-column: 1 / -1; order: 5; min-width: 0; margin: 0; }
+.b-user_rate-extended form.rate-edit > :is(input[type="hidden"], .delete-button.hidden) { display: none; }
+.b-user_rate-extended form.rate-edit > :is(.user_rate_episodes, .user_rate_chapters, .user_rate_volumes) { order: 1; position: relative; }
+.b-user_rate-extended form.rate-edit > .user_rate_score { order: 2; grid-column: span 5; }
+.b-user_rate-extended form.rate-edit > .user_rate_status { order: 3; grid-column: span 4; }
+.b-user_rate-extended form.rate-edit > .user_rate_rewatches { order: 4; grid-column: span 3; }
+.b-user_rate-extended form.rate-edit > a.remove { order: 6; grid-column: span 4; align-self: center; border: 0; font-size: 13px; opacity: .8; }
+.b-user_rate-extended form.rate-edit > a.remove:hover { opacity: 1; }
+.b-user_rate-extended form.rate-edit > .buttons { order: 7; grid-column: span 8; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.b-user_rate-extended form.rate-edit label { display: block; float: none; width: auto; margin: 0 0 6px; overflow: hidden; font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; text-overflow: ellipsis; }
+.b-user_rate-extended form.rate-edit :is(select, input[type="number"], textarea) { width: 100% !important; max-width: none !important; margin: 0; border: 1px solid transparent !important; border-radius: 13px !important; background-color: rgba(255, 255, 255, .07) !important; font-size: 14px; color: #fff; transition: background-color .15s ease, border-color .15s ease; }
+.b-user_rate-extended form.rate-edit :is(select, input[type="number"], textarea):hover { background-color: rgba(255, 255, 255, .11) !important; }
+.b-user_rate-extended form.rate-edit :is(select, input[type="number"], textarea):focus { border-color: var(--t-accent) !important; outline: 0; }
+.b-user_rate-extended form.rate-edit :is(select, input[type="number"]) { height: 42px !important; padding: 0 14px !important; }
+.b-user_rate-extended form.rate-edit select { -webkit-appearance: none; appearance: none; padding-right: 32px !important; background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMiIgaGVpZ2h0PSI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTEuNTAwIDEuNTAwIDQuNTAwIDQuNTAwIDQuNTAwLTQuNTAwIi8+PC9zdmc+") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; text-overflow: ellipsis; cursor: pointer; }
+.b-user_rate-extended form.rate-edit select option { background: var(--t-field); color: #fff; }
+.b-user_rate-extended form.rate-edit > .user_rate_rewatches input { -moz-appearance: textfield; appearance: textfield; }
+.b-user_rate-extended form.rate-edit > .user_rate_rewatches input::-webkit-inner-spin-button { display: none; }
+.b-user_rate-extended form.rate-edit textarea { display: block; height: 66px; min-height: 0; padding: 11px 14px !important; line-height: 20px; }
+.b-user_rate-extended form.rate-edit > .buttons :is(input[type="submit"], button) { flex: 0 1 170px; height: 44px; margin: 0; padding: 0 20px; border-radius: 14px; font-size: 14px; font-weight: 600; line-height: 44px; }
+.b-user_rate-extended form.rate-edit > .buttons { flex-direction: row; }
+.b-user_rate-extended form.rate-edit > .buttons .cancel { float: none; flex: none; height: 44px; margin: 0 !important; box-sizing: border-box; padding: 0 16px; border: 0; border-radius: 14px; color: var(--t-muted); font: 500 14px/44px var(--t-font) !important; }
+.b-user_rate-extended form.rate-edit > .buttons .cancel:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+
+.b-user_rate-extended form.rate-edit > :is(.user_rate_episodes, .user_rate_chapters, .user_rate_volumes) input[type="number"] {
+  height: 68px !important; padding: 0 0 0 20px !important; border-radius: 18px !important; font-size: 30px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; -moz-appearance: auto;
+}
+/* штатные стрелки числа: повёрнуты набок, поэтому слева «−», справа «+» */
+.b-user_rate-extended form.rate-edit > :is(.user_rate_episodes, .user_rate_chapters, .user_rate_volumes) input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none; appearance: none; opacity: 1; width: 66px; height: 124px; margin: -29px 29px; transform: rotate(90deg); cursor: pointer;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NiIgaGVpZ2h0PSIxMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTMzIDIzdjE2TTI1IDMxaDE2TTMzIDg1djE2Ii8+PC9zdmc+") center / 66px 124px no-repeat, linear-gradient(var(--t-accent-strong) 50%, rgba(255, 255, 255, .13) 50%);
+  -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NiIgaGVpZ2h0PSIxMjQiPjxyZWN0IHg9IjciIHk9IjciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgcng9IjEzIi8+PHJlY3QgeD0iNyIgeT0iNjUiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgcng9IjEzIi8+PC9zdmc+") center / 66px 124px no-repeat; mask: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NiIgaGVpZ2h0PSIxMjQiPjxyZWN0IHg9IjciIHk9IjciIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgcng9IjEzIi8+PHJlY3QgeD0iNyIgeT0iNjUiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1MiIgcng9IjEzIi8+PC9zdmc+") center / 66px 124px no-repeat;
+}
+/* «из 12» берётся из ограничения поля; 9999 означает, что число серий неизвестно */
+@supports (width: attr(max type(<length>))) {
+  .b-user_rate-extended form.rate-edit > .b-input > input[max]:not([max="9999"]) { counter-reset: rate-total attr(max type(<integer>)); }
+  .b-user_rate-extended form.rate-edit > :is(.user_rate_episodes, .user_rate_chapters, .user_rate_volumes):has(> input[max]:not([max="9999"]))::after {
+    content: "из " counter(rate-total); position: absolute; top: 0; right: 4px; color: var(--t-muted); font-size: 12px; font-weight: 500; line-height: 16px; font-variant-numeric: tabular-nums;
+  }
+}
+@media (max-width: 767px) {
+  .b-modal > .inner:has(> .b-user_rate-extended) { padding: 18px; border-radius: 22px; }
+  .b-user_rate-extended { grid-template: "art name" auto "form form" auto / 64px minmax(0, 1fr); gap: 18px 14px; align-items: center; }
+  .b-user_rate-extended > .subheadline { font-size: 18px; }
+  .b-user_rate-extended .b-catalog_entry .misc { display: none; }
+  .b-user_rate-extended .b-catalog_entry img { border-radius: 10px !important; }
+  .b-user_rate-extended form.rate-edit > :is(.user_rate_score, .user_rate_status) { grid-column: span 6; }
+  .b-user_rate-extended form.rate-edit > :is(.user_rate_rewatches, .buttons, a.remove) { grid-column: 1 / -1; }
+  .b-user_rate-extended form.rate-edit > .buttons { order: 6; }
+  .b-user_rate-extended form.rate-edit > .buttons :is(input[type="submit"], button) { flex: 1; }
+  .b-user_rate-extended form.rate-edit > a.remove { order: 7; justify-self: center; }
+}
 /* @end */
-/* @opt nosoc */
-:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-animes-menu > :is(.b-favoured, .block:has(> .b-clubs), .block:has(> .subheadline > [data-href$="/collections"])) { display: none !important; }
+/* @opt norate */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-info-right > .block:has(.scores) { display: none !important; }
 /* @end */
-/* @opt nosim */
-:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .l-content .resources-loader > .block:has(> .cc-similar) { display: none !important; }
+/* @opt nomal */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-info-right .b-mal_score { display: none !important; }
 /* @end */
-/* @opt norev */
-:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .l-content > .block:has(> .b-reviews_navigation) { display: none !important; }
+/* @opt nostudio */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-info-right > .block:has(.studio-logo) { display: none !important; }
 /* @end */
-/* @opt nocom */
-:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .l-content > :is(#comments-head, #comments-head + div) { display: none !important; }
+/* @opt nowatch */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-info-right > :is(.watch-online, .b-watch_banner) { display: none !important; }
+/* @end */
+/* @opt norank */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-info-right > :is(.b-top_rank, .contest_winners) { display: none !important; }
+/* @end */
+/* @opt descup */
+@media (min-width: 1024px) {
+  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry > .c-description { grid-row: 1; margin: 0 0 24px !important; padding: 0 0 24px; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .b-db_entry > .c-about { grid-row: 2; }
+}
+/* @end */
+/* @opt herobig */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-characters .cc { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 20px; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-characters .cc > .c-column.b-catalog_entry.c-character { background: none; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-characters .b-catalog_entry .cover { display: block; padding: 0; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-characters .b-catalog_entry .image-decor { display: block; width: 100%; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-characters .b-catalog_entry .image-cutter { height: auto; aspect-ratio: 5 / 7; border-radius: var(--t-r); }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-characters .b-catalog_entry .title { margin-top: 10px; }
 /* @end */
 /* @opt offtop */
 .b-comment:has(> .inner > .markers > .b-offtopic_marker:not([style*="none"], .off)) { display: none !important; }
