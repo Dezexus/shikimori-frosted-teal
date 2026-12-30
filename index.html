@@ -40,6 +40,8 @@ legend { display: block; width: 100%; margin-bottom: 16px; padding: 9px 14px; bo
 .swatch { position: relative; aspect-ratio: 1; padding: 0; border-radius: 12px; background: var(--c); }
 .swatch:hover { filter: brightness(1.1); }
 .swatch[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; margin: auto; width: 12px; height: 7px; border: solid #0c1012; border-width: 0 0 3px 3px; transform: translateY(-2px) rotate(-45deg); }
+.colour input[type="color"] { border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
+.link { margin: 8px 0 0; padding: 0; background: none; color: var(--t-link); font-size: 13px; } .link:hover { color: var(--t-link-hover); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
 .colour { display: flex; align-items: center; gap: 8px; }
 .colour input[type="color"] { width: 40px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
@@ -92,13 +94,16 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .tabs button { flex: 1; height: 34px; padding: 0 4px; border-radius: 99px; background: none; color: var(--ui-muted); font-size: 13px; }
 .tabs button:hover { color: var(--ui-text); }
 .tabs button[aria-pressed="true"] { background: var(--ui-hover); color: var(--ui-text); font-weight: 600; }
-.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.preset { padding: 0; background: none; text-align: left; }
-.preset .th { position: relative; display: block; height: 92px; overflow: hidden; border-radius: 13px; background-size: cover; background-position: center; }
-.preset .th i { position: absolute; left: 14px; right: 14px; top: 16px; bottom: -14px; border-radius: var(--r); background: var(--card); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
-.preset .th i::before { content: ""; position: absolute; left: 13px; top: 14px; width: 26px; height: 36px; border-radius: 6px; background: rgba(255, 255, 255, .16); }
-.preset .th i::after { content: ""; position: absolute; left: 50px; right: 13px; top: 14px; height: 36px; background: linear-gradient(rgba(255, 255, 255, .8) 0 0) 0 2px / 70% 5px no-repeat, linear-gradient(rgba(255, 255, 255, .3) 0 0) 0 13px / 100% 4px no-repeat, linear-gradient(var(--btn) 0 0) 0 24px / 46% 12px no-repeat, linear-gradient(var(--acc) 0 0) 100% 28px / 40% 4px no-repeat; }
-.preset b { display: block; margin-top: 6px; font-weight: 500; }
+.presets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.presets h3 { grid-column: 1 / -1; margin: 8px 0 -4px; font-size: 14px; font-weight: 600; } .presets h3:first-child { margin-top: 0; }
+.preset { align-self: start; min-width: 0; padding: 0; background: none; text-align: left; }
+.preset .th { position: relative; display: block; height: 104px; overflow: hidden; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.preset .th > i { position: absolute; left: 12px; right: 12px; top: 12px; height: 64px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.preset .th > i::before { content: ""; position: absolute; left: 9px; top: 9px; width: 32px; height: 46px; border-radius: 6px; background: linear-gradient(150deg, var(--acc), var(--deep) 55%, var(--sec)); }
+.preset .th > i::after { content: ""; position: absolute; left: 50px; right: 10px; top: 11px; height: 43px; background: linear-gradient(#f5f6f7 0 0) 0 0 / 78% 5px no-repeat, linear-gradient(rgba(255, 255, 255, .38) 0 0) 0 11px / 100% 3px no-repeat, linear-gradient(rgba(255, 255, 255, .38) 0 0) 0 18px / 60% 3px no-repeat, radial-gradient(circle closest-side, var(--acc) 92%, transparent) 100% 31px / 8px 8px no-repeat; }
+.preset .th > i > u { position: absolute; left: 50px; bottom: 9px; width: 34px; height: 13px; border-radius: 5px; background: var(--btn); }
+.preset .th > s { position: absolute; left: 12px; right: 12px; bottom: 10px; display: flex; gap: 4px; } .preset .th > s > span { flex: 1; height: 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.preset b { display: block; margin-top: 7px; font-weight: 600; } .preset small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t-muted); font-size: 12px; line-height: 16px; }
 .preset:hover .th { filter: brightness(1.12); }
 .preset[aria-pressed="true"] .th { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
 .sub { margin: 28px 0 12px; font-size: 15px; font-weight: 650; } .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -281,9 +286,9 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
     <div class="tabs" id="tabs" role="group" aria-label="Разделы настроек"></div>
 
     <fieldset data-tab="ready">
-      <legend>Готовые варианты</legend>
+      <legend>Цветовые профили</legend>
       <div class="presets" id="presets"></div>
-      <p class="note">Возьмите за основу и поправьте в соседних разделах.</p>
+      <p class="note">Профиль меняет только цвета: картинка, форма и блоки останутся вашими.</p>
     </fieldset>
 
     <fieldset data-tab="colour">
@@ -296,6 +301,10 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
       <p class="note warn" id="accentNote" hidden></p>
       <span class="cap" id="toneCap">Оттенок фона и карточек</span>
       <div class="seg" id="tone" role="group" aria-labelledby="toneCap"></div>
+      <div class="row" id="tintRow"><label for="tintHex">Цвет карточек</label><span class="colour"><input type="color" id="tint" aria-label="Выбрать цвет карточек"><input type="text" id="tintHex" maxlength="7" spellcheck="false" autocomplete="off"></span></div>
+      <p class="note warn" id="tintNote" hidden>Карточки остаются тёмными, чтобы белый текст читался: от этого цвета взят оттенок.</p>
+      <div class="row"><label for="secondHex">Второй цвет</label><span class="colour"><input type="color" id="second" aria-label="Выбрать второй цвет"><input type="text" id="secondHex" maxlength="7" spellcheck="false" autocomplete="off"></span></div>
+      <button type="button" class="link" id="secondAuto">Подобрать к акценту</button>
       <div class="slider"><label for="glow">Цветные пятна на фоне</label><output></output><input type="range" id="glow" min="0" max="100" step="5"></div>
     </fieldset>
 
@@ -516,10 +525,10 @@ const WHITE = [255, 255, 255];
 
 /* ---------- Настройки ---------- */
 const ACCENTS = [['#5cd6d0', 'Бирюзовый'], ['#74b8ff', 'Голубой'], ['#7ddc9a', 'Зелёный'], ['#c3d96b', 'Лаймовый'], ['#ffc65c', 'Янтарный'], ['#ff9d6b', 'Оранжевый'], ['#c4ccd2', 'Серый']];
-const TONES = [['graphite', 'Графит'], ['black', 'Чёрный'], ['grey', 'Серый'], ['blue', 'Синий'], ['warm', 'Тёплый'], ['accent', 'В тон акценту']];
+const TONES = [['graphite', 'Графит'], ['black', 'Чёрный'], ['grey', 'Серый'], ['blue', 'Синий'], ['warm', 'Тёплый'], ['accent', 'В тон акценту'], ['own', 'Свой']];
 const POS = [['top', 'Верх'], ['center', 'Центр'], ['bottom', 'Низ']];
 const OPTS = [['heroes', 'Герои выше «Связанного»'], ['about', 'Скрыть строку «У аниме»'], ['avatar', 'Скрыть аватар в фильтрах списка'], ['bug', 'Прятать «Сообщить об ошибке»'], ['missing', 'Заменить заглушку картинок'], ['fade', 'Плавные переходы страниц'], ['ads', 'Скрыть рекламу']];
-const DEF = { accent: '#5cd6d0', tone: 'graphite', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, heroes: 1, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0 };
+const DEF = { accent: '#5cd6d0', tone: 'graphite', tint: '#1a2025', second: '', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, heroes: 1, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0 };
 const SLIDERS = { glow: '%', dim: '%', bgblur: ' px', round: ' px', space: ' px', width: ' px', read: ' px', glass: '%', blur: ' px' };
 let st = { ...DEF };
 const SITE = 'https://shikimori.io/';
@@ -527,16 +536,20 @@ const SITE = 'https://shikimori.io/';
 const FRAMES = [["65605e57793e92df44fb8ba937d2cf55e0652ec6.jpg?1712686049","Башня днём","tower-day"],["b82cc109dde2c7c31d2eaa79786c239c0d6d4dd7.jpg?1712686064","Башня на закате","tower-sunset"],["f5c267707340d2cb44c9a624e5fa5c5aed55b83b.jpg?1712686072","Терраса ночью","terrace-night"],["0b73fda06370170b13ee71467f74827970165266.jpg?1712686067","Подземелье","dungeon"],["4c5de43b88aa265a8a0c4c7b19d19f493f656355.jpg?1712686056","Терраса днём","terrace-day"],["fd24d1c78c551538f40563b5e99b19e4ea500cc2.jpg?1712686062","Винтовая шахта","shaft"]];
 const frame = i => SITE + 'system/screenshots/original/' + FRAMES[i][0];
 const copy = (url, small) => { const f = FRAMES.find((x, i) => frame(i) === url); return f && 'demo/frames/' + f[2] + (small ? '-small' : '') + '.jpg'; };
-const PRESETS = [
-  ['Матовое стекло', {}], ['Закат', { accent: '#ffc65c', tone: 'warm', img: frame(1), dim: 55, glass: 76 }],
-  ['Лазурная башня', { accent: '#74b8ff', tone: 'blue', img: frame(0), dim: 70, glass: 78 }], ['Полночь', { accent: '#74b8ff', tone: 'black', glow: 35 }],
-  ['Хвоя', { accent: '#7ddc9a', tone: 'accent', glow: 80 }], ['Терракота', { accent: '#ff9d6b', tone: 'warm', round: 30 }],
-  ['Терраса ночью', { accent: '#5cd6d0', tone: 'blue', img: frame(2), dim: 60, glass: 70 }], ['Строгий', { accent: '#c4ccd2', tone: 'grey', glow: 0, blur: 0, glass: 100, round: 12, space: 20 }]];
+// Цветовые профили: название, пояснение, акцент, цвет карточек, второй цвет, сила пятен
+const PROFILES = [
+  ['Холодные', [['Матовое стекло', 'бирюза и графит'], ['Глубина', 'лазурь и море', '#5cc8ea', '#12262f', '#1d7f8c', 90], ['Северное сияние', 'мята и синий', '#86e3b4', '#17222d', '#3a76c4', 100], ['Иней', 'голубой и сталь', '#a9d3f2', '#1c2732', '#5b86a8', 70]]],
+  ['Тёплые', [['Янтарь', 'мёд и глина', '#f6c465', '#262018', '#a5562c', 80], ['Терракота', 'глина и охра', '#f3a078', '#2a1f1a', '#94692c', 80], ['Кофе со сливками', 'сливки и какао', '#e6cba8', '#251f1b', '#85603f', 75], ['Матча', 'молодой чай и мох', '#c6d984', '#20251b', '#5f8748', 75]]],
+  ['На контрасте', [['Латунь и индиго', 'золото на тёмно-синем', '#e8c67c', '#171e30', '#3b62ad', 95], ['Медь и бирюза', 'тёплое на холодном', '#f0ab80', '#14272a', '#1f9391', 90], ['Хвоя и янтарь', 'огонёк в лесу', '#eec56c', '#17241d', '#2f8259', 95], ['Коралл и сталь', 'коралл на синем', '#ff9f84', '#1d242b', '#4b7396', 85]]],
+  ['Спокойные', [['Полночь', 'чёрный с синевой', '#8fbcff', '#11151f', '#2c5ba6', 55], ['Обсидиан', 'чёрный для OLED', '#74dfd2', '#0d1011', '#1f5c63', 30], ['Графит', 'только серый', '#c3ccd4', '#1f2225', '#5a6873', 40], ['Лес ночью', 'приглушённый зелёный', '#9ccf96', '#151d18', '#37684a', 60]]]];
+const COLOUR = ['accent', 'tone', 'tint', 'second', 'glow'];
+const PRESETS = PROFILES.flatMap(([, list]) => list.map(([name, about, accent, tint, second, glow]) => [name, accent ? { accent, tone: 'own', tint, second, glow } : {}, about]));
 
 // Любые внешние данные (ссылка, память браузера) проходят эту проверку
 function clean(o) {
   const r = { ...DEF };
   if (/^#[0-9a-f]{6}$/i.test(o.accent)) r.accent = o.accent.toLowerCase();
+  for (const k of ['tint', 'second']) if (/^#[0-9a-f]{6}$/i.test(o[k])) r[k] = o[k].toLowerCase();
   if (TONES.some(t => t[0] === o.tone)) r.tone = o.tone;
   if (POS.some(t => t[0] === o.pos)) r.pos = o.pos;
   if (POS.some(t => t[0] === o.cpos)) r.cpos = o.cpos;
@@ -568,6 +581,7 @@ function vars(o) {
 }
 function calc() {
   const v = {}, acc = toLch(hex2rgb(st.accent)), surf = {};
+  const base = toLch(src.s1), own = toLch(hex2rgb(st.tint)), low = Math.min(.29, Math.max(.13, own[0]));
   for (const n in src) {
     let c = src[n];
     if (st.tone !== 'graphite') {
@@ -577,6 +591,7 @@ function calc() {
       if (st.tone === 'blue') { H = 262; C = .02 + L * .06; }
       if (st.tone === 'warm') { H = 78; C = .006 + L * .02; }
       if (st.tone === 'accent') { H = acc[2]; C = Math.min(.02 + L * .05, acc[1] * .5); }
+      if (st.tone === 'own') { C = Math.min(own[1], .05) * Math.min(1.5, .55 + .45 * L / base[0]); H = own[2]; L = n === 'bg' ? Math.max(.03, L + (low - base[0]) * .9) : L + (low - base[0]) * (L > .35 ? .6 : 1); }
       c = toRgb([L, C, H]);
     }
     surf[n] = c;
@@ -586,20 +601,26 @@ function calc() {
   let shifted = false;
   if (st.accent !== DEF.accent) {
     const [L, C, H] = acc, over = x => contrast(x, surf.s2) >= 5;
-    const main = until([L, C, H], .01, over); shifted = main[0] - L > .015;
-    const strong = until([.53, Math.min(C, .13), H], -.01, x => contrast(x, WHITE) >= 5.4);
+    const main = until([L, C, H], .01, over), D = H - 24 * Math.max(0, 1 - Math.abs(H - 86) / 32); shifted = main[0] - L > .015;
+    const strong = until([.53, Math.min(C, .13), D], -.01, x => contrast(x, WHITE) >= 5.4);
     const put = (n, c, t) => { const x = toRgb(c); v[n] = rgb2hex(x); if (t) v[n + '-rgb'] = list(x); };
     if (shifted) put('accent', main, 1); else { v.accent = st.accent; v['accent-rgb'] = list(hex2rgb(st.accent)); }
     put('accent-strong', strong, 1);
     put('link', until([Math.max(main[0] + .03, .8), C * .75, H], .01, x => contrast(x, surf.s2) >= 6.5), 1);
     put('link-hover', [.94, C * .4, H]);
-    put('accent-deep', [strong[0] - .11, strong[1] * .8, H]);
-    put('accent-press', [strong[0] - .07, strong[1] * .9, H]);
-    put('accent-fill', [.62, Math.min(C, .13), H]);
+    put('accent-deep', [strong[0] - .11, strong[1] * .8, D]);
+    put('accent-press', [strong[0] - .07, strong[1] * .9, D]);
+    put('accent-fill', [.62, Math.min(C, .13), (H + D) / 2]);
     put('on-accent', [.94, C * .25, H]);
     const far = H > 215 && H < 330 ? -1 : 1; // у синих соседний оттенок берём в сторону бирюзы, а не фиолетового
-    for (const [n, l, d] of [[1, .55, 0], [2, .47, 38 * far], [3, .5, far < 0 ? -60 : -32]]) v['spot' + n + '-rgb'] = list(toRgb([l, Math.min(C, .1), (H + d + 360) % 360]));
+    for (const [n, l, d] of [[1, .55, 0], [2, .47, 38 * far], [3, .5, far < 0 ? -60 : -32]]) v['spot' + n + '-rgb'] = list(toRgb([l, Math.min(C, .1), (D + d + 360) % 360]));
   }
+  let second = st.second;
+  if (second) {
+    const [L, C, H] = toLch(hex2rgb(second)), turn = ((H - acc[2] + 540) % 360) - 180, l = Math.min(.58, Math.max(.4, L)), c = Math.min(C, .12);
+    v['spot2-rgb'] = list(toRgb([l, c, H]));
+    v['spot3-rgb'] = list(toRgb([l, c, H - turn * .15]));
+  } else second = rgb2hex((v['spot2-rgb'] ?? readVar('spot2-rgb')).split(',').map(Number));
   v.glow = frac(st.glow / 100);
   const u = safeUrl(st.img);
   v['bg-image'] = u ? `url("${u}")` : 'none';
@@ -611,7 +632,7 @@ function calc() {
   v.blur = st.blur ? `blur(${st.blur}px) saturate(1.5)` : 'none';
   v.glass = `rgba(${list(surf.s1)}, ${frac(st.glass / 100)})`;
   v['glass-pop'] = `rgba(${list(surf.pop)}, ${st.blur ? '.82' : '.97'})`;
-  return { v, shifted, hasImg: !!u, hasCover: !!c };
+  return { v, shifted, hasImg: !!u, hasCover: !!c, second, dark: st.tone === 'own' && Math.abs(low - own[0]) > .02 };
 }
 
 function css() {
@@ -623,23 +644,23 @@ function css() {
 }
 
 /* ---------- Отрисовка ---------- */
-const pv = $('pv'), LOOK = Object.keys(DEF).filter(k => k !== 'cover' && k !== 'cpos' && !OPTS.some(o => o[0] === k));
+const pv = $('pv');
 const press = (box, val) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === val));
 function render(from) {
-  const { v, shifted, hasImg, hasCover } = vars(), root = document.documentElement.style;
+  const { v, shifted, hasImg, hasCover, second, dark } = vars(), root = document.documentElement.style;
   for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) root.setProperty('--t-' + n, v[n] ?? readVar(n));
   for (const n in v) root.setProperty('--t-' + n, v[n]);
   if (copy(st.img)) root.setProperty('--t-bg-image', `url("${copy(st.img)}")`);
   if (copy(st.cover)) root.setProperty('--t-cover', `url("${copy(st.cover)}")`);
   document.body.classList.toggle('img', hasImg);
   press($('swatches'), st.accent); press($('tone'), st.tone); press($('pos'), st.pos); press($('cpos'), st.cpos);
-  $('pick').value = st.accent; if (from !== 'hex') $('hex').value = st.accent; if (from !== 'img') $('img').value = st.img; if (from !== 'cover') $('cover').value = st.cover;
+  $('pick').value = st.accent; if (from !== 'hex') $('hex').value = st.accent; $('tint').value = st.tint; if (from !== 'tintHex') $('tintHex').value = st.tint; $('second').value = second; if (from !== 'secondHex') $('secondHex').value = second; $('tintRow').hidden = st.tone !== 'own'; $('tintNote').hidden = !dark; $('secondAuto').hidden = !st.second; if (from !== 'img') $('img').value = st.img; if (from !== 'cover') $('cover').value = st.cover;
   $('accentNote').hidden = !shifted; $('accentNote').textContent = `Этот цвет плохо читается на тёмном, поэтому в теме он светлее: ${v.accent}.`;
   for (const k in SLIDERS) { const e = $(k); e.value = st[k]; e.style.setProperty('--fill', (st[k] - e.min) / (e.max - e.min) * 100 + '%'); e.parentElement.querySelector('output').textContent = (k === 'blur' || k === 'bgblur') && !st[k] ? 'нет' : st[k] + SLIDERS[k]; }
   for (const [k] of OPTS) $('o-' + k).checked = !!st[k];
   $('imgMore').hidden = !hasImg; $('coverMore').hidden = !hasCover; $('dimNote').hidden = st.dim >= 40; $('glassNote').hidden = !(hasImg && st.glass < 60);
   $('pvAbout').hidden = !!st.about; $('pvAvatar').hidden = !!st.avatar; $('pvHeroes').style.order = st.heroes ? 0 : 1; $('pvAd').hidden = !!st.ads; $('pvBug').hidden = !!st.bug; $('pvMissing').classList.toggle('raw', !st.missing);
-  $('presets').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', LOOK.every(k => st[k] === (PRESETS[i][1][k] ?? DEF[k]))));
+  $('presets').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', COLOUR.every(k => st[k] === (PRESETS[i][1][k] ?? DEF[k]) || k === 'tint' && st.tone !== 'own')));
   for (const [id, k] of [['frames', 'img'], ['covers', 'cover']]) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[k]));
   checkImg('img'); checkImg('cover'); fit();
   try { localStorage.setItem('shiki-theme', pack()); } catch {}
@@ -671,23 +692,31 @@ const set = (k, val, from) => { st[k] = val; $('status').textContent = ''; rende
 const group = (id, items, fn) => { for (const [v, t] of items) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = t; b.onclick = () => fn(v); $(id).append(b); } };
 const SHOW = { heroes: ['title', 'pvHeroes'], about: ['title', 'pvAbout'], ads: ['title', 'pvAd'], avatar: ['list', 'pvAvatar'], missing: ['home', 'pvMissing'] };
 document.querySelectorAll('[data-i]').forEach(e => { const k = e.dataset.i, m = document.createElement('img'); m.alt = ''; m.loading = 'lazy'; m.onerror = () => m.remove(); m.src = 'demo/' + k; e.append(m); });
-for (const [name, p] of PRESETS) {
-  const full = { ...DEF, ...p }, { v } = vars(full), g = n => v[n] ?? readVar(n), b = document.createElement('button'), th = document.createElement('span'), i = document.createElement('i'), n = document.createElement('b');
-  const spot = (x, y, k) => `radial-gradient(90px 70px at ${x} ${y}, rgba(${g(k)}, ${.5 * full.glow / 100}), transparent)`;
-  b.type = 'button'; b.className = 'preset'; th.className = 'th'; n.textContent = name;
-  const small = p.img && copy(p.img, true);
-  th.style.background = small ? `linear-gradient(rgba(${g('bg-rgb')}, ${full.dim / 160}) 0 0), url("${small}") center / cover, ${g('bg')}` : `${spot('0%', '0%', 'spot1-rgb')}, ${spot('100%', '30%', 'spot2-rgb')}, ${g('bg')}`;
-  i.style.cssText = `--r:${Math.round(full.round / 1.7)}px;--card:${g('glass')};--btn:${g('accent-strong')};--acc:${g('accent')}`;
-  th.append(i); b.append(th, n); b.onclick = () => { for (const k of LOOK) st[k] = full[k]; say(''); render(); }; $('presets').append(b);
+let shown = 0;
+for (const [title, items] of PROFILES) {
+  const h = document.createElement('h3'); h.textContent = title; $('presets').append(h);
+  for (const [name, p, about] of PRESETS.slice(shown, shown += items.length)) {
+    const full = { ...DEF, ...p }, { v } = vars({ ...full }), g = n => v[n] ?? readVar(n), el = (tag, ...kids) => { const e = document.createElement(tag); e.append(...kids); return e; };
+    const spot = (x, y, k) => `radial-gradient(100px 80px at ${x} ${y}, rgba(${g(k)}, ${.75 * full.glow / 100}), transparent)`;
+    const chips = el('s'), card = el('i', el('u')), th = el('span', card, chips), b = el('button', th, el('b', name), el('small', about));
+    b.type = 'button'; b.className = 'preset'; th.className = 'th';
+    th.style.background = `${spot('0%', '0%', 'spot1-rgb')}, ${spot('100%', '40%', 'spot2-rgb')}, ${spot('50%', '120%', 'spot3-rgb')}, ${g('bg')}`;
+    card.style.cssText = `--card:${g('glass')};--btn:${g('accent-strong')};--acc:${g('accent')};--deep:${g('accent-deep')};--sec:rgb(${g('spot2-rgb')})`;
+    for (const c of [g('accent'), g('accent-strong'), `rgb(${g('spot2-rgb')})`, g('s2'), g('s1')]) { const x = el('span'); x.style.background = c; chips.append(x); }
+    b.onclick = () => { for (const k of COLOUR) st[k] = full[k]; say(''); render(); }; $('presets').append(b);
+  }
 }
 for (const [id, k, name] of [['frames', 'img', 'Фон: '], ['covers', 'cover', 'Обложка: ']]) FRAMES.forEach(([, t], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = frame(i); b.title = t; b.setAttribute('aria-label', name + t); b.style.backgroundImage = `url("${copy(frame(i), true)}")`; b.onclick = () => { set(k, st[k] === frame(i) ? '' : frame(i)); if (k === 'cover') view('profile'); }; $(id).append(b); });
 for (const [c, t] of ACCENTS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch'; b.dataset.v = c; b.title = t; b.setAttribute('aria-label', t); b.style.setProperty('--c', c); b.onclick = () => set('accent', c); $('swatches').append(b); }
-group('tone', TONES, v => set('tone', v)); group('pos', POS, v => set('pos', v)); group('cpos', POS, v => { set('cpos', v); view('profile'); });
+group('tone', TONES, v => set('tone', v));
+$('secondAuto').onclick = () => set('second', ''); group('pos', POS, v => set('pos', v)); group('cpos', POS, v => { set('cpos', v); view('profile'); });
 for (const [k, t] of OPTS) { const l = document.createElement('label'), i = document.createElement('input'); l.className = 'switch'; i.type = 'checkbox'; i.id = 'o-' + k; i.onchange = () => { set(k, i.checked ? 1 : 0); if (SHOW[k]) view(SHOW[k][0]); const t = SHOW[k] && $(SHOW[k][1]); if (t && !t.hidden) t.scrollIntoView({ block: 'center' }); if (k === 'fade' && st.fade) fade(); }; l.append(t, i); $('opts').append(l); }
 for (const k in SLIDERS) $(k).oninput = e => set(k, +e.target.value);
-$('pick').oninput = e => set('accent', e.target.value.toLowerCase());
-$('hex').oninput = e => { let h = e.target.value.trim().toLowerCase(); if (h[0] !== '#') h = '#' + h; if (/^#[0-9a-f]{3}$/.test(h)) return; if (/^#[0-9a-f]{6}$/.test(h)) set('accent', h, 'hex'); };
-$('hex').onblur = () => { const h = $('hex').value.trim().replace('#', ''); if (/^[0-9a-f]{3}$/i.test(h)) set('accent', '#' + [...h.toLowerCase()].map(x => x + x).join('')); else $('hex').value = st.accent; };
+for (const [k, pick, hex] of [['accent', 'pick', 'hex'], ['tint', 'tint', 'tintHex'], ['second', 'second', 'secondHex']]) {
+  $(pick).oninput = e => set(k, e.target.value.toLowerCase());
+  $(hex).oninput = e => { let h = e.target.value.trim().toLowerCase(); if (h[0] !== '#') h = '#' + h; if (/^#[0-9a-f]{6}$/.test(h)) set(k, h, hex); };
+  $(hex).onblur = () => { const h = $(hex).value.trim().replace('#', ''); if (/^[0-9a-f]{3}$/i.test(h)) set(k, '#' + [...h.toLowerCase()].map(x => x + x).join('')); else render(); };
+}
 for (const k of ['img', 'cover']) { let wait; $(k).oninput = e => { clearTimeout(wait); const v = e.target.value; wait = setTimeout(() => { set(k, v.trim(), k); if (k === 'cover' && v.trim()) view('profile'); }, 350); }; }
 function fade() { const e = document.querySelector('.pv-in'); e.classList.remove('pv-fade'); void e.offsetWidth; e.classList.add('pv-fade'); }
 const VIEWS = [['home', 'Главная'], ['title', 'Аниме'], ['list', 'Список'], ['profile', 'Профиль'], ['talk', 'Обсуждение']];
