@@ -106,10 +106,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 .preset b { display: block; margin-top: 7px; font-weight: 600; } .preset small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t-muted); font-size: 12px; line-height: 16px; }
 .preset:hover .th { filter: brightness(1.12); }
 .preset[aria-pressed="true"] .th { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
-.sub { margin: 28px 0 12px; font-size: 15px; font-weight: 650; } .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.frames button { padding: 0; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: var(--ui-field) center / cover; color: var(--ui-muted); font-size: 13px; }
-.frames button:hover { filter: brightness(1.15); }
-.frames button[aria-pressed="true"] { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.sub { margin: 28px 0 12px; font-size: 15px; font-weight: 650; }
 dialog { width: min(440px, calc(100vw - 32px)); padding: 26px; border: 0; border-radius: var(--t-r-card); background: var(--t-s1); color: var(--ui-text); box-shadow: 0 24px 70px rgba(0, 0, 0, .6); }
 dialog::backdrop { background: rgba(0, 0, 0, .6); }
 dialog h2 { margin: 0 0 14px; font-size: 19px; }
@@ -310,9 +307,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
 
     <fieldset data-tab="back">
       <legend>Картинка на фон</legend>
-      <div class="frames" id="frames"></div>
-      <p class="note">Кадры из «Безымянной памяти».</p>
-      <label class="cap" for="img">Или своя: прямая ссылка на изображение</label>
+      <label class="cap" for="img">Прямая ссылка на изображение</label>
       <input type="url" id="img" placeholder="https://i.imgur.com/…" spellcheck="false" autocomplete="off">
       <p class="note" id="imgNote"></p>
       <div id="imgMore" hidden>
@@ -323,8 +318,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
         <div class="seg" id="pos" role="group" aria-labelledby="posCap"></div>
       </div>
       <h3 class="sub">Обложка профиля</h3>
-      <div class="frames" id="covers"></div>
-      <label class="cap" for="cover">Или своя: прямая ссылка на изображение</label>
+      <label class="cap" for="cover">Прямая ссылка на изображение</label>
       <input type="url" id="cover" placeholder="https://i.imgur.com/…" spellcheck="false" autocomplete="off">
       <p class="note" id="coverNote"></p>
       <div id="coverMore" hidden>
@@ -531,11 +525,6 @@ const OPTS = [['heroes', 'Герои выше «Связанного»'], ['abou
 const DEF = { accent: '#5cd6d0', tone: 'graphite', tint: '#1a2025', second: '', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, heroes: 1, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0 };
 const SLIDERS = { glow: '%', dim: '%', bgblur: ' px', round: ' px', space: ' px', width: ' px', read: ' px', glass: '%', blur: ' px' };
 let st = { ...DEF };
-const SITE = 'https://shikimori.io/';
-// Кадры-фоны: в тему идёт адрес на Шикимори, на этой странице показывается копия из demo/frames
-const FRAMES = [["65605e57793e92df44fb8ba937d2cf55e0652ec6.jpg?1712686049","Башня днём","tower-day"],["b82cc109dde2c7c31d2eaa79786c239c0d6d4dd7.jpg?1712686064","Башня на закате","tower-sunset"],["f5c267707340d2cb44c9a624e5fa5c5aed55b83b.jpg?1712686072","Терраса ночью","terrace-night"],["0b73fda06370170b13ee71467f74827970165266.jpg?1712686067","Подземелье","dungeon"],["4c5de43b88aa265a8a0c4c7b19d19f493f656355.jpg?1712686056","Терраса днём","terrace-day"],["fd24d1c78c551538f40563b5e99b19e4ea500cc2.jpg?1712686062","Винтовая шахта","shaft"]];
-const frame = i => SITE + 'system/screenshots/original/' + FRAMES[i][0];
-const copy = (url, small) => { const f = FRAMES.find((x, i) => frame(i) === url); return f && 'demo/frames/' + f[2] + (small ? '-small' : '') + '.jpg'; };
 // Цветовые профили: название, пояснение, акцент, цвет карточек, второй цвет, сила пятен
 const PROFILES = [
   ['Холодные', [['Матовое стекло', 'бирюза и графит'], ['Глубина', 'лазурь и море', '#5cc8ea', '#12262f', '#1d7f8c', 90], ['Северное сияние', 'мята и синий', '#86e3b4', '#17222d', '#3a76c4', 100], ['Иней', 'голубой и сталь', '#a9d3f2', '#1c2732', '#5b86a8', 70]]],
@@ -650,8 +639,6 @@ function render(from) {
   const { v, shifted, hasImg, hasCover, second, dark } = vars(), root = document.documentElement.style;
   for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) root.setProperty('--t-' + n, v[n] ?? readVar(n));
   for (const n in v) root.setProperty('--t-' + n, v[n]);
-  if (copy(st.img)) root.setProperty('--t-bg-image', `url("${copy(st.img)}")`);
-  if (copy(st.cover)) root.setProperty('--t-cover', `url("${copy(st.cover)}")`);
   document.body.classList.toggle('img', hasImg);
   press($('swatches'), st.accent); press($('tone'), st.tone); press($('pos'), st.pos); press($('cpos'), st.cpos);
   $('pick').value = st.accent; if (from !== 'hex') $('hex').value = st.accent; $('tint').value = st.tint; if (from !== 'tintHex') $('tintHex').value = st.tint; $('second').value = second; if (from !== 'secondHex') $('secondHex').value = second; $('tintRow').hidden = st.tone !== 'own'; $('tintNote').hidden = !dark; $('secondAuto').hidden = !st.second; if (from !== 'img') $('img').value = st.img; if (from !== 'cover') $('cover').value = st.cover;
@@ -661,7 +648,6 @@ function render(from) {
   $('imgMore').hidden = !hasImg; $('coverMore').hidden = !hasCover; $('dimNote').hidden = st.dim >= 40; $('glassNote').hidden = !(hasImg && st.glass < 60);
   $('pvAbout').hidden = !!st.about; $('pvAvatar').hidden = !!st.avatar; $('pvHeroes').style.order = st.heroes ? 0 : 1; $('pvAd').hidden = !!st.ads; $('pvBug').hidden = !!st.bug; $('pvMissing').classList.toggle('raw', !st.missing);
   $('presets').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', COLOUR.every(k => st[k] === (PRESETS[i][1][k] ?? DEF[k]) || k === 'tint' && st.tone !== 'own')));
-  for (const [id, k] of [['frames', 'img'], ['covers', 'cover']]) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st[k]));
   checkImg('img'); checkImg('cover'); fit();
   try { localStorage.setItem('shiki-theme', pack()); } catch {}
   clearTimeout(histT); histT = setTimeout(record, 350); buttons();
@@ -684,7 +670,7 @@ function checkImg(k) {
   const im = new Image();
   im.onload = () => mine === st[k] && (direct ? tell('Картинка открывается.') : tell('Картинка открывается, но на Шикимори может не загрузиться: сайт пропускает такие ссылки через свой прокси, а он часто не отвечает. Надёжнее i.imgur.com или i.ibb.co.', 'warn'));
   im.onerror = () => mine === st[k] && tell('По этой ссылке картинка не открывается. Нужен адрес самого изображения, а не страницы с ним.', 'bad');
-  im.src = copy(st[k]) || u;
+  im.src = u;
 }
 
 /* ---------- События ---------- */
@@ -706,7 +692,6 @@ for (const [title, items] of PROFILES) {
     b.onclick = () => { for (const k of COLOUR) st[k] = full[k]; say(''); render(); }; $('presets').append(b);
   }
 }
-for (const [id, k, name] of [['frames', 'img', 'Фон: '], ['covers', 'cover', 'Обложка: ']]) FRAMES.forEach(([, t], i) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = frame(i); b.title = t; b.setAttribute('aria-label', name + t); b.style.backgroundImage = `url("${copy(frame(i), true)}")`; b.onclick = () => { set(k, st[k] === frame(i) ? '' : frame(i)); if (k === 'cover') view('profile'); }; $(id).append(b); });
 for (const [c, t] of ACCENTS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch'; b.dataset.v = c; b.title = t; b.setAttribute('aria-label', t); b.style.setProperty('--c', c); b.onclick = () => set('accent', c); $('swatches').append(b); }
 group('tone', TONES, v => set('tone', v));
 $('secondAuto').onclick = () => set('second', ''); group('pos', POS, v => set('pos', v)); group('cpos', POS, v => { set('cpos', v); view('profile'); });
