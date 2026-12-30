@@ -41,7 +41,8 @@ legend { display: block; width: 100%; margin-bottom: 16px; padding: 9px 14px; bo
 .swatch:hover { filter: brightness(1.1); }
 .swatch[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; margin: auto; width: 12px; height: 7px; border: solid #0c1012; border-width: 0 0 3px 3px; transform: translateY(-2px) rotate(-45deg); }
 .colour input[type="color"] { border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .22); }
-.link { margin: 8px 0 0; padding: 0; background: none; color: var(--t-link); font-size: 13px; } .link:hover { color: var(--t-link-hover); }
+.link { margin: 8px 0 0; padding: 0; background: none; color: var(--t-link); font-size: 13px; text-align: left; } .link:hover { color: var(--t-link-hover); }
+#tabReset { margin-top: 22px; } .status .link { margin: 0; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
 .colour { display: flex; align-items: center; gap: 8px; }
 .colour input[type="color"] { width: 40px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; }
@@ -85,16 +86,24 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 0; bo
 
 .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .top h1 { margin: 5px 0 0; font-size: 19px; white-space: nowrap; line-height: 1.25; letter-spacing: -.015em; }
-.hist { display: flex; gap: 6px; }
-.hist button { width: 36px; height: 36px; padding: 0; border-radius: 10px; background: var(--ui-field); }
+.hist { display: flex; gap: 4px; }
+.hist button[aria-pressed="true"] { background: var(--ui-strong); } #cmp { touch-action: none; -webkit-user-select: none; user-select: none; }
+.hist button { width: 34px; height: 34px; padding: 0; border-radius: 10px; background: var(--ui-field); }
 .hist button:hover:not(:disabled) { background: var(--ui-hover); }
 .hist button:disabled { opacity: .4; cursor: default; }
 .hist svg { display: block; margin: auto; }
 .tabs { display: flex; gap: 2px; margin: 18px 0 0; padding: 4px; border-radius: 99px; background: rgba(var(--t-bg-rgb), .5); }
-.tabs button { flex: 1; height: 34px; padding: 0 4px; border-radius: 99px; background: none; color: var(--ui-muted); font-size: 13px; }
+.tabs button.changed::after { content: ""; position: absolute; top: 4px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--ui-accent); }
+.tabs button { position: relative; flex: 1; height: 34px; padding: 0 4px; border-radius: 99px; background: none; color: var(--ui-muted); font-size: 13px; }
 .tabs button:hover { color: var(--ui-text); }
 .tabs button[aria-pressed="true"] { background: var(--ui-hover); color: var(--ui-text); font-weight: 600; }
 .presets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.acts { display: flex; gap: 6px; margin-bottom: 18px; } .acts .plain { flex: 1; padding: 0 8px; font-size: 13px; }
+#mine { margin-bottom: 18px; }
+.saved { position: relative; min-width: 0; align-self: start; } .saved .preset { display: block; width: 100%; }
+.saved .del { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; padding: 0; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; font-size: 17px; line-height: 26px; opacity: 0; }
+.saved:hover .del, .saved .del:focus-visible { opacity: 1; } .saved .del:hover { background: #a5362c; }
+@media (hover: none) { .saved .del { opacity: 1; } }
 .presets h3 { grid-column: 1 / -1; margin: 8px 0 -4px; font-size: 14px; font-weight: 600; } .presets h3:first-child { margin-top: 0; }
 .preset { align-self: start; min-width: 0; padding: 0; background: none; text-align: left; }
 .preset .th { position: relative; display: block; height: 104px; overflow: hidden; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
@@ -162,7 +171,12 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
 .pv-item { position: relative; z-index: 0; min-width: 0; }
 .pv-item::before { content: ""; position: absolute; z-index: -1; inset: -12px; border-radius: calc(var(--t-r) + 10px); } .pv-item:hover::before { background: rgba(255, 255, 255, .08); }
 .pv-item b { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pv-item small { display: flex; justify-content: space-between; color: var(--t-muted); font-size: 12px; }
+.pv-item small { display: flex; justify-content: space-between; gap: 6px; color: var(--t-muted); font-size: 12px; white-space: nowrap; } .pv-item small > :first-child { overflow: hidden; text-overflow: ellipsis; }
+.pv-pager { display: flex; align-items: center; gap: 16px; margin: 0 0 22px; font-size: 13px; font-weight: 600; } .pv-pager > :first-child { color: var(--t-muted); font-weight: 400; }
+.pv-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.pv-inlist { position: absolute; z-index: 1; top: 7px; right: 7px; width: 24px; height: 24px; border-radius: 50%; background: #3d9f5c; box-shadow: 0 0 0 2px rgba(var(--t-bg-rgb), .45); } .pv-inlist::after { content: ""; position: absolute; left: 7px; top: 7px; width: 9px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.pv-links { margin-bottom: 6px; } .pv-links span { display: block; padding: 8px 15px; border-radius: 10px; } .pv-links span:hover { background: rgba(255, 255, 255, .08); }
+.pv-poster.pv-none::after { content: "Нет картинки"; } .pv-poster.pv-none.raw::after { content: "404"; }
 .pv-item > .pv-poster { position: relative; }
 .pv-plate { position: absolute; right: 7px; bottom: 7px; z-index: 1; padding: 2px 8px; border-radius: 99px; background: rgba(var(--t-bg-rgb), .72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 11px; font-style: normal; font-weight: 600; line-height: 18px; }
 .pv-hubs { display: grid; grid-template-columns: 1.5fr 1.2fr 1.2fr .9fr; gap: 14px; }
@@ -255,11 +269,12 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
   .pv-card { padding: min(var(--t-pad), 18px); margin-bottom: min(var(--t-space), 18px); }
   .pv-cols, .pv-bento, .pv-two, .pv-hubs, .pv-news, .pv-entry { grid-template-columns: minmax(0, 1fr); } .pv-entry > :first-child { width: 190px; margin: 0 auto; }
   .pv-head { grid-template-columns: 80px minmax(0, 1fr); padding-top: 84px; gap: 16px; } .pv-head::before, .pv-blur.pv-blur { height: 160px; } .pv-head > .av { width: 80px; height: 80px; border-width: 4px; border-radius: 22px; } .pv-head > .av > img { border-radius: 18px; } .pv-head > :is(.pv-lists, .pv-past) { grid-column: 1 / -1; } .pv-who { top: 6px; } .pv-who h2 { margin: 0; font-size: 20px; line-height: 24px; } .pv-who p { line-height: 20px; } .pv-talk span:last-child { display: none; } .pv-head .pv-tools { display: none; } .pv-who { min-height: 0; }
-  .pv-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; } .pv-item:nth-child(n + 4) { display: none; }
+  .pv-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; } .pv-strip > .pv-item:nth-child(n + 4), .pv-grid > .pv-item:nth-child(n + 10) { display: none; } .pv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
   .pv-tiles { grid-template-columns: 1fr 1fr; } .pv-watch { grid-column: 1 / -1; } .pv-facts { grid-template-columns: 1fr 1fr; } .pv-heroes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .pv-line { flex-wrap: wrap; } .pv-line > :first-child { width: 100%; }
   .pv-tr { grid-template-columns: 16px minmax(0, 1fr) 54px; padding: 11px 16px; } .pv-tr > :nth-child(n + 4) { display: none; } .pv-h .pv-tag { display: none; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1240px) { .bar .seg button { min-height: 32px; padding: 0 10px; font-size: 13px; } }
+@media (max-width: 620px), (max-width: 900px) and (min-height: 560px) {
   html, body { height: auto; }
   body { display: flex; flex-direction: column; }
   .stage { order: -1; height: 62vh; height: 62dvh; } .bar { padding: 12px; } #device, .credit { display: none; }
@@ -267,6 +282,23 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
   .side { height: auto; margin: 12px; overflow: visible; }
   .controls { overflow: visible; padding: 20px 16px 24px; }
   .foot { position: sticky; bottom: 0; z-index: 5; padding: 12px 16px 14px; border-radius: 0 0 var(--t-r-card) var(--t-r-card); background: var(--t-s1); }
+  .status:empty { display: none; } .status { margin-bottom: 0; }
+}
+/* Телефон в портрете: пример сверху всегда на виду, настройки прокручиваются под ним */
+@media (max-width: 900px) and (min-height: 560px) {
+  html, body { height: 100%; overflow: hidden; }
+  .stage { flex: none; height: 42vh; height: 42dvh; } .bar { padding: 8px 12px; } .pv { border-bottom: 1px solid var(--ui-line); }
+  .side { flex: 1; min-height: 0; margin: 0; overflow: hidden; border-radius: 0; }
+  .controls { overflow-y: auto; padding: 14px 16px 24px; }
+  .tabs { position: sticky; top: -8px; z-index: 2; margin-top: 12px; background: var(--t-bg); box-shadow: 0 0 0 6px var(--t-s1); }
+  .foot { position: static; border-radius: 0; padding: 10px 16px 12px; } .go { height: 42px; }
+}
+/* Телефон на боку: две колонки, как на компьютере, но плотнее */
+@media (min-width: 621px) and (max-width: 900px) and (max-height: 559px) {
+  body { grid-template-columns: 300px minmax(0, 1fr); } #device, .credit { display: none; }
+  .side { height: calc(100dvh - 16px); margin: 8px 0 8px 8px; } .controls { padding: 14px 14px 20px; } .top h1 { font-size: 16px; } .tabs { margin-top: 10px; }
+  .foot { padding: 8px 14px 10px; } .go { height: 38px; } .status:empty { display: none; } .status { margin-bottom: 0; } .bar { padding: 8px 12px; }
+  .hist button { width: 30px; height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -277,6 +309,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
   <div class="controls">
     <div class="top"><h1>Тема для Шикимори</h1>
       <div class="hist">
+        <button type="button" id="cmp" title="Удерживайте, чтобы сравнить с темой без настроек" aria-label="Сравнить с темой без настроек" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M9 5H4v14h5M15 5h5v14h-5"/></svg></button>
         <button type="button" id="undo" title="Отменить (Ctrl+Z)" aria-label="Отменить"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
         <button type="button" id="redo" title="Повторить (Ctrl+Shift+Z)" aria-label="Повторить"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
       </div></div>
@@ -284,8 +317,10 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
 
     <fieldset data-tab="ready">
       <legend>Цветовые профили</legend>
+      <div class="acts"><button type="button" class="plain" id="lucky">Случайные цвета</button><button type="button" class="plain" id="keep">Сохранить мою</button></div>
+      <div class="presets" id="mine" hidden></div>
       <div class="presets" id="presets"></div>
-      <p class="note">Профиль меняет только цвета: картинка, форма и блоки останутся вашими.</p>
+      <p class="note">Профиль меняет только цвета: картинка, форма и блоки останутся вашими. Сохранённая тема возвращает все настройки, она хранится в этом браузере.</p>
     </fieldset>
 
     <fieldset data-tab="colour">
@@ -310,6 +345,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
       <label class="cap" for="img">Прямая ссылка на изображение</label>
       <input type="url" id="img" placeholder="https://i.imgur.com/…" spellcheck="false" autocomplete="off">
       <p class="note" id="imgNote"></p>
+      <button type="button" class="link" id="imgPick" hidden>Подобрать цвета по этой картинке</button>
       <div id="imgMore" hidden>
         <div class="slider"><label for="dim">Затемнение</label><output></output><input type="range" id="dim" min="0" max="95" step="5"></div>
         <p class="note warn" id="dimNote" hidden>При таком слабом затемнении светлая картинка может мешать чтению.</p>
@@ -321,6 +357,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
       <label class="cap" for="cover">Прямая ссылка на изображение</label>
       <input type="url" id="cover" placeholder="https://i.imgur.com/…" spellcheck="false" autocomplete="off">
       <p class="note" id="coverNote"></p>
+      <button type="button" class="link" id="coverPick" hidden>Подобрать цвета по этой обложке</button>
       <div id="coverMore" hidden>
         <span class="cap" id="cposCap">Какая часть видна</span>
         <div class="seg" id="cpos" role="group" aria-labelledby="cposCap"></div>
@@ -348,6 +385,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
       <div id="opts"></div>
       <p class="note">Результат сразу виден на примере.</p>
     </fieldset>
+    <button type="button" class="link" id="tabReset" hidden>Сбросить этот раздел</button>
   </div>
   <div class="foot">
     <button class="go" id="copy" type="button">Скопировать CSS</button>
@@ -389,7 +427,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
           <div class="pv-card"><div class="pv-h go-on"><span>Сейчас на экранах</span></div><div class="pv-strip"><div class="pv-item" data-go=title><i class="pv-poster" data-i="unnamed-memory.webp"><span class="pv-plate">★ 7.10</span></i><b>Безымянная память</b><small><span>TV Сериал</span><span>2024</span></small></div><div class="pv-item"><i class="pv-poster" data-i="frieren.webp"><span class="pv-plate">★ 9.24</span></i><b>Провожающая в последний путь Фрирен</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="apothecary-diaries.webp"><span class="pv-plate">★ 8.84</span></i><b>Монолог фармацевта</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="violet-evergarden.webp"><span class="pv-plate">★ 8.70</span></i><b>Вайолет Эвергарден</b><small><span>TV Сериал</span><span>2018</span></small></div><div class="pv-item"><i class="pv-poster" data-i="vinland-saga.webp"><span class="pv-plate">★ 8.78</span></i><b>Сага о Винланде</b><small><span>TV Сериал</span><span>2019</span></small></div><div class="pv-item"><i class="pv-poster" data-i="bocchi-the-rock.webp"><span class="pv-plate">★ 8.72</span></i><b>Одинокий рокер!</b><small><span>TV Сериал</span><span>2022</span></small></div><div class="pv-item"><i class="pv-poster" data-i="solo-leveling.webp"><span class="pv-plate">★ 8.12</span></i><b>Поднятие уровня в одиночку</b><small><span>TV Сериал</span><span>2024</span></small></div><div class="pv-item"><i class="pv-poster" data-i="cowboy-bebop.webp"><span class="pv-plate">★ 8.75</span></i><b>Ковбой Бибоп</b><small><span>TV Сериал</span><span>1998</span></small></div></div></div>
           <div class="pv-card pv-hubs">
             <div class="pv-hub" data-go="list"><b>Мой список</b><div class="pv-rel"><i class="pv-poster" data-i="unnamed-memory.webp"></i><span class="pv-one"><b>Безымянная память</b><i class="pv-prog" style="--v:58%;display:block"></i><small><span>Смотрю</span><span>эпизоды 7 / 12</span></small></span></div></div>
-            <div class="pv-hub"><b>Аниме</b><div class="pv-tags"><span class="pv-tag">Зима 2027</span><span class="pv-tag">Осень 2026</span><span class="pv-tag">2026</span><span class="pv-tag">Онгоинги</span><span class="pv-tag">Избранное</span></div></div><div class="pv-hub"><b>Манга</b><div class="pv-tags"><span class="pv-tag">Манга</span><span class="pv-tag">Манхва</span><span class="pv-tag">Маньхуа</span><span class="pv-tag">Ваншот</span><span class="pv-tag">Избранное</span></div></div><div class="pv-hub"><b>Ранобэ</b><div class="pv-tags"><span class="pv-tag">Избранное</span></div><span class="pv-btn" style="display:block;margin-top:12px;padding:5px;text-align:center" data-go="talk">Форум</span></div></div>
+            <div class="pv-hub" data-go="catalog"><b>Аниме</b><div class="pv-tags"><span class="pv-tag">Зима 2027</span><span class="pv-tag">Осень 2026</span><span class="pv-tag">2026</span><span class="pv-tag">Онгоинги</span><span class="pv-tag">Избранное</span></div></div><div class="pv-hub"><b>Манга</b><div class="pv-tags"><span class="pv-tag">Манга</span><span class="pv-tag">Манхва</span><span class="pv-tag">Маньхуа</span><span class="pv-tag">Ваншот</span><span class="pv-tag">Избранное</span></div></div><div class="pv-hub"><b>Ранобэ</b><div class="pv-tags"><span class="pv-tag">Избранное</span></div><span class="pv-btn" style="display:block;margin-top:12px;padding:5px;text-align:center" data-go="talk">Форум</span></div></div>
           <div class="pv-card"><div class="pv-h"><span>Новости</span><span class="end"><span class="pv-btn">+ Написать новость</span></span></div><div class="pv-news">
             <div><i class="pv-frame" data-i="frames/tower-day-small.jpg"></i><b>Кадры из «Безымянной памяти»: башня Тинаши</b><small>вчера</small></div>
             <div><i class="pv-frame" data-i="frames/terrace-night-small.jpg"></i><b>Терраса, где Оскар и ведьма пьют чай</b><small>вчера</small></div>
@@ -397,6 +435,17 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
           <div class="pv-card pv-two">
             <div><div class="pv-h"><span>Контент</span><span class="pv-tag">коллекции</span><span class="pv-tag">рецензии</span><span class="pv-tag">статьи</span></div><div class="pv-feed"><div class="pv-cell" style="--c:var(--t-accent)"><small>коллекция<span>32</span></small>Ведьмы и волшебники в аниме</div><div class="pv-cell" style="--c:#ffc94d"><small>рецензия<span>19</span></small>Безымянная память</div><div class="pv-cell" style="--c:var(--t-accent)"><small>коллекция<span>8</span></small>Аниме, где главные герои уже взрослые</div><div class="pv-cell" style="--c:#8cc4ff"><small>статья<span>24</span></small>Как ранобэ становится аниме</div></div></div>
             <div><div class="pv-h"><span>Темы дня</span></div><div class="pv-day"><div data-go=talk><i>393</i>Безымянная память<small>обсуждение аниме</small></div><div><i>650</i>Сага о Винланде<small>обсуждение аниме</small></div><div><i>134</i>Монолог фармацевта<small>обсуждение аниме</small></div></div></div></div>
+        </div>
+
+        <div data-view="catalog" hidden>
+          <h2>Аниме</h2>
+          <p class="pv-sub">На данной странице отображены аниме, отсортированные по рейтингу — найдено 24367 тайтлов.</p>
+          <div class="pv-pager"><span>← назад</span><span>Страница 1 из 1219</span><a href="#" data-stay>вперёд →</a></div>
+          <div class="pv-cols">
+            <div class="pv-card"><div class="pv-grid"><div class="pv-item"><i class="pv-poster" data-i="frieren.webp"><span class="pv-inlist" title="В вашем списке"></span><span class="pv-plate">★ 9.24</span></i><b>Провожающая в последний путь Фрирен</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="apothecary-diaries.webp"><span class="pv-plate">★ 8.84</span></i><b>Монолог фармацевта</b><small><span>TV Сериал</span><span>2023</span></small></div><div class="pv-item"><i class="pv-poster" data-i="vinland-saga.webp"><span class="pv-inlist" title="В вашем списке"></span><span class="pv-plate">★ 8.78</span></i><b>Сага о Винланде</b><small><span>TV Сериал</span><span>2019</span></small></div><div class="pv-item"><i class="pv-poster" data-i="cowboy-bebop.webp"><span class="pv-inlist" title="В вашем списке"></span><span class="pv-plate">★ 8.75</span></i><b>Ковбой Бибоп</b><small><span>TV Сериал</span><span>1998</span></small></div><div class="pv-item"><i class="pv-poster" data-i="bocchi-the-rock.webp"><span class="pv-plate">★ 8.72</span></i><b>Одинокий рокер!</b><small><span>TV Сериал</span><span>2022</span></small></div><div class="pv-item"><i class="pv-poster" data-i="violet-evergarden.webp"><span class="pv-inlist" title="В вашем списке"></span><span class="pv-plate">★ 8.70</span></i><b>Вайолет Эвергарден</b><small><span>TV Сериал</span><span>2018</span></small></div><div class="pv-item"><i class="pv-poster pv-none"><span class="pv-inlist" title="В вашем списке"></span><span class="pv-plate">★ 8.61</span></i><b>Киберпанк: Бегущие по краю</b><small><span>ONA</span><span>2022</span></small></div><div class="pv-item"><i class="pv-poster" data-i="solo-leveling.webp"><span class="pv-plate">★ 8.12</span></i><b>Поднятие уровня в одиночку</b><small><span>TV Сериал</span><span>2024</span></small></div><div class="pv-item"><i class="pv-poster" data-i="unnamed-memory-2.webp"><span class="pv-plate">★ 7.30</span></i><b>Безымянная память 2</b><small><span>TV Сериал</span><span>2025</span></small></div><div class="pv-item" data-go="title"><i class="pv-poster" data-i="unnamed-memory.webp"><span class="pv-inlist" title="В вашем списке"></span><span class="pv-plate">★ 7.10</span></i><b>Безымянная память</b><small><span>TV Сериал</span><span>2024</span></small></div></div></div>
+            <div class="pv-card"><div class="pv-h"><span>Рекомендации</span></div><div class="pv-links"><span>Избранное</span><span>От сообщества</span><span>Персонализированные</span></div>
+              <div class="pv-h"><span>Фильтры</span></div><span class="pv-lab">Сортировка</span><div class="pv-field on">по рейтингу</div><span class="pv-lab">Статус в списке</span><div class="pv-field">любой</div><span class="pv-lab">Статус выхода</span><div class="pv-field">любой</div><span class="pv-lab">Тип</span><div class="pv-field">любой</div><span class="pv-lab">Жанры</span><div class="pv-field">любой</div><span class="pv-lab">Темы</span><div class="pv-field">любой</div><span class="pv-lab">Сезон и год</span><div class="pv-field">любой</div></div>
+          </div>
         </div>
 
         <div data-view="title" hidden>
@@ -532,6 +581,7 @@ const PROFILES = [
   ['На контрасте', [['Латунь и индиго', 'золото на тёмно-синем', '#e8c67c', '#171e30', '#3b62ad', 95], ['Медь и бирюза', 'тёплое на холодном', '#f0ab80', '#14272a', '#1f9391', 90], ['Хвоя и янтарь', 'огонёк в лесу', '#eec56c', '#17241d', '#2f8259', 95], ['Коралл и сталь', 'коралл на синем', '#ff9f84', '#1d242b', '#4b7396', 85]]],
   ['Спокойные', [['Полночь', 'чёрный с синевой', '#8fbcff', '#11151f', '#2c5ba6', 55], ['Обсидиан', 'чёрный для OLED', '#74dfd2', '#0d1011', '#1f5c63', 30], ['Графит', 'только серый', '#c3ccd4', '#1f2225', '#5a6873', 40], ['Лес ночью', 'приглушённый зелёный', '#9ccf96', '#151d18', '#37684a', 60]]]];
 const COLOUR = ['accent', 'tone', 'tint', 'second', 'glow'];
+const TABKEYS = { ready: [], colour: COLOUR, back: ['img', 'dim', 'bgblur', 'pos', 'cover', 'cpos'], shape: ['round', 'space', 'width', 'read', 'glass', 'blur'], site: OPTS.map(o => o[0]) };
 const PRESETS = PROFILES.flatMap(([, list]) => list.map(([name, about, accent, tint, second, glow]) => [name, accent ? { accent, tone: 'own', tint, second, glow } : {}, about]));
 
 // Любые внешние данные (ссылка, память браузера) проходят эту проверку
@@ -635,18 +685,30 @@ function css() {
 /* ---------- Отрисовка ---------- */
 const pv = $('pv');
 const press = (box, val) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === val));
-function render(from) {
-  const { v, shifted, hasImg, hasCover, second, dark } = vars(), root = document.documentElement.style;
+// Красит страницу и пример; o — чужие настройки для сравнения, без них берутся текущие
+function paint(o) {
+  const r = vars(o), { v } = r, s = o || st, root = document.documentElement.style;
   for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) root.setProperty('--t-' + n, v[n] ?? readVar(n));
   for (const n in v) root.setProperty('--t-' + n, v[n]);
-  document.body.classList.toggle('img', hasImg);
+  document.body.classList.toggle('img', r.hasImg);
+  $('pvAbout').hidden = !!s.about; $('pvAvatar').hidden = !!s.avatar; $('pvHeroes').style.order = s.heroes ? 0 : 1; $('pvAd').hidden = !!s.ads; $('pvBug').hidden = !!s.bug; pv.querySelectorAll('.pv-none').forEach(e => e.classList.toggle('raw', !s.missing));
+  return r;
+}
+const differs = k => st[k] !== DEF[k] && !(k === 'tint' && st.tone !== 'own');
+let curTab = 'ready';
+function marks() {
+  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('changed', TABKEYS[b.dataset.v].some(differs)));
+  $('tabReset').hidden = !TABKEYS[curTab].some(differs);
+}
+function render(from) {
+  const { v, shifted, hasImg, hasCover, second, dark } = paint();
   press($('swatches'), st.accent); press($('tone'), st.tone); press($('pos'), st.pos); press($('cpos'), st.cpos);
   $('pick').value = st.accent; if (from !== 'hex') $('hex').value = st.accent; $('tint').value = st.tint; if (from !== 'tintHex') $('tintHex').value = st.tint; $('second').value = second; if (from !== 'secondHex') $('secondHex').value = second; $('tintRow').hidden = st.tone !== 'own'; $('tintNote').hidden = !dark; $('secondAuto').hidden = !st.second; if (from !== 'img') $('img').value = st.img; if (from !== 'cover') $('cover').value = st.cover;
   $('accentNote').hidden = !shifted; $('accentNote').textContent = `Этот цвет плохо читается на тёмном, поэтому в теме он светлее: ${v.accent}.`;
   for (const k in SLIDERS) { const e = $(k); e.value = st[k]; e.style.setProperty('--fill', (st[k] - e.min) / (e.max - e.min) * 100 + '%'); e.parentElement.querySelector('output').textContent = (k === 'blur' || k === 'bgblur') && !st[k] ? 'нет' : st[k] + SLIDERS[k]; }
   for (const [k] of OPTS) $('o-' + k).checked = !!st[k];
   $('imgMore').hidden = !hasImg; $('coverMore').hidden = !hasCover; $('dimNote').hidden = st.dim >= 40; $('glassNote').hidden = !(hasImg && st.glass < 60);
-  $('pvAbout').hidden = !!st.about; $('pvAvatar').hidden = !!st.avatar; $('pvHeroes').style.order = st.heroes ? 0 : 1; $('pvAd').hidden = !!st.ads; $('pvBug').hidden = !!st.bug; $('pvMissing').classList.toggle('raw', !st.missing);
+  marks(); mineMarks();
   $('presets').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', COLOUR.every(k => st[k] === (PRESETS[i][1][k] ?? DEF[k]) || k === 'tint' && st.tone !== 'own')));
   checkImg('img'); checkImg('cover'); fit();
   try { localStorage.setItem('shiki-theme', pack()); } catch {}
@@ -656,11 +718,11 @@ function render(from) {
 /* ---------- Отмена и повтор ---------- */
 let past = [], at = -1, histT;
 function record() { clearTimeout(histT); const p = pack(); if (past[at] !== p) { past = past.slice(0, at + 1); past.push(p); if (past.length > 200) past.shift(); at = past.length - 1; } buttons(); }
-function buttons() { $('undo').disabled = at < 1 && past[at] === pack(); $('redo').disabled = at >= past.length - 1 || past[at] !== pack(); }
+function buttons() { $('cmp').disabled = !pack(); $('undo').disabled = at < 1 && past[at] === pack(); $('redo').disabled = at >= past.length - 1 || past[at] !== pack(); }
 function go(d) { record(); if (past[at + d] == null) return; at += d; st = unpack(past[at]); say(''); render(); }
 const lastImg = {};
 function checkImg(k) {
-  if (st[k] === lastImg[k]) return; lastImg[k] = st[k];
+  if (st[k] === lastImg[k]) return; lastImg[k] = st[k]; $(k + 'Pick').hidden = true; delete found[k];
   const n = $(k + 'Note'), tell = (t, c = '') => { n.textContent = t; n.className = 'note ' + c; };
   if (!st[k].trim()) return tell(k === 'cover' ? 'Лучше широкая картинка, от 1300 px. Без неё обложкой станет размытый аватар.' : 'Подойдёт ссылка с i.imgur.com, i.ibb.co или raw.githubusercontent.com.');
   const u = safeUrl(st[k]);
@@ -668,9 +730,40 @@ function checkImg(k) {
   const direct = DIRECT.test(new URL(u).hostname), mine = st[k];
   tell('Проверяю картинку…');
   const im = new Image();
-  im.onload = () => mine === st[k] && (direct ? tell('Картинка открывается.') : tell('Картинка открывается, но на Шикимори может не загрузиться: сайт пропускает такие ссылки через свой прокси, а он часто не отвечает. Надёжнее i.imgur.com или i.ibb.co.', 'warn'));
+  im.onload = () => mine === st[k] && (sample(k, u, mine), direct ? tell('Картинка открывается.') : tell('Картинка открывается, но на Шикимори может не загрузиться: сайт пропускает такие ссылки через свой прокси, а он часто не отвечает. Надёжнее i.imgur.com или i.ibb.co.', 'warn'));
   im.onerror = () => mine === st[k] && tell('По этой ссылке картинка не открывается. Нужен адрес самого изображения, а не страницы с ним.', 'bad');
   im.src = u;
+}
+
+/* ---------- Цвета по картинке ---------- */
+const found = {}, toHex = c => rgb2hex(toRgb(c));
+// Нужен ответ сервера с разрешением CORS: без него браузер не даёт прочитать пиксели, и кнопка просто не появится
+function sample(k, url, mine) {
+  const im = new Image(); im.crossOrigin = 'anonymous';
+  im.onload = () => { if (mine !== st[k]) return; try { found[k] = palette(im); $(k + 'Pick').hidden = false; } catch {} };
+  im.src = url;
+}
+function palette(im) {
+  const n = 48, cv = Object.assign(document.createElement('canvas'), { width: n, height: n }), x = cv.getContext('2d', { willReadFrequently: true });
+  x.drawImage(im, 0, 0, n, n);
+  const d = x.getImageData(0, 0, n, n).data, bins = Array.from({ length: 24 }, () => [0, 0, 0, 0]); let all = 0; // вес, sin, cos, насыщенность
+  for (let i = 0; i < d.length; i += 4) {
+    const [L, C, H] = toLch([d[i], d[i + 1], d[i + 2]]), w = C * (L > .25 && L < .92 ? 1 : .3), b = bins[Math.floor(H / 15) % 24], r = H * Math.PI / 180;
+    b[0] += w; b[1] += w * Math.sin(r); b[2] += w * Math.cos(r); b[3] += w * C; all += C;
+  }
+  if (all / (n * n) < .02) return { accent: '#c4ccd2', tone: 'grey', second: '' };
+  const near = bins.map((b, i) => b[0] + .5 * (bins[(i + 1) % 24][0] + bins[(i + 23) % 24][0])), top = near.indexOf(Math.max(...near));
+  const hue = i => (Math.atan2(bins[i][1], bins[i][2]) * 180 / Math.PI + 360) % 360, sat = i => bins[i][3] / bins[i][0];
+  let alt = -1; near.forEach((w, i) => { const gap = Math.min(Math.abs(i - top), 24 - Math.abs(i - top)); if (gap >= 4 && w > near[top] * .2 && (alt < 0 || w > near[alt])) alt = i; });
+  // Карточки и пятна берут главный цвет картинки, акцент — второй заметный, чтобы он не терялся на её фоне
+  const a = alt < 0 ? top : alt;
+  return { accent: toHex([.83, Math.min(.14, Math.max(.07, sat(a))), hue(a)]), tone: 'own', tint: toHex([.2, .028, hue(top)]), second: toHex([.5, .1, hue(top)]) };
+}
+const rnd = (a, b) => a + Math.random() * (b - a), any = a => a[Math.floor(Math.random() * a.length)];
+function lucky() {
+  const H = rnd(0, 360), kind = any(['one', 'near', 'far']), turn = kind === 'one' ? rnd(-15, 15) : any([-1, 1]) * (kind === 'near' ? rnd(35, 70) : rnd(140, 200)), H2 = (H + turn + 360) % 360;
+  Object.assign(st, { accent: toHex([rnd(.8, .88), rnd(.07, .14), H]), tone: 'own', tint: toHex([rnd(.17, .25), rnd(.008, .035), kind === 'far' ? H2 : H]), second: toHex([rnd(.45, .55), rnd(.07, .12), H2]), glow: 5 * Math.round(rnd(50, 100) / 5) });
+  say(''); render();
 }
 
 /* ---------- События ---------- */
@@ -678,25 +771,65 @@ const set = (k, val, from) => { st[k] = val; $('status').textContent = ''; rende
 const group = (id, items, fn) => { for (const [v, t] of items) { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = t; b.onclick = () => fn(v); $(id).append(b); } };
 const SHOW = { heroes: ['title', 'pvHeroes'], about: ['title', 'pvAbout'], ads: ['title', 'pvAd'], avatar: ['list', 'pvAvatar'], missing: ['home', 'pvMissing'] };
 document.querySelectorAll('[data-i]').forEach(e => { const k = e.dataset.i, m = document.createElement('img'); m.alt = ''; m.loading = 'lazy'; m.onerror = () => m.remove(); m.src = 'demo/' + k; e.append(m); });
+function thumb(name, about, full) {
+  const { v } = vars({ ...full }), g = n => v[n] ?? readVar(n), el = (tag, ...kids) => { const e = document.createElement(tag); e.append(...kids); return e; };
+  const spot = (x, y, k) => `radial-gradient(100px 80px at ${x} ${y}, rgba(${g(k)}, ${.75 * full.glow / 100}), transparent)`;
+  const chips = el('s'), card = el('i', el('u')), th = el('span', card, chips), b = el('button', th, el('b', name), el('small', about));
+  b.type = 'button'; b.className = 'preset'; th.className = 'th';
+  th.style.background = `${spot('0%', '0%', 'spot1-rgb')}, ${spot('100%', '40%', 'spot2-rgb')}, ${spot('50%', '120%', 'spot3-rgb')}, ${g('bg')}`;
+  card.style.cssText = `--card:${g('glass')};--btn:${g('accent-strong')};--acc:${g('accent')};--deep:${g('accent-deep')};--sec:rgb(${g('spot2-rgb')})`;
+  for (const c of [g('accent'), g('accent-strong'), `rgb(${g('spot2-rgb')})`, g('s2'), g('s1')]) { const x = el('span'); x.style.background = c; chips.append(x); }
+  return b;
+}
 let shown = 0;
 for (const [title, items] of PROFILES) {
   const h = document.createElement('h3'); h.textContent = title; $('presets').append(h);
   for (const [name, p, about] of PRESETS.slice(shown, shown += items.length)) {
-    const full = { ...DEF, ...p }, { v } = vars({ ...full }), g = n => v[n] ?? readVar(n), el = (tag, ...kids) => { const e = document.createElement(tag); e.append(...kids); return e; };
-    const spot = (x, y, k) => `radial-gradient(100px 80px at ${x} ${y}, rgba(${g(k)}, ${.75 * full.glow / 100}), transparent)`;
-    const chips = el('s'), card = el('i', el('u')), th = el('span', card, chips), b = el('button', th, el('b', name), el('small', about));
-    b.type = 'button'; b.className = 'preset'; th.className = 'th';
-    th.style.background = `${spot('0%', '0%', 'spot1-rgb')}, ${spot('100%', '40%', 'spot2-rgb')}, ${spot('50%', '120%', 'spot3-rgb')}, ${g('bg')}`;
-    card.style.cssText = `--card:${g('glass')};--btn:${g('accent-strong')};--acc:${g('accent')};--deep:${g('accent-deep')};--sec:rgb(${g('spot2-rgb')})`;
-    for (const c of [g('accent'), g('accent-strong'), `rgb(${g('spot2-rgb')})`, g('s2'), g('s1')]) { const x = el('span'); x.style.background = c; chips.append(x); }
+    const full = { ...DEF, ...p }, b = thumb(name, about, full);
     b.onclick = () => { for (const k of COLOUR) st[k] = full[k]; say(''); render(); }; $('presets').append(b);
   }
 }
+
+/* ---------- Свои сохранённые темы ---------- */
+let mine = [];
+try { const a = JSON.parse(localStorage.getItem('shiki-theme-saved') || '[]'); if (Array.isArray(a)) mine = a.filter(x => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string').slice(0, 12).map(x => [x[0].slice(0, 40), x[1].slice(0, 6000), String(x[2] ?? '').slice(0, 40)]); } catch {}
+function mineDraw() {
+  const box = $('mine'); box.textContent = ''; box.hidden = !mine.length; if (!mine.length) return;
+  const h = document.createElement('h3'); h.textContent = 'Мои темы'; box.append(h);
+  mine.forEach(([name, p, about], i) => {
+    const w = document.createElement('div'), b = thumb(name, about, unpack(p)), x = document.createElement('button');
+    w.className = 'saved'; b.dataset.p = p; b.onclick = () => { st = unpack(p); say(''); render(); };
+    x.type = 'button'; x.className = 'del'; x.textContent = '×'; x.title = 'Удалить'; x.setAttribute('aria-label', 'Удалить тему «' + name + '»');
+    x.onclick = () => { const gone = mine.splice(i, 1)[0]; mineSave(); say('Тема «' + name + '» удалена. '); const u = document.createElement('button'); u.type = 'button'; u.className = 'link'; u.textContent = 'Вернуть'; u.onclick = () => { mine.splice(Math.min(i, mine.length), 0, gone); mineSave(); say(''); }; $('status').append(u); };
+    w.append(b, x); box.append(w);
+  });
+  mineMarks();
+}
+function mineMarks() { const p = pack(); $('mine').querySelectorAll('.preset').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); }
+function mineSave() { try { localStorage.setItem('shiki-theme-saved', JSON.stringify(mine)); } catch {} mineDraw(); }
+$('keep').onclick = () => {
+  const p = pack(); if (mine.some(m => m[1] === p)) return say('Эта тема уже сохранена.');
+  if (mine.length >= 12) return say('Сохранено 12 тем, это предел: удалите лишнюю.');
+  let i = 1; while (mine.some(m => m[0] === 'Моя тема ' + i)) i++;
+  mine.unshift(['Моя тема ' + i, p, new Date().toLocaleString('ru', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })]); mineSave(); say('Сохранено в «Мои темы».');
+  if (curTab !== 'ready') tab('ready'); else document.querySelector('.controls').scrollTop = 0;
+};
+$('lucky').onclick = lucky;
+for (const k of ['img', 'cover']) $(k + 'Pick').onclick = () => { if (!found[k]) return; Object.assign(st, found[k]); render(); say('Цвета подобраны по картинке. Это можно отменить.'); };
+$('tabReset').onclick = () => { for (const k of TABKEYS[curTab]) st[k] = DEF[k]; render(); say('Раздел сброшен. Это можно отменить.'); };
+
+/* ---------- Сравнение с темой без настроек ---------- */
+let peek = false;
+function look(on) { if (peek === on || on && $('cmp').disabled) return; peek = on; $('cmp').setAttribute('aria-pressed', on); paint(on ? { ...DEF } : undefined); say(on ? 'Так тема выглядит без ваших настроек.' : ''); }
+$('cmp').onpointerdown = e => { try { $('cmp').setPointerCapture(e.pointerId); } catch {} look(true); };
+$('cmp').onpointerup = $('cmp').onpointercancel = $('cmp').onblur = () => look(false);
+$('cmp').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); look(true); } }; $('cmp').onkeyup = () => look(false);
+$('cmp').oncontextmenu = e => e.preventDefault();
 for (const [c, t] of ACCENTS) { const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch'; b.dataset.v = c; b.title = t; b.setAttribute('aria-label', t); b.style.setProperty('--c', c); b.onclick = () => set('accent', c); $('swatches').append(b); }
 group('tone', TONES, v => set('tone', v));
 $('secondAuto').onclick = () => set('second', ''); group('pos', POS, v => set('pos', v)); group('cpos', POS, v => { set('cpos', v); view('profile'); });
 for (const [k, t] of OPTS) { const l = document.createElement('label'), i = document.createElement('input'); l.className = 'switch'; i.type = 'checkbox'; i.id = 'o-' + k; i.onchange = () => { set(k, i.checked ? 1 : 0); if (SHOW[k]) view(SHOW[k][0]); const t = SHOW[k] && $(SHOW[k][1]); if (t && !t.hidden) t.scrollIntoView({ block: 'center' }); if (k === 'fade' && st.fade) fade(); }; l.append(t, i); $('opts').append(l); }
-for (const k in SLIDERS) $(k).oninput = e => set(k, +e.target.value);
+for (const k in SLIDERS) { $(k).oninput = e => set(k, +e.target.value); $(k).ondblclick = () => set(k, DEF[k]); $(k).title = 'Двойной щелчок вернёт исходное значение'; }
 for (const [k, pick, hex] of [['accent', 'pick', 'hex'], ['tint', 'tint', 'tintHex'], ['second', 'second', 'secondHex']]) {
   $(pick).oninput = e => set(k, e.target.value.toLowerCase());
   $(hex).oninput = e => { let h = e.target.value.trim().toLowerCase(); if (h[0] !== '#') h = '#' + h; if (/^#[0-9a-f]{6}$/.test(h)) set(k, h, hex); };
@@ -704,7 +837,7 @@ for (const [k, pick, hex] of [['accent', 'pick', 'hex'], ['tint', 'tint', 'tintH
 }
 for (const k of ['img', 'cover']) { let wait; $(k).oninput = e => { clearTimeout(wait); const v = e.target.value; wait = setTimeout(() => { set(k, v.trim(), k); if (k === 'cover' && v.trim()) view('profile'); }, 350); }; }
 function fade() { const e = document.querySelector('.pv-in'); e.classList.remove('pv-fade'); void e.offsetWidth; e.classList.add('pv-fade'); }
-const VIEWS = [['home', 'Главная'], ['title', 'Аниме'], ['list', 'Список'], ['profile', 'Профиль'], ['talk', 'Обсуждение']];
+const VIEWS = [['home', 'Главная'], ['catalog', 'Каталог'], ['title', 'Аниме'], ['list', 'Список'], ['profile', 'Профиль'], ['talk', 'Обсуждение']];
 function view(v) {
   if (document.querySelector('[data-view]:not([hidden])').dataset.view === v) return;
   press($('view'), v); press($('drop'), v); $('where').textContent = VIEWS.find(x => x[0] === v)[1];
@@ -712,9 +845,9 @@ function view(v) {
 }
 function menu(open) { $('drop').hidden = !open; $('menu').setAttribute('aria-expanded', open); }
 // Как на мониторе: страница верстается не уже 1240 px и уменьшается, если места меньше
-function fit() { const w = pv.clientWidth, page = document.querySelector('.pv-page'); page.style.zoom = pv.classList.contains('phone') || innerWidth <= 900 ? 1 : Math.min(1, Math.max(.7, w / 1240)); }
+function fit() { const w = pv.clientWidth, page = document.querySelector('.pv-page'); page.style.zoom = pv.classList.contains('phone') || innerWidth <= 900 ? 1 : Math.min(1, Math.max(.56, w / 1240)); }
 new ResizeObserver(fit).observe(pv);
-function tab(v) { press($('tabs'), v); document.querySelectorAll('[data-tab]').forEach(e => e.hidden = e.dataset.tab !== v); if (matchMedia('(min-width: 901px)').matches) document.querySelector('.controls').scrollTop = 0; }
+function tab(v) { curTab = v; marks(); press($('tabs'), v); document.querySelectorAll('[data-tab]').forEach(e => e.hidden = e.dataset.tab !== v); if (getComputedStyle(document.querySelector('.controls')).overflowY === 'auto') document.querySelector('.controls').scrollTop = 0; }
 group('tabs', [['ready', 'Готовые'], ['colour', 'Цвет'], ['back', 'Фон'], ['shape', 'Форма'], ['site', 'Сайт']], tab); tab('ready');
 group('view', VIEWS, view); group('drop', VIEWS, v => { menu(false); view(v); }); press($('drop'), 'home');
 group('device', [['pc', 'Компьютер'], ['phone', 'Телефон']], v => { press($('device'), v); pv.classList.toggle('phone', v === 'phone'); fit(); });
@@ -733,7 +866,14 @@ async function toClipboard(t) {
   const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select();
   let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok;
 }
-$('copy').onclick = async () => { if (await toClipboard(css())) { say('CSS скопирован.'); $('how').showModal(); } else say('Браузер не дал скопировать. Скачайте файл.'); };
+let copyT;
+$('copy').onclick = async () => {
+  if (!await toClipboard(css())) return say('Браузер не дал скопировать. Скачайте файл.');
+  $('copy').textContent = 'Скопировано ✓'; clearTimeout(copyT); copyT = setTimeout(() => $('copy').textContent = 'Скопировать CSS', 1800);
+  let seen; try { seen = localStorage.getItem('shiki-how'); localStorage.setItem('shiki-how', '1'); } catch {}
+  if (!seen) { say('CSS скопирован.'); return $('how').showModal(); }
+  say('CSS скопирован. '); const b = document.createElement('button'); b.type = 'button'; b.className = 'link'; b.textContent = 'Как установить?'; b.onclick = () => $('how').showModal(); $('status').append(b);
+};
 $('how').onclick = e => { if (e.target === $('how')) $('how').close(); };
 $('save').onclick = () => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([css()], { type: 'text/css' })); a.href = u; a.download = 'shikimori-theme.css'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); say('Файл shikimori-theme.css скачан.'); };
 $('share').onclick = async () => { const p = pack(); say(await toClipboard(location.href.split('#')[0] + (p ? '#' + p : '')) ? (location.protocol === 'file:' ? 'Ссылка скопирована, но она откроется только на этом компьютере.' : 'Ссылка с вашими настройками скопирована.') : 'Браузер не дал скопировать.'); };
@@ -743,8 +883,8 @@ addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || 
 
 function load() { const h = location.hash.slice(1); if (h) { st = unpack(h); history.replaceState(null, '', location.pathname + location.search); } else { try { st = unpack(localStorage.getItem('shiki-theme') || ''); } catch {} } render(); }
 addEventListener('hashchange', () => { if (location.hash.length > 1) load(); });
-load(); record();
-window.__builder = { css, vars, contrast, hex2rgb, get st() { return st; }, hist: () => [past.length, at], set(o) { st = clean({ ...DEF, ...o }); render(); } };
+mineDraw(); load(); record();
+window.__builder = { css, vars, palette, contrast, hex2rgb, get st() { return st; }, hist: () => [past.length, at], set(o) { st = clean({ ...DEF, ...o }); render(); } };
 })();
 </script>
 </body>
