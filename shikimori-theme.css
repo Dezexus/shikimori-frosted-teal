@@ -1718,6 +1718,8 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--t-accent)}
 .p-dashboards-show .v2 .my-list .score-time{align-items:center}
 .p-dashboards-show .v2 .my-list .score-time time{color:var(--t-muted)}
 .p-dashboards-show .v2 .fc-user-sections .tag-link{margin:0;background:rgba(255,255,255,.1)!important;padding:0 12px;font-size:13px;line-height:28px;float:none}
+.p-dashboards-show .v2 .fc-user-sections .f-headline .midheadline,.p-dashboards-show .v2 .fc-user-sections .f-headline .midheadline:hover,.p-dashboards-show .v2 .fc-user-sections .f-headline .midheadline>a:is(*,:hover,:focus,:active){background:none!important;text-decoration:none}
+.p-dashboards-show .v2 .fc-user-sections .f-headline .midheadline>a:hover,.p-dashboards-show .v2 .fc-user-sections .f-headline .midheadline>a:hover::before{color:var(--t-link-hover)!important}
 .p-dashboards-show .v2 .fc-user-sections .tag-link::before{content:none}
 .p-dashboards-show .v2 .fc-user-sections .tag-link:hover{background:var(--t-accent-strong)!important}
 .p-dashboards-show .v2 .fc-user-sections .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0}
