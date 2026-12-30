@@ -818,10 +818,13 @@ form.rate-edit a.remove { color: #ff9c8f !important; }
 
 
 /* ---------- Шапка и поиск ---------- */
+:root { --top-gap: 0px; }
 @media (min-width: 1024px) {
   :root { --top-menu-height: 60px; }
+  body { --top-side: 10px; --top-w: 1170px; }
+  body.x1000 { --top-w: 970px; }
   /* содержимое шапки стоит по ширине страницы, а не разъезжается по краям монитора */
-  .l-top_menu-v2 { box-sizing: border-box; gap: 8px; padding: 0 max(16px, calc((100% - 1170px) / 2)); }
+  .l-top_menu-v2 { box-sizing: border-box; gap: 8px; padding: 0 max(var(--top-side), calc((100% - var(--top-w)) / 2)); }
   .l-top_menu-v2 .menu-logo { flex: none; }
   .l-top_menu-v2 .logo-container { margin-right: 14px; padding: 0; }
   .l-top_menu-v2 .menu-dropdown.main { margin-right: 4px; }
@@ -855,6 +858,9 @@ form.rate-edit a.remove { color: #ff9c8f !important; }
   .l-top_menu-v2 .global-search .search-results::before, .l-top_menu-v2 .global-search .search-results::after { display: none; }
   .l-top_menu-v2 .global-search .search-results .inner { max-height: calc(100vh - 90px); border-radius: 12px; }
 }
+/* те же ширина и поля, что у .l-page */
+@media (min-width: 1200px) { body { --top-side: 15px; } }
+@media (min-width: 1400px) { body.x1200 { --top-w: calc(var(--t-width) - 30px); } }
 .l-top_menu-v2 .global-search .search-results :is(.search-mode, .nothing_found, .b-db_entry-variant-list_item) { margin: 0 0 2px !important; border: 0 !important; border-radius: 12px; background: none !important; transition: background-color .12s ease; }
 .l-top_menu-v2 .global-search .search-results :is(.search-mode, .nothing_found) { padding: 0 14px; line-height: 40px; font-size: 14px; font-weight: 500; color: var(--t-text); }
 .l-top_menu-v2 .global-search .search-results .b-db_entry-variant-list_item { padding: 10px 14px !important; }
@@ -874,7 +880,6 @@ form.rate-edit a.remove { color: #ff9c8f !important; }
 .l-top_menu-v2 .global-search .search-results :is(.search-mode, .b-db_entry-variant-list_item):is(.active, :focus) { background: rgba(255, 255, 255, .1) !important; color: #fff; }
 .l-top_menu-v2 .global-search .search-results .search-mode.active { display: flex; align-items: center; }
 .l-top_menu-v2 .global-search .search-results .search-mode.active::after { content: "искать здесь"; margin-left: auto; font-size: 12px; font-weight: 400; color: var(--t-muted); }
-@media (min-width: 1400px) { .l-top_menu-v2 { padding: 0 max(16px, calc((100% - 1310px) / 2)); } }
 
 /* ---------- Список: каждая секция отдельной карточкой ---------- */
 .p-user_rates-index .l-content { padding: 0 !important; }
@@ -1348,7 +1353,7 @@ form.rate-edit a.remove { color: #ff9c8f !important; }
 .p-db_entries-franchise.p-db_entries-franchise > header.head h1 > .back { position: absolute; left: 0; top: -2px; margin: 0; }
 .p-db_entries-franchise.p-db_entries-franchise > header.head .b-breadcrumbs { margin: 4px 0 0 52px; }
 .p-db_entries-franchise.p-db_entries-franchise .graph {
-  display: flex; justify-content: center; box-sizing: border-box; min-height: calc(100vh - 136px); padding: 24px; border-radius: var(--t-r-card); box-shadow: var(--t-edge);
+  display: flex; justify-content: center; box-sizing: border-box; min-height: calc(100vh - 136px - var(--top-gap)); padding: 24px; border-radius: var(--t-r-card); box-shadow: var(--t-edge);
   background: radial-gradient(circle, rgba(255, 255, 255, .055) 1px, transparent 1.5px) 0 0 / 24px 24px, var(--t-glass);
 }
 .p-db_entries-franchise.p-db_entries-franchise .graph svg { flex: none; margin: auto; border: 0 !important; overflow: visible; }
@@ -1572,9 +1577,16 @@ body[data-locale] .b-offtopic_marker.b-offtopic_marker:hover::before { color: #f
 }
 /* @end */
 /* @opt pin */
-body:not(.p-db_entries-franchise) .l-top_menu-v2 { position: sticky; top: 0; }
-html { scroll-padding-top: calc(var(--top-menu-height) + 12px); }
-.list-groups .b-table thead th { top: var(--top-menu-height) !important; }
+body:not(.p-db_entries-franchise) .l-top_menu-v2 { position: sticky; top: var(--top-gap); }
+html { scroll-padding-top: calc(var(--top-menu-height) + var(--top-gap) + 12px); }
+.list-groups .b-table thead th { top: calc(var(--top-menu-height) + var(--top-gap)) !important; }
+/* @end */
+/* @opt bubble */
+@media (min-width: 1024px) {
+  :root { --top-gap: 14px; }
+  .l-top_menu-v2 { width: min(100% - 2 * var(--top-side), var(--top-w)); margin: var(--top-gap) auto 0; padding: 0 10px 0 20px; }
+  .l-top_menu-v2::before { border-radius: var(--t-r-card); background: var(--t-glass); box-shadow: var(--t-edge); }
+}
 /* @end */
 /* @opt nohot */
 .b-hot_topics-v2:not(.red-alert) { display: none !important; }
@@ -1737,6 +1749,63 @@ body:has(> .b-modal .b-user_rate-extended) .b-shade.active { background: rgba(0,
 /* @opt noach */
 .p-profiles-show .profile-content > .achievements { display: none !important; }
 /* @end */
+
+/* ---------- Меню статуса «В список» на всех страницах ---------- */
+.b-add_to_list .expanded-options { box-sizing: content-box; max-width: 215px; margin-top: 6px; padding: 6px; border-radius: 14px; background: var(--t-mid); box-shadow: var(--t-edge), var(--t-shadow); }
+.b-add_to_list .expanded-options .option { max-width: none; padding: 0 10px; border: 0 !important; border-radius: 9px; background: none !important; font-size: 13px; font-weight: 500; line-height: 30px; color: var(--t-text) !important; cursor: pointer; }
+.b-add_to_list .expanded-options .option .text { padding: 0; color: inherit !important; text-decoration: none !important; }
+.b-add_to_list .expanded-options .option:hover { background: rgba(255, 255, 255, .11) !important; color: #fff !important; }
+.b-add_to_list .expanded-options .option.remove-trigger { color: #ff9c8f !important; }
+.b-db_entry-variant-list_item .b-add_to_list .expanded-options { max-width: 168px; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) .c-image .b-add_to_list .expanded-options { max-width: none; margin-top: 0; }
+
+/* ---------- Всплывающие подсказки тайтлов, персонажей и людей ---------- */
+.tooltip:not(.minified) .tooltip-inner:has(.b-catalog_entry-tooltip) { box-sizing: border-box; width: 510px; padding: 16px; border-radius: 20px; }
+.tooltip-inner .close { display: flex; align-items: center; justify-content: center; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 9px; background: rgba(255, 255, 255, .08); font: 500 11px/1 var(--t-font); color: var(--t-muted); }
+.tooltip-inner .close:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.tooltip .b-catalog_entry-tooltip .entry-tooltip_container { align-items: flex-start; gap: 16px; }
+.tooltip .b-catalog_entry-tooltip .entry-tooltip_container > a { flex: none; }
+.tooltip .b-catalog_entry-tooltip .entry-tooltip_container > a img { display: block; border-radius: 12px; }
+.tooltip .b-catalog_entry-tooltip .inner { min-width: 0; }
+.tooltip .b-catalog_entry-tooltip .inner > .line:first-child { margin: 0 0 8px; padding-right: 32px; line-height: 21px; }
+.tooltip .b-catalog_entry-tooltip .inner a.name { display: block; margin: 0; font-size: 15px; font-weight: 700; line-height: 21px; color: #fff; }
+.tooltip .b-catalog_entry-tooltip .inner a.name:hover { color: var(--t-link-hover); }
+.tooltip .b-catalog_entry-tooltip .inner .text { margin: 0; font-size: 13px; line-height: 20px; }
+.tooltip .b-catalog_entry-tooltip .additional-images { margin: 0 0 0 16px; }
+.tooltip .b-catalog_entry-tooltip .additional-images .link { margin: 0 0 12px; }
+.tooltip .b-catalog_entry-tooltip .additional-images .link:last-child { margin: 0; }
+.tooltip .b-catalog_entry-tooltip .additional-images .title { margin: 0 0 6px; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--t-muted); }
+.tooltip .b-catalog_entry-tooltip .additional-images .image-decor, .tooltip .b-catalog_entry-tooltip .additional-images .image-cutter { border-radius: 10px; }
+.tooltip .b-catalog_entry-tooltip .additional-images :is(.b-catalog_entry, .cover) { margin: 0; }
+.tooltip .b-catalog_entry-tooltip :is(.b-spoiler, .b-spoiler_block, .b-spoiler_inline) { margin-top: 8px; }
+.tooltip.minified .tooltip-inner:has(.b-catalog_entry-tooltip) { box-sizing: border-box; width: 328px; padding: 14px; border-radius: 18px; }
+.tooltip .b-catalog_entry-tooltip .rating { right: 2px; bottom: 6px; display: flex; align-items: baseline; gap: 6px; font: 700 20px/20px var(--t-font); color: #fff; }
+.tooltip .b-catalog_entry-tooltip .rating > span { font: inherit; }
+.tooltip .b-catalog_entry-tooltip .rating .text { float: none; margin: 0; font: 500 12px/20px var(--t-font); color: var(--t-muted); }
+/* значок статуса на маленькой обложке: круглый, как на больших */
+.b-catalog_entry .user_rates-minified .image-decor::before { border: 0 !important; border-radius: 50% !important; }
+
+/* ---------- Коллекции: обложки на всю ширину карточки ---------- */
+.b-catalog_entry .cover .title { color: #fff; }
+.b-collection-topic .body .body-inner { max-width: none; }
+.b-collection-topic .body-inner > .block > :not(.collection-groups), .b-collection-topic .collection-groups .cc-collection-groups > :not(.c-column) { max-width: 760px; }
+.b-collection-topic .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.b-collection-topic .tags .b-anime_status_tag { margin: 0 !important; padding: 0 10px; border: 0; font-size: 12px; line-height: 22px; }
+.b-collection-topic .see-more { border: 0 !important; background: rgba(255, 255, 255, .07) !important; }
+.b-collection-topic .see-more:hover { background: rgba(255, 255, 255, .13) !important; }
+.b-collection-topic .cc-collection-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 26px 18px; margin-bottom: 34px; }
+.b-collection-topic .collection-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 18px; }
+.b-collection-topic :is(.cc-collection-groups, .collection-row)::before, .b-collection-topic :is(.cc-collection-groups, .collection-row)::after { content: none !important; display: none !important; }
+.b-collection-topic > .inner :is(.cc-collection-groups, .collection-row) > .c-column.c-column { float: none; clear: none; width: auto; max-width: none; margin: 0 !important; }
+.b-collection-topic .cc-collection-groups > :not(.c-column) { grid-column: 1 / -1; }
+.b-collection-topic :is(.cc-collection-groups, .collection-row) .title { margin-top: 8px; line-height: 19px; max-height: 38px; }
+.b-topic-preview.b-collection-topic { padding: 4px 0 26px; }
+.b-topic-preview.b-collection-topic + .b-topic-preview.b-collection-topic { padding-top: 26px; }
+@media (max-width: 767px) {
+  .b-collection-topic .collection-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .b-collection-topic .cc-collection-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+}
+@media (max-width: 480px) { .b-collection-topic .collection-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- Узкий экран ---------- */
 @media (max-width: 1023px) {

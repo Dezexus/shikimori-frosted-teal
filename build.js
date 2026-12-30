@@ -71,7 +71,7 @@ const OPT = /\/\* @opt (\w+) \*\/([\s\S]*?)\/\* @end \*\//g;
 // Без --own собирается версия для публикации: без скрытия рекламы
 const pub = !own;
 // Выключены, пока их не включат в конструкторе: в готовые файлы темы не попадают
-const OFF = ['pin', 'nohot', 'newstext', 'nosect', 'score', 'seen', 'mark', 'norate', 'nomal', 'nostudio', 'nowatch', 'norank', 'descup', 'herobig', 'offtop', 'blurimg', 'nochart', 'noach'];
+const OFF = ['pin', 'bubble', 'nohot', 'newstext', 'nosect', 'score', 'seen', 'mark', 'norate', 'nomal', 'nostudio', 'nowatch', 'norank', 'descup', 'herobig', 'offtop', 'blurimg', 'nochart', 'noach'];
 const HEAD = '/* ===== Ниже — сжатый код темы. Исходники: src/ ===== */';
 const palette = read('palette.css'), recolor = read('recolor.css'), design = read('design.css').replace(/COVER_FILTER\(([\d, ]+)\)/g, (m, n) => require('./src/cover-filter.js')(...n.split(',').map(Number)));
 

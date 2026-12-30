@@ -305,6 +305,10 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
 .pv-area { min-height: 84px; margin-bottom: 14px; padding: 12px 16px; border: 1px solid var(--t-s4); border-radius: var(--t-r-s); background: var(--t-s2); color: var(--t-muted); }
 .pv-btn { display: inline-block; padding: 9px 20px; border-radius: 99px; background: var(--t-accent-strong); color: #fff; font-weight: 600; } .pv-btn:hover { background: var(--t-accent-press); }
 .pv-btn.q { background: rgba(255, 255, 255, .09); color: var(--t-text); }
+@container (min-width: 761px) {
+  .pv.x-bubble .pv-top { padding: 14px 28px 0; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pv.x-bubble .pv-top > div { box-sizing: border-box; max-width: var(--t-width); padding: 0 20px; border-radius: var(--t-r-card); background: var(--t-glass); box-shadow: var(--t-edge); -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur); }
+}
 @container (max-width: 760px) {
   .pv-in { padding: 0 14px 14px; } .pv-top > div { padding: 0 14px; gap: 10px; } .pv-logo { width: auto; font-size: 18px; } .pv-menu, .pv-user > :not(.pv-ava), .pv-top kbd, .pv-chat { display: none !important; }
   .pv h2 { font-size: 23px; }
@@ -671,7 +675,7 @@ const TONES = [['graphite', 'Графит'], ['black', 'Чёрный'], ['grey',
 const POS = [['top', 'Верх'], ['center', 'Центр'], ['bottom', 'Низ']];
 // Ключ, подпись, пояснение (если нужно), страница примера и что на ней показать
 const OPT_GROUPS = [
-  ['Весь сайт', [['pin', 'Меню всегда сверху', 'не уезжает при прокрутке'], ['ads', 'Скрыть рекламу', '', 'title', '#pvAd'], ['bug', 'Прятать «Сообщить об ошибке»', 'появится у левого края'], ['missing', 'Заменить заглушку картинок', '', 'home', '#pvMissing'], ['fade', 'Плавные переходы страниц']]],
+  ['Весь сайт', [['bubble', 'Шапка отдельным блоком', 'карточкой, как остальной сайт; на телефоне остаётся полосой'], ['pin', 'Меню всегда сверху', 'не уезжает при прокрутке'], ['ads', 'Скрыть рекламу', '', 'title', '#pvAd'], ['bug', 'Прятать «Сообщить об ошибке»', 'появится у левого края'], ['missing', 'Заменить заглушку картинок', '', 'home', '#pvMissing'], ['fade', 'Плавные переходы страниц']]],
   ['Обложки', [['score', 'Оценка только при наведении', 'на телефоне видна всегда', 'catalog', '.pv-grid'], ['seen', 'Приглушить просмотренное', 'и брошенное, кроме вашего списка', 'catalog', '.pv-grid']]],
   ['Обсуждения', [['blurimg', 'Размыть картинки в комментариях', 'откроются при наведении', 'talk', '#pvShot'], ['offtop', 'Скрыть комментарии-оффтоп', '', 'talk']]],
   ['Список и профиль', [['mark', 'Кнопка «Отметить» на обложках', 'в списке обложками открывает серии', 'list', '#pvMark'], ['avatar', 'Скрыть аватар в фильтрах списка', '', 'list', '#pvAvatar'], ['nochart', 'Скрыть графики, жанры, студии', 'в колонке списка', 'list'], ['noach', 'Скрыть достижения', '', 'profile']]]];
@@ -698,7 +702,7 @@ function normOrder(k, v) {
   return join([...got, ...all.filter(n => !got.some(x => x.key === n)).map(key => ({ key, off: false }))]);
 }
 const hideIn = (v, keys) => join(parts(v).map(x => ({ key: x.key, off: x.off || keys.includes(x.key) })));
-const DEF = { accent: '#5cd6d0', tone: 'graphite', tint: '#1a2025', second: '', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, hmain: order0('hmain'), ong: 8, feed: 'both', nosect: 0, newstext: 0, bmain: order0('bmain'), bside: order0('bside'), sidepos: 'right', sidew: 25, poster: 232, norate: 0, nomal: 0, nostudio: 0, nowatch: 0, norank: 0, descup: 0, herobig: 0, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0, eight: 1, pin: 0, nohot: 0, score: 0, seen: 0, mark: 0, blurimg: 0, offtop: 0, nochart: 0, noach: 0 };
+const DEF = { accent: '#5cd6d0', tone: 'graphite', tint: '#1a2025', second: '', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, hmain: order0('hmain'), ong: 8, feed: 'both', nosect: 0, newstext: 0, bmain: order0('bmain'), bside: order0('bside'), sidepos: 'right', sidew: 25, poster: 232, norate: 0, nomal: 0, nostudio: 0, nowatch: 0, norank: 0, descup: 0, herobig: 0, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0, eight: 1, bubble: 0, pin: 0, nohot: 0, score: 0, seen: 0, mark: 0, blurimg: 0, offtop: 0, nochart: 0, noach: 0 };
 const SLIDERS = { glow: '%', dim: '%', bgblur: ' px', round: ' px', space: ' px', width: ' px', read: ' px', glass: '%', blur: ' px', sidew: '%', poster: ' px', ong: '' };
 let st = { ...DEF };
 // Цветовые профили: название, пояснение, акцент, цвет карточек, второй цвет, сила пятен
@@ -855,7 +859,7 @@ function paint(o) {
   for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) root.setProperty('--t-' + n, v[n] ?? readVar(n));
   for (const n in v) root.setProperty('--t-' + n, v[n]);
   document.body.classList.toggle('img', r.hasImg);
-  $('pvAbout').hidden = !!s.about; $('pvAvatar').hidden = !!s.avatar; $('pvMark').hidden = !s.mark; for (const k in BLOCKS) parts(s[k]).forEach((x, i) => { const e = pv.querySelector('[data-b="' + x.key + '"]'); e.style.order = i + 1; e.hidden = x.off; }); $('pvFeed').className = 'pv-card pv-two ' + s.feed; $('pvOng').style.setProperty('--n', s.ong); [...$('pvOng').children].forEach((e, i) => e.hidden = i >= s.ong); $('pvAd').style.order = 90; $('pvCols').className = 'pv-cols pv-tcols ' + s.sidepos; $('pvCols').style.setProperty('--pv-side', s.sidew + '%'); $('pvAd').hidden = !!s.ads; $('pvBug').hidden = !!s.bug; pv.querySelectorAll('[data-hide]').forEach(e => e.hidden = !!s[e.dataset.hide]); for (const k of ['pin', 'score', 'seen', 'blurimg', 'descup', 'herobig', 'newstext', 'nosect']) pv.classList.toggle('x-' + k, !!s[k]);
+  $('pvAbout').hidden = !!s.about; $('pvAvatar').hidden = !!s.avatar; $('pvMark').hidden = !s.mark; for (const k in BLOCKS) parts(s[k]).forEach((x, i) => { const e = pv.querySelector('[data-b="' + x.key + '"]'); e.style.order = i + 1; e.hidden = x.off; }); $('pvFeed').className = 'pv-card pv-two ' + s.feed; $('pvOng').style.setProperty('--n', s.ong); [...$('pvOng').children].forEach((e, i) => e.hidden = i >= s.ong); $('pvAd').style.order = 90; $('pvCols').className = 'pv-cols pv-tcols ' + s.sidepos; $('pvCols').style.setProperty('--pv-side', s.sidew + '%'); $('pvAd').hidden = !!s.ads; $('pvBug').hidden = !!s.bug; pv.querySelectorAll('[data-hide]').forEach(e => e.hidden = !!s[e.dataset.hide]); for (const k of ['pin', 'bubble', 'score', 'seen', 'blurimg', 'descup', 'herobig', 'newstext', 'nosect']) pv.classList.toggle('x-' + k, !!s[k]);
   pv.querySelectorAll('.pv-none').forEach(e => e.classList.toggle('raw', !s.missing));
   return r;
 }
