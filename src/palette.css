@@ -1,0 +1,80 @@
+/* ========== НАСТРОЙКИ ТЕМЫ: меняйте значения здесь ========== */
+:root {
+  /* Акцент. *-rgb: тот же цвет тремя числами */
+  --t-accent: #5cd6d0;          --t-accent-rgb: 92, 214, 208;
+  --t-accent-strong: #0f7478;   --t-accent-strong-rgb: 15, 116, 120;  /* заливки с белым текстом */
+  --t-link: #83e0db;            --t-link-rgb: 131, 224, 219;
+  --t-link-hover: #c9f5f2;
+  --t-accent-deep: #0b525d;     --t-accent-press: #0b5f63;  /* край градиента, кнопка при наведении */
+  --t-accent-fill: #17959a;     --t-on-accent: #d8f1f0;     /* включённый переключатель, вторая строка на кнопке */
+  --t-star: #ffc94d;
+
+  /* Своя картинка на фон: замените none на url("https://...") — прямую ссылку на изображение.
+     Надёжнее всего i.imgur.com, i.ibb.co или raw.githubusercontent.com: другие сайты идут через прокси Шикимори, он часто не отвечает.
+     dim: затемнение от 0 до 1; bg-blur: размытие картинки, например 8px; position: какая часть видна */
+  --t-bg-image: none;
+  --t-bg-dim: .6;
+  --t-bg-blur: 0px;
+  --t-bg-position: center;
+
+  /* Обложка профиля: так же url("https://...") вместо none. Без картинки будет размытый аватар */
+  --t-cover: none;
+  --t-cover-position: center;
+
+  /* Фон: страница, карточка, элемент в карточке, выделение, рамка */
+  --t-bg: #0b0f12;   --t-bg-rgb: 11, 15, 18;
+  --t-s1: #1a2025;   --t-s1-rgb: 26, 32, 37;
+  --t-s2: #283037;   --t-s2-rgb: 40, 48, 55;
+  --t-s3: #37414a;   --t-s3-rgb: 55, 65, 74;
+  --t-s4: #55616c;   --t-s4-rgb: 85, 97, 108;
+  --t-line: #37414a; --t-line-rgb: 55, 65, 74;
+  --t-field: #1d2328;  --t-mid: #242c33;  --t-low: #161b20;       /* поле ввода, плитка, подложка */
+  --t-panel-rgb: 29, 36, 42;  --t-head-rgb: 43, 52, 60;          /* секция списка и её шапка */
+
+  /* Цветные пятна под стеклом: три цвета и общая сила от 0 до 1 */
+  --t-spot1-rgb: 24, 132, 138;  --t-spot2-rgb: 38, 92, 158;  --t-spot3-rgb: 26, 122, 96;
+  --t-glow: 1;
+
+  /* Текст */
+  --t-text: #f5f6f7;  --t-text-rgb: 245, 246, 247;
+  --t-muted: #bfc4cc; --t-muted-rgb: 191, 196, 204;
+
+  /* Скругления: карточка, обложка, мелкий элемент */
+  --t-r-card: 24px;
+  --t-r: 16px;
+  --t-r-s: 10px;
+
+  /* Воздух: поля карточки и расстояние между карточками */
+  --t-pad: 28px;
+  --t-space: 28px;
+  --t-width: 1340px;      /* ширина страницы на больших экранах */
+  --t-read: 15px;         /* размер текста в комментариях и отзывах */
+
+  /* Стекло: сила размытия и прозрачность карточек */
+  --t-blur: blur(22px) saturate(1.5);
+  --t-glass: rgba(26, 32, 37, .72);
+  --t-glass-pop: rgba(32, 40, 46, .82);
+  --t-edge: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  --t-shadow: 0 16px 40px rgba(0, 0, 0, .6);
+  --t-font: Inter, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Собственные переменные сайта */
+html:root, html[data-color-mode] {
+  --icon-color: var(--t-muted);
+  --link-color: var(--t-link);
+  --link-hover-color: var(--t-link-hover);
+  --link-active-color: #fff;
+  --link-hover-active: #fff;
+  --link-border-color: rgba(var(--t-link-rgb), .4);
+  --link-border-hover-color: rgba(var(--t-link-rgb), .7);
+  --link-border-active-color: var(--t-link);
+  --headline-color: var(--t-text);
+  --headline-background-color: transparent;
+  --headline-border-color: transparent;
+  --headline-arrow-color: var(--t-muted);
+  --font-main: var(--t-font);
+  --font-alt: var(--t-font);
+  --font-alt-text-letter-spacing: 0;
+  --font-alt-hadline-letter-spacing: 0;
+}
