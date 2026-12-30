@@ -1699,9 +1699,10 @@ input[type="checkbox"],input[type="radio"]{accent-color:var(--t-accent)}
 .p-dashboards-show .v2 .my-list{padding:15px 20px 20px;box-sizing:border-box}
 .p-dashboards-show .v2 .my-list .label{align-items:center;margin-bottom:16px}
 .p-dashboards-show .v2 .my-list .label span{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#fff}
-.p-dashboards-show .v2 .my-list .label .misc-links{display:flex;gap:6px;margin-left:auto}
-.p-dashboards-show .v2 .my-list .label .misc-links a{padding:0 10px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:var(--t-text);font-size:12px;line-height:24px;text-decoration:none}
-.p-dashboards-show .v2 .my-list .label .misc-links a:hover{background:var(--t-accent-strong);color:#fff;text-decoration:none}
+.p-dashboards-show .v2 .my-list .label .misc-links{display:flex;gap:14px;margin:0 0 0 auto}
+.p-dashboards-show .v2 .my-list .label .misc-links a{display:inline-block;padding:0;background:none;color:var(--t-muted)!important;font-size:13px;font-weight:500;line-height:28px;text-decoration:none;transition:color .15s ease}
+.p-dashboards-show .v2 .my-list .label .misc-links a::first-letter{text-transform:uppercase}
+.p-dashboards-show .v2 .my-list .label .misc-links a:hover{color:#fff!important;text-decoration:none}
 .p-dashboards-show .v2 .my-list .label .misc-links a::after{content:none}
 .p-dashboards-show .v2 .my-list .b-user_rate-history{height:90px}
 .p-dashboards-show .v2 .my-list .b-user_rate-history img{width:60px;height:90px;margin-right:14px;object-fit:cover}
