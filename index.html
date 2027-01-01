@@ -173,6 +173,8 @@ dialog .go { margin-top: 20px; }
 .pv [data-view] { padding-top: 26px; }
 .pv h2 { margin: 0 0 4px; font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: #fff; text-wrap: balance; }
 .pv-sub { margin: 0 0 24px; font-size: 13px; color: var(--t-muted); }
+.pv-romaji { margin: 6px 0 8px; font-size: 15px; font-weight: 500; line-height: 22px; color: var(--t-muted); user-select: none; }
+.pv.x-romaji #pvName h2 { margin-bottom: 0; font-size: 24px; line-height: 1.3; } .pv.x-romaji .pv-romaji { margin: 0 0 4px; font-size: 24px; font-weight: 800; line-height: 1.3; letter-spacing: -.025em; color: #fff; user-select: text; }
 .pv-back { display: inline-block; width: 13px; height: 13px; margin: 0 14px 4px 5px; border: solid; border-width: 0 0 3px 3px; border-radius: 2px; transform: rotate(45deg); vertical-align: middle; }
 .pv-card { position: relative; margin-bottom: var(--t-space); padding: var(--t-pad); border-radius: var(--t-r-card); background: var(--t-glass); box-shadow: var(--t-edge); }
 body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); backdrop-filter: var(--t-blur); }
@@ -311,7 +313,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
 }
 @container (max-width: 760px) {
   .pv-in { padding: 0 14px 14px; } .pv-top > div { padding: 0 14px; gap: 10px; } .pv-logo { width: auto; font-size: 18px; } .pv-menu, .pv-user > :not(.pv-ava), .pv-top kbd, .pv-chat { display: none !important; }
-  .pv h2 { font-size: 23px; }
+  .pv h2 { font-size: 23px; } .pv-romaji { font-size: 13px; line-height: 18px; } .pv.x-romaji #pvName :is(h2, .pv-romaji) { font-size: 20px; line-height: 1.3; }
   .pv-card { padding: min(var(--t-pad), 18px); margin-bottom: min(var(--t-space), 18px); }
   .pv-cols, .pv-cols.left, .pv-bento, .pv-two, .pv-hubs, .pv-news, .pv-entry { grid-template-columns: minmax(0, 1fr); } .pv-ups, .pv-awards { grid-template-columns: minmax(0, 1fr); } .pv-entry > :first-child { width: 190px; margin: 0 auto; } .pv-tcols.left > #pvSide { order: 0; }
   .pv-head { grid-template-columns: 80px minmax(0, 1fr); padding-top: 84px; gap: 16px; } .pv-head::before, .pv-blur.pv-blur { height: 160px; } .pv-head > .av { width: 80px; height: 80px; border-width: 4px; border-radius: 22px; } .pv-head > .av > img { border-radius: 18px; } .pv-head > :is(.pv-lists, .pv-past) { grid-column: 1 / -1; } .pv-who { top: 6px; } .pv-who h2 { margin: 0; font-size: 20px; line-height: 24px; } .pv-who p { line-height: 20px; } .pv-talk span:last-child { display: none; } .pv-head .pv-tools { display: none; } .pv-who { min-height: 0; }
@@ -540,7 +542,7 @@ body.img :is(.pv-card, .pv-group) { -webkit-backdrop-filter: var(--t-blur); back
         </div>
 
         <div data-view="title" hidden>
-          <h2>Безымянная память <span style="color:var(--t-muted);font-weight:500">/</span> Unnamed Memory</h2>
+          <div id="pvName"><h2>Безымянная память</h2><p class="pv-romaji">Unnamed Memory</p></div>
           <p class="pv-sub"><a href="#" data-stay>Аниме</a> / <a href="#" data-stay>Сериалы</a> / <a href="#" data-stay>Романтика</a></p>
           <div class="pv-cols pv-tcols" id="pvCols">
             <div id="pvMain">
@@ -683,7 +685,7 @@ const HOME_GROUPS = [
   ['Детали', [['nohot', 'Скрыть полоску «Темы дня»', 'вверху, и на других страницах', 'home'], ['nosect', 'Оставить только «Мой список»', 'без карточек «Аниме», «Манга», «Ранобэ»', 'home', '.pv-hubs'], ['eight', 'Короче «Контент»', '8 записей вместо 12', 'home', '#pvFeed'], ['newstext', 'Новости без картинок', '', 'home', '[data-b="fresh"]']]]];
 const TITLE_GROUPS = [
   ['Плитки над описанием', [['norate', 'Скрыть оценку', '', 'title'], ['nomal', 'Скрыть оценку MyAnimeList', '', 'title'], ['nostudio', 'Скрыть студию', '', 'title'], ['nowatch', 'Скрыть кнопку «Смотреть»', '', 'title'], ['norank', 'Скрыть место в топе и награды', '', 'title']]],
-  ['Вид', [['descup', 'Описание выше сведений', '', 'title', '#pvDesc'], ['about', 'Скрыть строку «У аниме»', 'комментарии, рецензии', 'title', '#pvAbout'], ['herobig', 'Герои крупными портретами', '', 'title', '#pvHeroes']]]];
+  ['Вид', [['romaji', 'Ромадзи можно выделить', 'оба названия одним размером, заголовок мельче', 'title', '#pvName'], ['descup', 'Описание выше сведений', '', 'title', '#pvDesc'], ['about', 'Скрыть строку «У аниме»', 'комментарии, рецензии', 'title', '#pvAbout'], ['herobig', 'Герои крупными портретами', '', 'title', '#pvHeroes']]]];
 const SITE_OPTS = OPT_GROUPS.flatMap(g => g[1]), HOME_OPTS = HOME_GROUPS.flatMap(g => g[1]), TITLE_OPTS = TITLE_GROUPS.flatMap(g => g[1]), OPTS = [...SITE_OPTS, ...HOME_OPTS, ...TITLE_OPTS];
 // Блоки страниц в порядке темы: ключ, подпись, что искать на сайте
 const LOADER = '.l-content .resources-loader > ', MENU = '.b-animes-menu > div';
@@ -702,7 +704,7 @@ function normOrder(k, v) {
   return join([...got, ...all.filter(n => !got.some(x => x.key === n)).map(key => ({ key, off: false }))]);
 }
 const hideIn = (v, keys) => join(parts(v).map(x => ({ key: x.key, off: x.off || keys.includes(x.key) })));
-const DEF = { accent: '#5cd6d0', tone: 'graphite', tint: '#1a2025', second: '', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, hmain: order0('hmain'), ong: 8, feed: 'both', nosect: 0, newstext: 0, bmain: order0('bmain'), bside: order0('bside'), sidepos: 'right', sidew: 25, poster: 232, norate: 0, nomal: 0, nostudio: 0, nowatch: 0, norank: 0, descup: 0, herobig: 0, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0, eight: 1, bubble: 0, pin: 0, nohot: 0, score: 0, seen: 0, mark: 0, blurimg: 0, offtop: 0, nochart: 0, noach: 0 };
+const DEF = { accent: '#5cd6d0', tone: 'graphite', tint: '#1a2025', second: '', glow: 100, img: '', dim: 60, bgblur: 0, pos: 'center', cover: '', cpos: 'center', round: 24, space: 28, width: 1340, read: 15, glass: 72, blur: 22, hmain: order0('hmain'), ong: 8, feed: 'both', nosect: 0, newstext: 0, bmain: order0('bmain'), bside: order0('bside'), sidepos: 'right', sidew: 25, poster: 232, norate: 0, nomal: 0, nostudio: 0, nowatch: 0, norank: 0, descup: 0, romaji: 0, herobig: 0, about: 1, avatar: 1, bug: 1, missing: 1, fade: 1, ads: 0, eight: 1, bubble: 0, pin: 0, nohot: 0, score: 0, seen: 0, mark: 0, blurimg: 0, offtop: 0, nochart: 0, noach: 0 };
 const SLIDERS = { glow: '%', dim: '%', bgblur: ' px', round: ' px', space: ' px', width: ' px', read: ' px', glass: '%', blur: ' px', sidew: '%', poster: ' px', ong: '' };
 let st = { ...DEF };
 // Цветовые профили: название, пояснение, акцент, цвет карточек, второй цвет, сила пятен
@@ -859,7 +861,7 @@ function paint(o) {
   for (const n of ['star', 'text', 'muted', 'edge', 'shadow', 'font', ...['accent', 'accent-strong', 'link'].flatMap(x => [x, x + '-rgb']), 'link-hover', 'accent-deep', 'accent-press', 'accent-fill', 'on-accent', 'spot1-rgb', 'spot2-rgb', 'spot3-rgb']) root.setProperty('--t-' + n, v[n] ?? readVar(n));
   for (const n in v) root.setProperty('--t-' + n, v[n]);
   document.body.classList.toggle('img', r.hasImg);
-  $('pvAbout').hidden = !!s.about; $('pvAvatar').hidden = !!s.avatar; $('pvMark').hidden = !s.mark; for (const k in BLOCKS) parts(s[k]).forEach((x, i) => { const e = pv.querySelector('[data-b="' + x.key + '"]'); e.style.order = i + 1; e.hidden = x.off; }); $('pvFeed').className = 'pv-card pv-two ' + s.feed; $('pvOng').style.setProperty('--n', s.ong); [...$('pvOng').children].forEach((e, i) => e.hidden = i >= s.ong); $('pvAd').style.order = 90; $('pvCols').className = 'pv-cols pv-tcols ' + s.sidepos; $('pvCols').style.setProperty('--pv-side', s.sidew + '%'); $('pvAd').hidden = !!s.ads; $('pvBug').hidden = !!s.bug; pv.querySelectorAll('[data-hide]').forEach(e => e.hidden = !!s[e.dataset.hide]); for (const k of ['pin', 'bubble', 'score', 'seen', 'blurimg', 'descup', 'herobig', 'newstext', 'nosect']) pv.classList.toggle('x-' + k, !!s[k]);
+  $('pvAbout').hidden = !!s.about; $('pvAvatar').hidden = !!s.avatar; $('pvMark').hidden = !s.mark; for (const k in BLOCKS) parts(s[k]).forEach((x, i) => { const e = pv.querySelector('[data-b="' + x.key + '"]'); e.style.order = i + 1; e.hidden = x.off; }); $('pvFeed').className = 'pv-card pv-two ' + s.feed; $('pvOng').style.setProperty('--n', s.ong); [...$('pvOng').children].forEach((e, i) => e.hidden = i >= s.ong); $('pvAd').style.order = 90; $('pvCols').className = 'pv-cols pv-tcols ' + s.sidepos; $('pvCols').style.setProperty('--pv-side', s.sidew + '%'); $('pvAd').hidden = !!s.ads; $('pvBug').hidden = !!s.bug; pv.querySelectorAll('[data-hide]').forEach(e => e.hidden = !!s[e.dataset.hide]); for (const k of ['pin', 'bubble', 'score', 'seen', 'blurimg', 'descup', 'romaji', 'herobig', 'newstext', 'nosect']) pv.classList.toggle('x-' + k, !!s[k]);
   pv.querySelectorAll('.pv-none').forEach(e => e.classList.toggle('raw', !s.missing));
   return r;
 }
