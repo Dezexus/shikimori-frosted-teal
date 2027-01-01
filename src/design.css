@@ -7,6 +7,20 @@ input, select, textarea, button { font-family: var(--t-font); }
 .l-page { background: transparent; }
 h1, header.head h1 { font-family: var(--t-font); font-weight: 800; letter-spacing: -.025em; color: #fff; }
 header.head .notice { color: var(--t-muted); }
+/* Название тайтла: русское — заголовком, ромадзи — строкой под ним. Второе имя внутри h1 не выделить, поэтому оно
+   сворачивается в нулевую строку сетки, а показывается из соседнего <meta itemprop="name"> */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head:has(> meta[itemprop="name"]):has(> h1 > .b-separator) { display: flex; flex-direction: column; timeline-scope: --t-long; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head:has(> meta[itemprop="name"]) > h1:has(> .b-separator) { display: grid; grid-template-rows: auto 0 0; overflow: hidden; text-wrap: pretty; animation: t-long-title linear both; animation-timeline: --t-long; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head:has(> h1 > .b-separator) > :not(h1, meta) { order: 2; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head:has(> h1 > .b-separator) > meta[itemprop="name"] { display: block; order: 1; margin: 6px 0 8px; overflow: hidden; scroll-timeline: --t-long inline; color: var(--t-muted); font-size: 15px; font-weight: 500; line-height: 22px; }
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head:has(> h1 > .b-separator) > meta[itemprop="name"]::after { content: attr(content); display: block; text-wrap: pretty; }
+/* Мерка длины: не помещается в строку — заголовок набирается мельче (где нет scroll-timeline, размер обычный) */
+:is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head:has(> h1 > .b-separator) > meta[itemprop="name"]::before { content: attr(content); display: block; width: max-content; height: 0; padding-right: max(0px, 100% - 760px); visibility: hidden; white-space: nowrap; }
+@media (max-width: 1023px) {
+  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head { --t-long-size: 18px; }
+  :is(.p-animes-show, .p-mangas-show, .p-ranobe-show) header.head:has(> h1 > .b-separator) > meta[itemprop="name"] { padding-right: 36px; font-size: 13px; line-height: 18px; }
+}
+@keyframes t-long-title { from, to { font-size: var(--t-long-size, 23px); line-height: 1.35; } }
 
 /* ---------- Фон, который размывает стекло ---------- */
 body::before {
